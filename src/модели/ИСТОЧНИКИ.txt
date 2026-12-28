@@ -1,0 +1,4 @@
+Модели собираются в data/models.js (исходники скачать заново в рабочую папку: horse/, mh/, mhassets/, cmu/, out/).
+Конь: opengameart.org/content/rigged-horse (CC0). Люди: MakeHuman base mesh, targets, system assets (CC0), github.com/makehumancommunity.
+Движения: CMU mocap 02_08, 02_09, 09_01, 35_01, github.com/una-dinosauria/cmu-mocap (свободное использование).
+Порядок: hx.py и hum.py в Blender 5.3 (-b -Y), tex.py, node mo2.cjs cmu out/moves.json, node pk2.cjs out data/models.js, node src/build.cjs

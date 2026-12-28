@@ -1,0 +1,21 @@
+// записанные движения → повороты костей игры (кватернионы относительно курса)
+const{load}=require('./mo1.cjs');const sub=(a,b)=>a.map((v,i)=>v-b[i]),dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],crs=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],nrm=a=>{const l=Math.hypot(...a)||1;return a.map(v=>v/l)},mid=(a,b)=>a.map((v,i)=>(v+b[i])/2);
+const qm=(x,y,z)=>{const t=x[0]+y[1]+z[2];let q;if(t>0){const s=Math.sqrt(t+1)*2;q=[(y[2]-z[1])/s,(z[0]-x[2])/s,(x[1]-y[0])/s,s/4]}else if(x[0]>y[1]&&x[0]>z[2]){const s=Math.sqrt(1+x[0]-y[1]-z[2])*2;q=[s/4,(y[0]+x[1])/s,(z[0]+x[2])/s,(y[2]-z[1])/s]}else if(y[1]>z[2]){const s=Math.sqrt(1+y[1]-x[0]-z[2])*2;q=[(y[0]+x[1])/s,s/4,(z[1]+y[2])/s,(z[0]-x[2])/s]}else{const s=Math.sqrt(1+z[2]-x[0]-y[1])*2;q=[(z[0]+x[2])/s,(z[1]+y[2])/s,s/4,(x[1]-y[0])/s]}return nrm4(q)},nrm4=q=>{const l=Math.hypot(...q);return q.map(v=>v/l)};
+const rot=(p,h)=>[p[0]*Math.cos(h)-p[2]*Math.sin(h),p[1],p[0]*Math.sin(h)+p[2]*Math.cos(h)];
+const head=f=>{const x=nrm(sub(mid(f.LeftUpLeg,f.LeftArm),mid(f.RightUpLeg,f.RightArm)));return Math.atan2(-x[2],x[0])}; // левый бок → +x
+function frame(f0,h){const f={};for(const k in f0)f[k]=rot(f0[k],h);const X=nrm(sub(f.LeftUpLeg,f.RightUpLeg)),hp=mid(f.LeftUpLeg,f.RightUpLeg),sp=mid(f.LeftArm,f.RightArm);
+ const fr=(y,x0)=>{const z=nrm(crs(x0,y));return[crs(y,z),y,z]},pel=fr(nrm(sub(f.Spine,hp)),X),tor=fr(nrm(sub(sp,hp)),nrm(sub(f.LeftArm,f.RightArm)));
+ const hd=(()=>{const y=nrm(sub(f.Head,f.Neck)),x=nrm(crs(y,f.head));return fr(nrm(y.map((v,i)=>v*.35+(i==1?.65:0))),x)})();
+ const limb=(a,b,c,sg,ref)=>{const u=nrm(sub(b,a)),d=nrm(sub(c,b));let n=crs(u,d).map(v=>v*sg);const l=Math.hypot(...n),k=Math.min(1,Math.max(0,(l-.12)/.25));n=nrm(nrm(n).map((v,i)=>v*k+ref[i]*(1-k)));if(dot(n,ref)<-.2)n=ref;return[fr(u.map(v=>-v),n),fr(d.map(v=>-v),n)]};
+ const[ra,rf]=limb(f.RightArm,f.RightForeArm,f.RightHand,-1,tor[0]),[la,lf]=limb(f.LeftArm,f.LeftForeArm,f.LeftHand,-1,tor[0]),[rt,rs]=limb(f.RightUpLeg,f.RightLeg,f.RightFoot,1,pel[0]),[lt,ls]=limb(f.LeftUpLeg,f.LeftLeg,f.LeftFoot,1,pel[0]);
+ return{q:[pel,tor,hd,ra,rf,la,lf,rt,rs,lt,ls].map(m=>qm(...m)),y:hp[1]}}
+const ang=f=>{const h=head(f),r=rot(sub(f.RightLeg,f.RightUpLeg),h);return Math.atan2(r[2],-r[1])};
+function clip(F,a,b,n,h,loop){const len=Math.hypot(...sub(F[0].LeftUpLeg,F[0].LeftLeg))+Math.hypot(...sub(F[0].LeftLeg,F[0].LeftFoot));let g=1e9;for(let i=a;i<=b;i++)g=Math.min(g,F[i|0].LeftFoot[1],F[i|0].RightFoot[1]);const o=[],y=[];
+ for(let i=0;i<n;i++){const t=a+(b-a)*(loop?i/n:i/(n-1)),r=frame(F[Math.round(t)],h);o.push(r.q);y.push((r.y-g)/len*.86+.075-.93)}
+ if(loop){const e=frame(F[Math.round(b)],h),lp=(p,q,w)=>{const s=p.reduce((a,v,i)=>a+v*q[i],0)<0?-1:1;return nrm4(p.map((v,i)=>v*(1-w)+q[i]*s*w))},E=[];for(let i=n-6;i<n;i++){const w=(i-n+7)/7*.5,t=a-(n-i)/n*(b-a);if(t>=0)o[i]=o[i].map((q,j)=>lp(q,frame(F[Math.round(t)],h).q[j],w))}}
+ for(let j=0;j<11;j++)for(let i=1;i<n;i++)if(o[i][j].reduce((s,v,k)=>s+v*o[i-1][j][k],0)<0)o[i][j]=o[i][j].map(v=>-v);
+ return{n,q:o.map(f=>f.flat().map(v=>+v.toFixed(4))),y:y.map(v=>+v.toFixed(4))}}
+const D=process.argv[2]+'/',out={};
+for(const[k,f]of[['run','09_01'],['walk','35_01']]){const F=load(D+f+'.bvh'),A=F.map(ang),pk=[];for(let i=2;i<A.length-2;i++)if(A[i]==Math.max(...A.slice(Math.max(0,i-30),i+31))&&A[i]>.1)pk.push(i);let hs=0;const a=pk[pk.length>2?1:0],b=pk[pk.length>2?2:1];let sx=0,sy=0;for(let i=a;i<b;i++){sx+=Math.cos(head(F[i]));sy+=Math.sin(head(F[i]))}hs=Math.atan2(sy,sx);out[k]=clip(F,a,b,32,hs,1);const m=.86/(Math.hypot(...sub(F[0].LeftUpLeg,F[0].LeftLeg))+Math.hypot(...sub(F[0].LeftLeg,F[0].LeftFoot))),d=sub(F[b].Hips,F[a].Hips);out[k].L=Math.hypot(d[0],d[2])*m;console.log(k,'пики',pk,'цикл м',out[k].L.toFixed(2),'с',(b-a)/120,'y',Math.min(...out[k].y),Math.max(...out[k].y))}
+for(const[k,f,p]of[['s1','02_08',824],['s0','02_08',222],['s2','02_09',505]]){const F=load(D+f+'.bvh');const e=F[p+8],h=head(F[p-45]),q=rot(sub(e.RightHand,mid(e.LeftArm,e.RightArm)),h);const w=Math.atan2(q[0],q[2]);out[k]=clip(F,p-46,p+18,26,h+(k=='s2'?w*.0:0));console.log(k,'рука в ударе курс',w.toFixed(2),'y',Math.min(...out[k].y),Math.max(...out[k].y))}
+require('fs').writeFileSync(process.argv[3],JSON.stringify(out));

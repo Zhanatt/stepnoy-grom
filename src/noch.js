@@ -1,0 +1,42 @@
+// ================= ночь: луна, звёзды, факелы, костры; настоящие звуки
+const NO={on:0,tr:0,T:[],key:''};try{NO.on=+localStorage.getItem('noch')||0}catch{}
+const NWX={e:.5,s:[.5,.66,1],T:[.007,.014,.036],H:[.036,.055,.1],F:[.022,.034,.062],d:.0011,m:.0025,r:0,w:.12,x:1.3};
+const isN=()=>NO.on||stage==6&&NO.tr,wxT=k=>isN()?(k==6?{...NWX,e:.55,d:.00016,m:0,w:.25}:k==7||k==8?{...NWX,d:.0009,m:0}:NWX):WX[k];
+const noLb=()=>$('kn').textContent='Время: '+(NO.on?'ночь':'день'),noSet=()=>{NO.on^=1;try{localStorage.setItem('noch',NO.on)}catch{}noLb()};
+// факел на столбе, жаровня у ворот, факел в руке
+const FT=[(()=>{tube(0,[[0,-.4,0],[0,1.95,0]],.034,6,WD,{n:7});loft(0,[[1.88,.05],[1.95,.095],[2.1,.12],[2.12,.11],[2.02,.06]],5,[.05,.045,.04],{n:10});return mk()})(),(()=>{for(let i=0;i<3;i++){const a=i*2.094;tube(0,[[Math.sin(a)*.5,-.2,Math.cos(a)*.5],[Math.sin(a)*.12,.7,Math.cos(a)*.12],[Math.sin(a)*.36,1.15,Math.cos(a)*.36]],.025,5,[.06,.05,.045],{n:6})}loft(0,[[.86,.12],[.95,.32],[1.14,.44],[1.17,.42],[1.04,.3],[1.02,0]],5,[.05,.045,.04],{n:16});return mk()})(),(()=>{tube(0,[[0,-.22,0],[0,.5,0]],t=>.017+.006*t,6,WD,{n:7});loft(0,[[.44,.026],[.48,.042],[.6,.045],[.64,.02]],11,[.1,.07,.04],{n:9});return mk()})()];
+// расставить факелы под место: [x, y пламени, z, размер, вид]
+function noPlace(){const k=stage+'|'+at.on+kb.on+(big?big.mode+'|'+(fires[0]||[]).map(v=>v|0):'');if(k==NO.key)return;NO.key=k;const T=NO.T=[],add=(x,z,v=0)=>{if(big&&big.wat(x,z)>.1||OB.some(o=>Math.hypot(o[0]-x,o[1]-z)<o[2]+.5))return;T.push([x,gy(x,z)+(v?1.3:2.24),z,v?.62:.3,v])};
+ if(at.on){const n=46;for(let i=0;i<n;i++){const s=(i+.5)*ATP.L/n,p=atXY(s,(i%2?-1:1)*(ATW+1.05));add(p[0],p[1])}for(const s of[-7,7])for(const e of[-1,1]){const p=atXY(s,e*(ATW+1.5));add(p[0],p[1],1)}for(const s of[-52,-30,30,52]){const p=atXY(s,ATW+6.5);add(p[0],p[1],1)}}
+ else if(kb.on){for(let i=-4;i<=4;i++)for(const e of[-1,1])add(i*15.5,e*24.5);for(const e of[-1,1])for(const z of[-14,-5.5,5.5,14])add(e*66,z,Math.abs(z)<6?1:0)}
+ else{for(const f of fires)if(f[1]>-999)for(let i=0;i<5;i++){const a=i*1.257+f[0];add(f[0]+Math.sin(a)*8.5,f[2]+Math.cos(a)*8.5)}if(!big)for(let z=24;z>-52;z-=15)for(const e of[-1,1])add(e*(9+(z&3)),z)}}
+// ближние огни светят, дальние плавно гаснут; днём остаётся один костёр
+const FLA=new Float32Array(56);
+function noLight(e){const n=isN();FLA.fill(0);if(!n){let f=null,b=1e9;for(const p of fires){const d=Math.hypot(p[0]-e[0],p[2]-e[2]);if(d<b){b=d;f=p}}if(f)FLA.set([f[0],f[1]+.7+Math.sin(time*13)*.06,f[2],9]);return}
+ noPlace();const L=[],q=look(),ad=(x,y,z,w)=>{const a=x-e[0],b=z-e[2],d=Math.hypot(a,b);L.push([x,y,z,w,d*(a*q[0]+b*q[2]<-4?1.6:1)])};for(const f of fires)if(f[1]>-999)ad(f[0],f[1]+.9,f[2],46);for(const t of NO.T)ad(t[0],t[1]+.15,t[2],t[4]?34:20);if(NO.H)for(const h of NO.H)ad(h[0],h[1]+.1,h[2],9);if(big&&NO.R)for(const h of NO.R)ad(h[0],h[1]+.2,h[2],15);L.sort((a,b)=>a[4]-b[4]);const m=L[14]?L[14][4]:1e9;
+ L.slice(0,14).forEach((l,i)=>{const s=l[0]*7.3+l[2]*3.1,k=.86+.09*Math.sin(time*11+s)+.07*Math.sin(time*23.7+s*2);FLA.set([l[0]+Math.sin(time*9+s)*.05,l[1],l[2]+Math.cos(time*8+s)*.05,Math.max(1e-4,l[3]*k*(1-ss(.72,1,l[4]/m)))],i*4)})}
+// пламя — щиты с живым огнём; войско вдали — россыпь огней
+function noFlames(e){const o=[];NO.R=[];if(!isN())return o;const f=(x,y,z,s,r,k=1)=>{o.push({x,y:y+s*.72,z,s,c:[k,k,k],a:1,k:4,r,l:1,m:1})},g=(x,y,z,s,a)=>o.push({x,y,z,s,c:[2.6,1.05,.28],a,k:1,r:0,l:1,m:1});
+ const T=[];for(const t of NO.T)T.push([t[0],t[1],t[2],t[3]]);for(const q of fires)if(q[1]>-999)T.push([q[0],q[1]+.12,q[2],.95]);for(const h of NO.H||[])T.push([h[0],h[1],h[2],.17]);
+ for(const t of T){const d=Math.hypot(t[0]-e[0],t[2]-e[2]);if(d>420)continue;const r=(t[0]*3.7+t[2]*1.9)%50;f(t[0],t[1],t[2],t[3]*(1+d*.0025),r);if(t[3]>.5&&d<90){f(t[0]+.16,t[1]-.04,t[2]+.1,t[3]*.72,r+9);f(t[0]-.17,t[1]-.04,t[2]-.08,t[3]*.66,r+21)}g(t[0],t[1]+t[3]*.5,t[2],t[3]*(4+d*.012),.075)}
+ if(big)for(const r of big.regs){if(r.n<1)continue;const d=Math.hypot(r.x-e[0],r.z-e[2]);if(d>3200)continue;const E=big.ext(r),n=Math.min(34,4+r.n/80|0),s=Math.sin(r.h),c=Math.cos(r.h);for(let i=0;i<n;i++){const u=(((i*.618+.31)%1)*2-1)*E[0],v=(((i*.7549+.17)%1)*2-1)*E[1],x=r.x+c*u+s*v,z=r.z-s*u+c*v;if(o.length>1150)break;const y=gy(x,z)+(r.type?2.25:2.95),q=Math.hypot(x-e[0],z-e[2]);if(q<70)NO.R.push([x,y,z,.1]);f(x,y,z,.2+Math.min(2,q*.0017),i*3.3);if(q<900)g(x,y+.2,z,1+q*.006,.07)}}
+ return o}
+function noSpark(dt){if(!isN())return;for(const t of NO.T){const d=Math.hypot(t[0]-pl.x,t[2]-pl.z);if(d<45&&Math.random()<dt*(t[4]?5:1.6))part(t[0],t[1]+.3,t[2],{vy:R(1,2.4),vx:R(-.3,.9),vz:R(-.2,.8),s:.013,c:[12,4.2,.8],a:1,l:R(.7,1.9),k:1,g:-.3})}}
+function noDraw(dr){if(!isN())return;for(const t of NO.T){if(Math.hypot(t[0]-eyeW[0],t[2]-eyeW[2])>260)continue;put(0,T(t[0],t[1]-(t[4]?1.12:2.05),t[2]));dr(FT[t[4]],C1T[0],C2T[0])}for(const h of[...NO.H||[],...big&&NO.R||[]]){put(0,M(T(h[0],h[1]-.56,h[2]),RZ(h[3]||0)));dr(FT[2],C1T[0],C2T[0])}put(0,I)}
+// ---- настоящие записи: копыта, камча, костёр, сверчки
+const ZV={b:{},g:{},on:0,n:{}};
+async function zvInit(){if(ZV.st||!ac||TEST)return;ZV.st=1;try{if(!window.ZVK)await new Promise((y,f)=>{const s=document.createElement('script');s.src='data/zvuk.js';s.onload=y;s.onerror=()=>f(Error('нет файла data/zvuk.js'));document.head.append(s)});for(const k in window.ZVK)ZV.b[k]=await ac.decodeAudioData(unb(window.ZVK[k]));delete window.ZVK;for(const k of['crick','fire']){const s=ac.createBufferSource(),g=ac.createGain();s.buffer=ZV.b[k];s.loop=true;g.gain.value=0;s.connect(g).connect(mst);s.start(0,R(3));ZV.g[k]=g}ZV.on=1}catch(e){console.warn('звуки:',e.message)}}
+const zv1=(k,v=1,r=1,pan=0)=>{ZV.n[k[0]]=(ZV.n[k[0]]||0)+1;if(!ZV.on||!play)return;const s=ac.createBufferSource(),g=ac.createGain();s.buffer=ZV.b[k];s.playbackRate.value=r;g.gain.value=v*(voN?.55:1);let o=s.connect(g);if(pan){const p=ac.createStereoPanner();p.pan.value=pan;o=o.connect(p)}o.connect(mst);s.start()};
+const panO=o=>{const a=o.x-pl.x,b=o.z-pl.z,d=Math.hypot(a,b)||1;return cl((a*Math.cos(pl.yaw)+b*Math.sin(pl.yaw))/d*.8,-.8,.8)};
+// удары копыт по аллюру: шаг и рысь ровные, галоп — четыре подряд и взмах
+const HB=[[0,.25,.5,.75],[0,.5],[0,.17,.34,.5]];
+function hoof(o,v){const f=((o.ph/(2*PI))%1+1)%1,p=o.hf??f;o.hf=f;const V=Math.abs(o.sp);if(V<.6)return;const g=V>7?2:V>3?1:0,d=o==pl.hs?0:Math.hypot(o.x-pl.x,o.z-pl.z);HB[g].forEach((b,i)=>{if(p<f?b>p&&b<=f:b>p||b<=f)zv1('h'+(g==1?i+1:i),v*(g==2?[.72,.8,.9,1][i]:g?.75:.45)*R(.88,1.05)/(1+d*.2),R(.95,1.06)*(o.k1?.94+.08*o.k1:1),d?panO(o):(i%2?.12:-.12))})}
+function zvStep(){if(!ZV.on)return;const v={crick:0,fire:0};if(play&&stage&&!at.on){let d=1e9;for(const f of fires)d=Math.min(d,Math.hypot(f[0]-pl.x,f[2]-pl.z));if(isN()){for(const t of NO.T)d=Math.min(d,Math.hypot(t[0]-pl.x,t[2]-pl.z)*(t[4]?1:1.8));v.crick=kb.on?.12:.3}v.fire=.45/(1+d*d*.03)}
+ for(const k in v)ZV.g[k].gain.setTargetAtTime(v[k],ac.currentTime,.25);if(at.on&&play){drn.gain.value=0;wind.g.gain.value=0}}
+const atCrD=()=>Math.min(...[-30,0,30].map(s=>{const p=atXY(s,12);return Math.hypot(p[0]-pl.x,p[1]-pl.z)}));
+// ---- голоса: у каждой игры свой набор, записи одной игры в другой не звучат
+const sayL=a=>{const r=a.filter(l=>VO[l[0]]?.length);return r.length?r:a};
+const VG=[['Кок-бору',k=>k.startsWith('kb')],['Ат чабыш',k=>k.startsWith('at')],['Большой поход',k=>k.startsWith('bg')],['Поход и айыл',()=>true]];
+Object.assign(SAY,{kbs:[['Улак талаада, баштагыла!','Улак на поле, начинайте!']],kbz:[['Тартып ал, балам!','Вырви его, сынок!'],['Азамат, жигит!','Молодец, джигит!']],kbw:[['Оюнду биз уттук!','Мы выиграли игру!']],
+atz:[['Бас, бас, жаныбар!','Жми, жми, родимый!'],['Алга, кыргызым!','Вперёд, кыргыз!'],['Калба, калба!','Не отставай!']],atw:[['Байге биздики!','Приз наш!'],['Күлүгүңө көз тийбесин!','Пусть не сглазят твоего скакуна!']],
+bgi:[['Кол даяр, буйрук күтөбүз!','Войско готово, ждём приказа!']],bgt:[['Чабуул!','В атаку!'],['Душманга карай, алга!','На врага, вперёд!']],bgf:[['Артымдан!','За мной!']],bgs:[['Токто!','Стой!']],bgd:[['Калкандарды көтөргүлө!','Поднять щиты!']],bgg:[['Ошол жерге жылгыла!','Двигайтесь туда!']],bgk:[['Сапты бузбагыла!','Не ломайте строй!'],['Кысып баргыла!','Тесните их!'],['Туу астына чогулгула!','Собирайтесь под знамя!']],bgm:[['Кыргыздарды курчагыла!','Окружайте кыргызов!']],bgv:[['Колуңар аман болсун!','Пусть ваше войско будет цело!'],['Уруубуз силер менен!','Наш род с вами!']],bgw:[['Түмөн жеңди!','Тумен победил!']]});
