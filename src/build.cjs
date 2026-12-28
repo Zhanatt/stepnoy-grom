@@ -427,4 +427,8 @@ r("return mix(a*a,b*b,skq.y)*4.;}","return mix(a*a,b*b,skq.y)*4.*dsC(d.y);}");
 r("(n.x*n.x-n.y*n.y),vec3(.02));}","(n.x*n.x-n.y*n.y),vec3(.02))*mix(vec3(1.),vec3(.55,.45,.47),dsk);}");
 r("gl.uniform2f(u('ngt'),time%1e3,nt_);","gl.uniform2f(u('ngt'),time%1e3,nt_);gl.uniform1f(u('dsk'),mirDs());");
 r("ss(0,215,dn+(","ss(0,cfg?300:215,dn+(");r("m*(95+r*520)*","m*(cfg?80+r*330:95+r*520)*");
+// записи пользователя лежат в data/golosa.js: звучат у всех, свои записи браузера главнее
+r("if(!TEST)VDB(o=>{const q=o.openCursor();q.onsuccess=()=>{const c=q.result;if(c){if(c.value.length)","const VX={};if(!TEST)VDB(o=>{const q=o.openCursor();q.onsuccess=()=>{const c=q.result;if(c){VX[c.key]=1;if(c.value.length)");
+r("c.continue()}}}).catch(()=>{})}","c.continue()}}}).catch(()=>{}).then(()=>{const s=document.createElement('script');s.src='data/golosa.js';s.onload=()=>{for(const k in window.VOK)if(!VX[k]&&!VO[k])VO[k]=window.VOK[k].map(x=>({b:unb(x)}));delete window.VOK};document.head.append(s)})}");
+r("DM,DL,mir,mirKey,","DM,DL,VO,mir,mirKey,");
 fs.writeFileSync(__dirname+'/../'+(process.argv[2]||'index.html'),s);console.log('собрано',s.length);
