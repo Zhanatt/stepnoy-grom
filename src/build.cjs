@@ -417,5 +417,15 @@ r("function eagleDraw(put,vis){",rd_('berkut.js')+"\nfunction eagleDraw(put,vis)
 r("function eagleStep(dt){","function eagleStep(dt){bkStep(dt);");
 r("HR.vis(vis);","HR.vis(vis);bkDraw(put,vis);");
 r("put(0,m);put(1,mul(m,M(RZ(-f),RY(-s))));put(2,mul(m,M(RZ(f),RY(s))));vis.push({u:{},d:4,B:B.slice(),m:EG,","if(HR.on&&!(eg.tw>0))bkEagle(m);else{put(0,m);put(1,mul(m,M(RZ(-f),RY(-s))));put(2,mul(m,M(RZ(f),RY(s))))}vis.push({u:{},d:4,B:B.slice(),m:HR.on&&!(eg.tw>0)?BKM:EG,");
+// ---- стая беркутов на U с земли и в полёте; «разделить отряд» переехало на запятую
+r("if(e.code=='KeyY'){chCall();return}","if(e.code=='KeyY'){chCall();return}if(e.code=='KeyU'){flock();return}");
+r("/^Key[TBHNJZXCOGUIKL]$/","/^Key[TBHNJZXCOGIKL]$/");
+r("if(/^Key[TBHNJZXCOGIKL]$/.test(e.code))big.cmd(e.code[3])","if(e.code=='Comma')big.cmd('U');if(/^Key[TBHNJZXCOGIKL]$/.test(e.code))big.cmd(e.code[3])");
+r("else big.mapKey(e.code,e);return}","else big.mapKey(e.code=='Comma'?'KeyU':e.code,e);return}");
+r("if(i==4){chHud(d);return}","if(i==4){chHud(d);return}if(i==5){const a=eg.fk.length>0;d.style.display=chOk()?'':'none';d.style.background=a?'#8e2013cc':'';d.children[2].style.height=(a?0:eg.fc/(FLT+FLC)*100)+'%';return}");
+r("<div><b>Y</b><span>Чилтен</span><i></i></div>","<div><b>Y</b><span>Чилтен</span><i></i></div><div><b>U</b><span>Беркуты</span><i></i></div>");
+r("<div id=\"egs\"><div><b>Q</b>","<div id=\"egs\"><div><b>U</b>");
+r("<tr><td>U, I<td>разделить","<tr><td>, (Б) и I<td>разделить");
+r("<tr><td>Y (Н)<td>","<tr><td>U (Г)<td>беркуты: стая из 30 птиц бьёт врагов 24 секунды</tr><tr><td>Y (Н)<td>");
 r("if(HASH=='#t')window.G_={","if(HASH=='#t')window.G_={HR,B,BK:BKT,CH,chCall:()=>chCall(),us_:()=>us,swg:()=>swing(),");
 fs.writeFileSync(__dirname+'/../'+(process.argv[2]||'index.html'),s);console.log('собрано',s.length);
