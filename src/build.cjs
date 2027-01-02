@@ -129,9 +129,9 @@ r("}for(const n of npcs){const q=far(n.x,n.z);if(q.d>90","}for(const h of PHY.dh
 r("uniform vec3 c1,c2;uniform float hum;","uniform vec3 c1,c2;uniform float hum,skn,mth,jaw;uniform mat4 IB[14];");
 r("layout(location=5)in float b;uniform mat4 VP,B[14];","layout(location=5)in float b;layout(location=6)in vec4 bi;layout(location=7)in vec4 bw;uniform mat4 VP,B[14];");
 r("mat4 X=B[int(b+.5)];vec4 w=X*vec4(p,1.);",G.V);r("if(hum>.5&&b<.5&&p.y<-.04)","if(hum>.5&&skn<.5&&b<.5&&p.y<-.04)");
-r("PE=P-eye;U=uv;","PE=P-eye;U=uv_;");r("Cc=c.x<-1.5?c2:c.x<-.5?c1:c;gl_Position=VP*w;}","Cc=c.x<-1.5?c2:c.x<-.5?c1:c;if(skn>.5&&m>20.5&&m<21.5)Cc=c1*.22+.006;gl_Position=VP*w;if(skn>1.5&&(m>24.5||m>21.5&&m<22.5&&c.y>.4))gl_Position=vec4(2.,2.,2.,1.);}");
-r("uniform float flash,vmf,hum;","uniform float flash,vmf,hum;uniform highp sampler2DArray md;");r("if(m==0||m==9){float w=sin(U.x*2400.)",G.F+"if(m==0||m==9){float w=sin(U.x*2400.)");
-r("function poseW(root,o){","function poseW0(root,o){");r("const th=o.ride?1.15:","const th=o.ride?(MD.on?.86:1.15):");r("kn=o.ride?1.35:","kn=o.ride?(MD.on?1.14:1.35):");r("RZ(o.ride?(s?.62:-.62)","RZ(o.ride?(MD.on?.42:.62)*(s?1:-1)");r("(s?.07:-.07)),RX(","(s?.07:-.07)),RX(");r("// ================= настоящие материалы",rd_('models.js')+"// ================= настоящие материалы");
+r("PE=P-eye;U=uv;","PE=P-eye;U=uv_;");r("Cc=c.x<-1.5?c2:c.x<-.5?c1:c;gl_Position=VP*w;}","Cc=c.x<-1.5?c2:c.x<-.5?c1:c;if(skn>.5&&m>20.5&&m<21.5)Cc=c1*.22+.006;gl_Position=VP*w;if(skn>1.5&&(m>24.5&&m<25.5||m>21.5&&m<22.5&&c.y>.4))gl_Position=vec4(2.,2.,2.,1.);}");
+r("uniform float flash,vmf,hum;","uniform float flash,vmf,hum;uniform highp sampler2DArray md;uniform vec2 gz;");r("if(m==0||m==9){float w=sin(U.x*2400.)",G.F+"if(m==0||m==9){float w=sin(U.x*2400.)");
+r("function poseW(root,o){","function poseW0(root,o){");r("const th=o.ride?1.15:","const th=o.ride?(MD.on?.86:1.15):");r("kn=o.ride?1.35:","kn=o.ride?(MD.on?1.14:1.35):");r("RZ(o.ride?(s?.62:-.62)","RZ(o.ride?(MD.on?.42:.62)*(s?1:-1)");r("(s?.07:-.07)),RX(","(s?.07:-.07)),RX(");r("// ================= настоящие материалы",rd_('models.js')+rd_('baatyr.js')+"// ================= настоящие материалы");
 r("gl.bindVertexArray(m.v);gl.drawArrays(gl.TRIANGLES,0,m.n)};","MD.draw(p,m)};p.dep=p!=pB?1:0;");
 r("if(q.B)dr(q.m||WA[q.u.team][q.u.v],q.c1,","if(q.B&&!q.m&&MD.on)MD.man(dr,p,q,q.c2?q.c2:q.u.v==2?[.05,.075,.2]:q.u.k2,q.u.heavy&&q.u.st=='wind'?.18+.18*Math.sin(time*30):0,sh);else if(q.B&&q.np!=null&&MD.on)MD.npc(dr,p,q);else if(q.B)dr(q.m||WA[q.u.team][q.u.v],q.c1,");r("L:[6,8,7][n.k],","L:[6,8,7][n.k],np:n.k,tm:n.tm,");r("hand(0,I,2,[.19,.1,.055],4,SK,10);hand(2,MIR,2,[.19,.1,.055],4,SK,10);","VMO=(()=>{const d=D;D=[];hand(0,I,2,[.19,.1,.055],4,SK,10);hand(2,MIR,2,[.19,.1,.055],4,SK,10);const r=mk();D=d;return r})();");r("// руки и оружие игрока","let VMO;// руки и оружие игрока");r("loft(b,[[-.3,.062],[-.32,.082],[-.36,.086],[-.38,.066]],3,FU,q);","grid.nf=1;loft(b,[[-.3,.062],[-.31,.078],[-.32,.084],[-.36,.087],[-.375,.08],[-.38,.066]],3,FU,q);grid.nf=0;");r("dr(VM,C1T[0],[.4,.1,.06]);","dr(VM,C1T[0],[.4,.1,.06]);dr(MD.on?MD.m.hands:VMO,C1T[0],[.4,.1,.06]);");
 r("if(q.H)dr(HO,q.hc,q.c1,0,q.H)","if(q.H)dr(MD.on?MD.m.horse:HO,q.hc,q.c1,0,q.H)");
@@ -352,4 +352,24 @@ r("c.continue()}}}).catch(()=>{})}","c.continue()}}}).catch(()=>{}).then(()=>GX_
 r("const p=cv.requestPointerLock();if(p&&p.catch)p.catch(()=>{})};$('go')","const p=cv.requestPointerLock();if(p&&p.catch)p.catch(noLock)},noLock=()=>{if(!stage||document.pointerLockElement||big&&big.mapO)return;showMenu(0);if(ac)mst.gain.value=.8;hint('Щёлкни мышью, чтобы управлять взглядом',6)};document.onpointerlockerror=noLock;$('go')");
 r("onmousedown=e=>{if(!play||big&&big.mapO)return;","onmousedown=e=>{if(!play||big&&big.mapO)return;if(!TEST&&!document.pointerLockElement&&!(big&&big.tacO)&&!e.target.closest('button,input,select')){const p=cv.requestPointerLock();if(p&&p.catch)p.catch(()=>{});return}");
 r("flock,whirl,ay,","get play(){return play},flock,whirl,ay,");
+r("float s=shd(P+n*.03);","float s=shd(P+n*(m>25?.045:.03));");r("aim(ap(H,[hb?-.013:.013,0,.1]),el)","aim(ap(H,[hb?-.013:.013,0,HR.on?.062:.1]),el)");
+// ---- главный герой: баатыр, вид от третьего и первого лица (клавиша O)
+r("if(ay.on&&ay.cam){e=ay.cam.e.map(","if(HR.tpc())e=HR.cam(f);if(ay.on&&ay.cam){e=ay.cam.e.map(");
+r("fo=1/Math.tan((eg.on?80+cl(Math.hypot(eg.vx,eg.vy,eg.vz)/50)*14:","fo=1/Math.tan((HR.tpc()&&!at.on?HR.fov(72):eg.on?80+cl(Math.hypot(eg.vx,eg.vy,eg.vz)/50)*14:");
+r("eagleDraw(put,vis);for(let i=0;i<3;i++)","eagleDraw(put,vis);HR.vis(vis);for(let i=0;i<3;i++)");
+r("if(!sh&&q.b)continue;{const u=q.u,","if(!sh&&(q.b||q.so))continue;if(q.hr){HR.draw(dr,p,q,sh);continue}{const u=q.u,");
+r("if(!over&&stage&&!pl.nv&&!eg.on&&!ay.on){","if(!over&&stage&&!pl.nv&&!eg.on&&!ay.on&&!HR.tpc()){");
+r("dr(MD.on?MD.m.hands:VMO,C1T[0],[.4,.1,.06]);","if(HR.on){dr(MD.m.bt_fpR,C1T[0],C2T[0]);dr(MD.m.bt_fpL,C1T[0],C2T[0])}else dr(MD.on?MD.m.hands:VMO,C1T[0],[.4,.1,.06]);");
+r("dr(VM,C1T[0],[.4,.1,.06]);if(HR.on)","if(HR.on){const a=bm(9),b=bm(10);put(9,S(0));put(10,S(0));dr(VM,C1T[0],[.4,.1,.06]);put(9,a);put(10,b)}else dr(VM,C1T[0],[.4,.1,.06]);if(HR.on)");
+r("-Math.cos(y)*c],e=eyeP(),v=22+40","-Math.cos(y)*c],e=HR.aim(f),v=22+40");
+r("pl.sw=null;const f=look(),e=eyeP();ars.push(","pl.sw=null;const f=look(),e=HR.aim(f);ars.push(");
+r("for(const[u,d]of T_){const rel=Math.abs(wrap(Math.atan2(u.x-pl.x,-(u.z-pl.z))-pl.yaw));","for(const[u,d]of T_){const rel=Math.abs(wrap(Math.atan2(u.x-pl.x,-(u.z-pl.z))-HR.ya()));");
+r("if(!sp)pl.lastDir=k||pl.lastDir;","HR.lock();if(!sp)pl.lastDir=k||pl.lastDir;");
+r("&&f>0&&pl.st>2","&&(f>0||HR.tpc()&&!pl.mt&&(f||s))&&pl.st>2");
+r("function hurtPl(d){","function hurtPl(d){HR.hit=Math.min(1.2,HR.hit+.35+d*.02);");
+r("for(const u of us)stepU(u,dt);","HR.step(dt);for(const u of us)stepU(u,dt);");
+r("key[e.code]=1;if(ay.on&&stage==10)","key[e.code]=1;if(e.code=='KeyO'){HR.tog();return}if(ay.on&&stage==10)");
+r("<tr><td>M<td>большая карта</tr>","<tr><td>O<td>вид от третьего или первого лица</tr><tr><td>M<td>большая карта</tr>");
+r("LW={models:5,","LW={models:5,baatyr:3,");r("js('models','high');js('sky','high');","js('models','high');js('baatyr','high').catch(()=>{});js('sky','high');");r("ldGo('models')}","ldGo('models');ldGo('baatyr')}");
+r("if(HASH=='#t')window.G_={","if(HASH=='#t')window.G_={HR,B,");
 fs.writeFileSync(__dirname+'/../'+(process.argv[2]||'index.html'),s);console.log('собрано',s.length);

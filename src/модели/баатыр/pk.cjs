@@ -1,0 +1,1 @@
+const fs=require('fs');const d=JSON.parse(fs.readFileSync('w/bt.json','utf8'));d.t=[0,1].map(i=>'data:image/webp;base64,'+fs.readFileSync('w/at'+i+'.webp').toString('base64'));fs.writeFileSync('w/baatyr.js','window.BTR='+JSON.stringify(d));console.log((fs.statSync('w/baatyr.js').size/1e6).toFixed(2)+' МБ')
