@@ -128,7 +128,7 @@ if(md==0){vec2 sa=slot(s,uA,uR.w),sb=sa;float k=1.;if(uQ.x<1.){sb=slot(s,uB,uR.w
 else{w=aI.xy;yaw=aI.z;ded=clamp((t-aI.w)*1.5,0.,1.);ded*=ded;run=atk=sho=0.;}
 float dy=cav>.5?.55:0.,bob=0.;
 if(b>=10&&b<=20){vec3 C0=C;if(M==3.){vec3 k=h2<.42?vec3(.2,.095,.045):h2<.6?vec3(.055,.04,.034):h2<.74?vec3(.33,.19,.085):h2<.86?vec3(.36,.33,.3):vec3(.12,.06,.035);C=k*(.8+.4*h3);if(b>=16)C*=.45;}
- float g=run;if(b>=12&&b<=19){int k=(b-12)%4;float f=ph+(k==0?0.:k==1?.7:k==2?2.6:3.3);bool hd=k>1;vec3 o=vec3(0.,1.12,hd?-.55:.5),kn=vec3(0.,.6,hd?-.63:.5);if(b>=16)RT(kn,-max(0.,sin(f+1.1))*1.35*g*(hd?.8:1.)-(hd?0.:0.))RT(o,cos(f)*.72*g)}
+ float g=run;if(b>=12&&b<=19){int k=(b-12)%4;float f=ph+(k==0?0.:k==1?1.35:k==2?2.75:3.9);bool hd=k>1;vec3 o=vec3(0.,1.12,hd?-.55:.5),kn=vec3(0.,.6,hd?-.63:.5);if(b>=16)RT(kn,-max(0.,sin(f+1.1))*1.35*g*(hd?.8:1.)-(hd?0.:0.))RT(o,cos(f)*.72*g)}
  if(b==11)RT(vec3(0.,1.3,.6),-.12-sin(ph+.6)*.12*g+(1.-g)*(sin(t*.4+h1*20.)>.55&&atk<.1?-.0:.0))if(b==20)RT(vec3(0.,1.4,-.8),-g*.7-sin(ph)*.15*g-sin(t*1.5+h1*9.)*.05)}
 if(b==30){if(h3>.5)p=vec3(0.);else b=2;}if(b==31){if(h3<=.5)p=vec3(0.);else b=2;}bool sp=false;if(b==32){if(h1>.55)p=vec3(0.);else b=4;}if(b==33){if(h1<=.55)p=vec3(0.);else b=4;}
 sp=(cav>.5&&h1<=.55)||(cav<.5&&uQ.w>2.5);

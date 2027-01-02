@@ -29,7 +29,7 @@ async function zvInit(){if(ZV.st||!ac||TEST)return;ZV.st=1;try{if(!window.ZVK)aw
 const zv1=(k,v=1,r=1,pan=0)=>{ZV.n[k[0]]=(ZV.n[k[0]]||0)+1;if(!ZV.on||!play)return;const s=ac.createBufferSource(),g=ac.createGain();s.buffer=ZV.b[k];s.playbackRate.value=r;g.gain.value=v*(voN?.55:1);let o=s.connect(g);if(pan){const p=ac.createStereoPanner();p.pan.value=pan;o=o.connect(p)}o.connect(mst);s.start()};
 const panO=o=>{const a=o.x-pl.x,b=o.z-pl.z,d=Math.hypot(a,b)||1;return cl((a*Math.cos(pl.yaw)+b*Math.sin(pl.yaw))/d*.8,-.8,.8)};
 // удары копыт по аллюру: шаг и рысь ровные, галоп — четыре подряд и взмах
-const HB=[[0,.25,.5,.75],[0,.5],[0,.17,.34,.5]];
+const HB=[[0,.25,.5,.75],[0,.5],[.29,.47,.7,.91]];
 function hoof(o,v){const f=((o.ph/(2*PI))%1+1)%1,p=o.hf??f;o.hf=f;const V=Math.abs(o.sp);if(V<.6)return;const g=V>7?2:V>3?1:0,d=o==pl.hs?0:Math.hypot(o.x-pl.x,o.z-pl.z);HB[g].forEach((b,i)=>{if(p<f?b>p&&b<=f:b>p||b<=f)zv1('h'+(g==1?i+1:i),v*(g==2?[.72,.8,.9,1][i]:g?.75:.45)*R(.88,1.05)/(1+d*.2),R(.95,1.06)*(o.k1?.94+.08*o.k1:1),d?panO(o):(i%2?.12:-.12))})}
 function zvStep(){if(!ZV.on)return;const v={crick:0,fire:0};if(play&&stage&&!at.on){let d=1e9;for(const f of fires)d=Math.min(d,Math.hypot(f[0]-pl.x,f[2]-pl.z));if(isN()){for(const t of NO.T)d=Math.min(d,Math.hypot(t[0]-pl.x,t[2]-pl.z)*(t[4]?1:1.8));v.crick=kb.on?.12:.3}v.fire=.45/(1+d*d*.03)}
  for(const k in v)ZV.g[k].gain.setTargetAtTime(v[k],ac.currentTime,.25);if(at.on&&play){drn.gain.value=0;wind.g.gain.value=0}}
