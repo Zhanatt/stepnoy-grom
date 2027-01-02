@@ -70,7 +70,7 @@ r(" if(n==1){pl.x=0;pl.z=31;"," if(n==7)big.start(agM,agN,agC,+$('en').value,+$(
 r("['Боевая подготовка','Твоё войско, твои правила']]","['Боевая подготовка','Твоё войско, твои правила'],['Баш кол башы','H — артымдан, T — чабуул, M — карта']]");
 r("title(...TT[n-1]);tone(","if(big){pl.hs.sp=0;pl.pit=-.03}title(...TT[n-1]);tone(");
 // ---- управление
-const B=fs.readFileSync(__dirname+'/world.js','utf8')+fs.readFileSync(__dirname+'/campaign.js','utf8');
+const B=fs.readFileSync(__dirname+'/world.js','utf8')+fs.readFileSync(__dirname+'/campaign.js','utf8').replace('/*BUYRUK*/',()=>fs.readFileSync(__dirname+'/buyruk.js','utf8'));
 s=s.replace("// ---------- управление\n",()=>`// ---------- большой поход
 const BAZ=.85,agN=[20000,12000,9000,9000],agC=[3000,3000,3000,3000];let agM=0,home0=null;
 const YM=[0,1].map(k=>{const fc=k?[.6,.6,.62]:[.8,.76,.68];loft(0,[[0,2.5],[1.45,2.5],[1.6,2.62],[1.62,2.5],[2.5,.95],[2.75,.5],[2.8,.42]],7,fc,{n:30});loft(0,[[2.78,.5],[2.9,.45],[2.92,.2],[2.85,0]],6,WD,{n:14});loft(0,[[.62,2.52],[.7,2.56],[.84,2.56],[.92,2.52]],0,C1,{n:30});loft(0,[[1.36,2.52],[1.42,2.555],[1.5,2.56],[1.55,2.53]],0,C1,{n:30});loft(0,[[0,.55,.06,0,2.5],[1.35,.55,.06,0,2.5],[1.4,0,0,0,2.5]],7,[.55,.14,.08],{m:RY(PI*.8),n:14});for(let i=0;i<9;i++){const a=i*.698;tube(0,[[Math.sin(a)*2.6,1.6,Math.cos(a)*2.6],[Math.sin(a)*1.0,2.5,Math.cos(a)*1.0],[Math.sin(a)*.5,2.8,Math.cos(a)*.5]],.018,2,LE,{n:4})}return mk()});
@@ -398,7 +398,7 @@ r("<tr><td>Пробел<td>рывок коня</tr>","<tr><td>Держать Shi
 r("<tr><td>Пробел<td>уклониться</tr>","<tr><td>Пробел<td>прыжок: пешим и на коне, во всех играх</tr><tr><td>Shift верхом<td>камча: конь идёт на рывке, пока держишь</tr>");
 r("<tr><td>Shift<td>полный мах, конь быстро устаёт</tr><tr><td>Левая кнопка или пробел<td>камча: короткий рывок</tr>","<tr><td>Держать Shift<td>камча, рывок; конь устаёт, отпусти — отдышится</tr><tr><td>Пробел<td>прыжок</tr>");
 // ---- сорок чилтенов
-r("function eagleDraw(put,vis){",rd_('boy.js')+rd_('duhi.js')+rd_('chilten.js')+"\nfunction eagleDraw(put,vis){");
+r("function eagleDraw(put,vis){",rd_('boy.js')+rd_('kagyl.js')+rd_('kontr.js')+rd_('duhi.js')+rd_('chilten.js')+"\nfunction eagleDraw(put,vis){");
 r("function eagleStep(dt){","function eagleStep(dt){chStep(dt);");
 r("egReset();over=0;","egReset();chReset();over=0;");
 r("concat(whirlFx()),","concat(whirlFx(),chFx()),");
@@ -466,5 +466,27 @@ r("const fin=kb.on||at.on||ay.on?0:","const fin=kb.on||at.on||ay.on||!big&&us.so
 r("dust(u.x,u.z,2,.7);thud(v*.9);","dust(u.x,u.z,2,.7);thud(v*.5);boHit(u,d);");
 r("clang=(v=1)=>{","clang=(v=1)=>{if(BO.b.met){if(v>.03&&ac&&play){const t=ac.currentTime;if(t>(BO.l.met||0)){BO.l.met=t+.045;const s=ac.createBufferSource(),g=ac.createGain(),A=BO.b.met;s.buffer=A[Math.random()*A.length|0];s.playbackRate.value=R(.88,1.15);g.gain.value=Math.min(.8,.5*v);s.connect(g).connect(mst);s.start()}}return}");
 r("HR.hit=Math.min(1.2,HR.hit+.35+d*.02);","HR.hit=Math.min(1.2,HR.hit+.35+d*.02);if(d>3){bo('cut',pl.x,pl.z,.75)}");
-r("if(HASH=='#t')window.G_={","if(HASH=='#t')window.G_={HR,B,BK:BKT,CH,chCall:()=>chCall(),us_:()=>us,swg:()=>swing(),BO,boMk,boInit:()=>boInit(),flock:()=>flock(),grab:u=>grab(u),drp:()=>drop(),au:(c,m,n)=>{ac=c;mst=m;audio.n=n},DUF:{duMoan,duWhis,duGrowl,duWail,duCall,duBye,duBed},");
+// ---- первая стычка на копьях
+r("hang:[.1,.12,.3,1.1,0]};","hang:[.1,.12,.3,1.1,0],up:[.35,.14,1.5,.4,0],lv:[.15,.12,1.42,1.55,0],tw:[-.45,.2,1.95,1.45,0],ts:[1.15,-.06,.22,1.35,0]};");
+r("if(big&&u.reg&&big.hold(u,dt))return;","if((u.car||u.rsh)&&kgRun(u,dt))return;if(big&&u.reg&&big.hold(u,dt))return;");
+r("if(u.st=='go'){const can=","if(u.st=='go'&&kgFoot(u,t,D))return;if(u.st=='go'){const can=");
+r("sp=D>7?4.6:ch?2.7:2.3}","sp=kgCh(u,t,D)?7:D>7?4.6:ch?2.7:2.3}");
+r("o.tr=time+1.6;hit(o,13,u.x,u.z,{big:1,pw:4.5});u.sp*=.8","o.tr=time+1.6;if(u.v==3&&!(u.imt>time)&&impale(u,o)){u.imt=time+7;return}hit(o,13,u.x,u.z,{big:1,pw:4.5});u.sp*=.8");
+r(" const id=(u.s*977+u.k1*313)%1,i2="," if(u.st!='dead'&&u.st!='watch')k=kgArm(u,k);const id=(u.s*977+u.k1*313)%1,i2=");
+// ---- контратака
+r("function swing(o){","function swing(o){if(!o&&ctSwing())return;");
+r("function land(){const w=pl.sw,","function land(){if(pl.sw.rp)ctLand(pl.sw);const w=pl.sw,");
+r("function hurtPl(d){","function hurtPl(d){if(CT.iv>time)return;");
+r("if(pl.bt<.26){clang(1.3);sparks(bx,y,bz,34);u.st='stag';u.t=0;u.sd=u.v==2?1.25:1.7;slow=.22;slowT=.32;shake=.5;pl.st=Math.min(100,pl.st+20);pl.cd=pl.cd.map(v=>v-2);pl.kick=1;hint('Отбив! Бей')}","if(pl.bt<.3){ctParry(u);if(CT.n<5)hint('Отбив! Левая кнопка — ответный удар')}");
+r("pl.dodge=.3;hiss(","pl.dodge=.3;ctDodge();hiss(");
+r(",VP=mul(Pm,Vm),iV=inv(e,f,uV);kVP=VP;",",VP=mul(Pm,Vm),iV=inv(e,f,uV);kVP=VP;ctDraw();");
+// ---- приказы
+r("const w=['1 Сабля','2 Лук','3 Копьё'].map((n,i)=>","const w=(big?['Сабля','Лук','Копьё']:['1 Сабля','2 Лук','3 Копьё']).map((n,i)=>");
+r("oncontextmenu=e=>e.preventDefault();","oncontextmenu=e=>e.preventDefault();{const a=onmousedown,b=onmouseup;onmousedown=e=>{if(play&&big&&!big.mapO&&!big.tacO&&document.pointerLockElement&&big.press(e.button)){e.preventDefault();return}a(e)};onmouseup=e=>{if(play&&big&&big.lift(e.button))return;b(e)}}");
+r("if(e.repeat)return;if(big&&big.tacO){","if(big&&/^F[1-8]$/.test(e.code)){e.preventDefault();if(!e.repeat)big.okey(e.code);return}if(big&&big.om&&e.code=='Backspace'){big.omSet('');return}if(e.repeat)return;if(big&&big.tacO){");
+r("const d=/^Digit([4-90])$/.exec(e.code);if(d)big.choose(d[1]=='0'?6:d[1]-4);","const d=/^Digit([0-6])$/.exec(e.code);if(d){big.dig(+d[1]);return}");
+r("return{ext,pick,pick,wound:","return{okey,omSet,press,lift,dig,get om(){return om},ext,pick,pickF,rows,wound:");
+r("<tr><td>4, 5, 6, 7<td>выбрать конницу, мечников, лучников, копейщиков</tr><tr><td>8, 9, 0<td>левое крыло, правое крыло, всё войско</tr>","<tr><td>1, 2, 3, 4<td>выбрать мечников, лучников, конницу, копейщиков</tr><tr><td>5, 6, 0<td>левое крыло, правое крыло, всё войско</tr><tr><td>Зажать левую<td>пока открыты приказы: протянуть линию строя, зелёные точки — места бойцов</tr><tr><td>F1<td>движение: встать, за мной, в атаку, вперёд, назад, стоять, отступить</tr><tr><td>F2, F3, F4<td>куда смотреть, построение, стрельба</tr><tr><td>Колесо мыши<td>сабля, лук, копьё</tr>");
+r("<tr><td>Левая кнопка<td>удар; четыре подряд — связка с рубкой в прыжке</tr>","<tr><td>Левая кнопка<td>удар; четыре подряд — связка с рубкой в прыжке</tr><tr><td>Блик на клинке врага<td>он бьёт: нажми левую в миг золотой вспышки — контратака насмерть. Красный блик не отбить, уклонись</tr>");
+r("if(HASH=='#t')window.G_={","if(HASH=='#t')window.G_={HR,PO,bm:i=>bm(i),poseU:u=>poseU(u),B,BK:BKT,CH,chCall:()=>chCall(),us_:()=>us,swg:()=>swing(),BO,boMk,boInit:()=>boInit(),flock:()=>flock(),grab:u=>grab(u),drp:()=>drop(),au:(c,m,n)=>{ac=c;mst=m;audio.n=n},DUF:{duMoan,duWhis,duGrowl,duWail,duCall,duBye,duBed},");
 fs.writeFileSync(__dirname+'/../'+(process.argv[2]||'index.html'),s);console.log('собрано',s.length);
