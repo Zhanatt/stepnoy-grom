@@ -465,6 +465,6 @@ r("const fin=kb.on||at.on||ay.on?0:","const fin=kb.on||at.on||ay.on||!big&&us.so
 // ---- звуки ударов
 r("dust(u.x,u.z,2,.7);thud(v*.9);","dust(u.x,u.z,2,.7);thud(v*.5);boHit(u,d);");
 r("clang=(v=1)=>{","clang=(v=1)=>{if(BO.b.met){if(v>.03&&ac&&play){const t=ac.currentTime;if(t>(BO.l.met||0)){BO.l.met=t+.045;const s=ac.createBufferSource(),g=ac.createGain(),A=BO.b.met;s.buffer=A[Math.random()*A.length|0];s.playbackRate.value=R(.88,1.15);g.gain.value=Math.min(.8,.5*v);s.connect(g).connect(mst);s.start()}}return}");
-r("HR.hit=Math.min(1.2,HR.hit+.35+d*.02);","HR.hit=Math.min(1.2,HR.hit+.35+d*.02);if(d>3){bo('cut',pl.x,pl.z,.75);bo('grunt',pl.x,pl.z,.6,.92,.04)}");
+r("HR.hit=Math.min(1.2,HR.hit+.35+d*.02);","HR.hit=Math.min(1.2,HR.hit+.35+d*.02);if(d>3){bo('cut',pl.x,pl.z,.75)}");
 r("if(HASH=='#t')window.G_={","if(HASH=='#t')window.G_={HR,B,BK:BKT,CH,chCall:()=>chCall(),us_:()=>us,swg:()=>swing(),BO,boMk,boInit:()=>boInit(),flock:()=>flock(),grab:u=>grab(u),drp:()=>drop(),au:(c,m,n)=>{ac=c;mst=m;audio.n=n},DUF:{duMoan,duWhis,duGrowl,duWail,duCall,duBye,duBed},");
 fs.writeFileSync(__dirname+'/../'+(process.argv[2]||'index.html'),s);console.log('собрано',s.length);

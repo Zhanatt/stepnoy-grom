@@ -22,7 +22,7 @@ function flockStep(dt){eg.fc=Math.max(0,eg.fc-dt);eg.tc=Math.max(0,eg.tc-dt);if(
 // смерч: втягивает, поднимает и разбрасывает
 function whirlStep(dt){if(!(eg.tw>0))return;eg.tw-=dt;eg.ta+=dt*13;const g=gy(eg.x,eg.z),x=eg.x,z=eg.z;hiss(260+90*Math.sin(eg.ta),.9,.14,.2);shake=Math.max(shake,.16);
  for(const u of us){if(!egFoe(u))continue;const dx=u.x-x,dz=u.z-z,d=Math.hypot(dx,dz)||.1;if(d>TWR+5)continue;const nx=dx/d,nz=dz/d,k=cl(1.4-d/(TWR+5));u.x+=(-nx*7+nz*9)*k*dt;u.z+=(-nz*7-nx*9)*k*dt;u.h+=dt*7*k;if(!u.horse&&u.st!='stag'&&u.v!=2){u.st='stag';u.t=0;u.sd=.8}
-  if(d<4.6&&!(u.twt>time)){u.twt=time+.55;if(u.v==2){hit(u,30,x,z,{big:1,pw:4});continue}if(u.horse)unhorse(u);u.im=[nz*8-nx*2,R(9,14),-nx*8-nz*2];u.hp=0;bo('die',u.x,u.z,.8,1.15);kill(u);if(u.rg)u.rg.hat=true;eg.twk++;eg.k++}}
+  if(d<4.6&&!(u.twt>time)){u.twt=time+.55;if(u.v==2){hit(u,30,x,z,{big:1,pw:4});continue}if(u.horse)unhorse(u);u.im=[nz*8-nx*2,R(9,14),-nx*8-nz*2];u.hp=0;kill(u);if(u.rg)u.rg.hat=true;eg.twk++;eg.k++}}
  for(const u of us)if(u.rg&&u.team&&u.rg.V&&u.t<3){const p=u.rg.P[0],dx=p[0]-x,dz=p[2]-z,d=Math.hypot(dx,dz)||.1;if(d<TWR&&p[1]<g+15&&!u.rg.ph)for(const v of u.rg.V){v[0]+=(dz/d*34-dx/d*20)*dt;v[2]+=(-dx/d*34-dz/d*20)*dt;v[1]+=21*dt}}
  if(big)for(const r of big.regs)if(r.side&&r.n>=1&&Math.hypot(r.x-x,r.z-z)<big.ext(r)[0]+TWR){const k=24*dt+(r.tq||0);r.tq=k%1;if(k>=1){big.wound(r,k|0);eg.twk+=k|0}}
  for(const s of sheep)if(Math.hypot(s.x-x,s.z-z)<TWR)s.t=0;
