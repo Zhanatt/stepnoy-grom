@@ -15,7 +15,7 @@ function ctLand(w){const u=w.rp;if(!u||u.st=='dead')return;const d=ctD(u)||1,x=(
  // соседи видят это и шатаются
  if(u.st=='dead')for(const o of us)if(o.team&&o!=u&&o.st=='go'&&!o.horse&&o.v!=2&&ctD(o)<4.5&&Math.random()<.5){o.st='stag';o.t=0;o.sd=.55}}
 // ушёл от удара в последний миг — тоже открыл врага
-function ctDodge(){const u=ctFind(.4);if(!u)return;pl.rp=u;pl.rt=time+1.4;slow=.25;slowT=.35;CT.iv=time+.4;u.sd=1;tone(500,180,.4,.12);ctGl(u,'k')}
+function ctDodge(){if(eg.on)return;const u=ctFind(.4);if(!u)return;pl.rp=u;pl.rt=time+1.4;slow=.25;slowT=.35;CT.iv=time+.4;u.sd=1;tone(500,180,.4,.12);ctGl(u,'k')}
 function ctGl(u,c){const e=CT.g.find(e=>e.u==u)||(CT.g.push({u,t:0}),CT.g[CT.g.length-1]);e.c=c;e.t=0}
 function ctStep(dt){}
 function ctrStep(dt){CT.cd-=dt;if(CT.ty>0&&CT.tu){CT.ty-=dt;const a=wrap(Math.atan2(CT.tu.x-pl.x,-(CT.tu.z-pl.z))-pl.yaw);pl.yaw+=a*Math.min(1,dt*13)}const on=ctOk();

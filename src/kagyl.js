@@ -20,7 +20,12 @@ function kgHit(u,v){u.im1=1;if(u.v==3&&Math.random()<.85&&impale(u,v))return;if(
 // обычный пеший боец разбегается в первый раз
 const kgCh=(u,t,D)=>!u.im1&&t!=pl&&!t.gst&&u.v!=2&&D<32&&t.st!='watch';
 function kgFoot(u,t,D){if(!kgCh(u,t,D)||D>1.95||u.sp<3.4)return false;kgHit(u,t);return true}
-function kgStep(dt){for(const u of us){if(u.pk&&(u.pk.st=='dead'||u.pk.gone||!u.pk.car||u.pk.car.v!=u)){const c=u.pk;if(c.car&&c.car.v==u)kgDrop(c);else{u.pin=null;u.pk=null}}if(u.st=='dead')continue;const t=u.tg,g=u.car||u.rsh||(u.reg&&u.reg.cg>.35)||u.v==3&&t&&t.st!='dead'&&Math.hypot(t.x-u.x,t.z-u.z)<13||!u.im1&&t&&t!=pl&&t.st!='dead'&&u.sp>4&&Math.hypot(t.x-u.x,t.z-u.z)<22?1:0;u.cgk=mix(u.cgk||0,g,1-Math.exp(-dt*6))}ctrStep(dt)}
+// бойцы — команда: вдвоём на одного, но не толпой; выручают своего; в атаку идут вровень, плечом к плечу
+function mate(u,f){const n=(f.tn||0)-(u.tg==f?1:0);let d=n>1?(n-1)*1.7:0;const m=f.tg;if(m&&m!=u&&m.team==u.team&&m.st!='dead'&&(m.st=='stag'||m.hp<30||f.st=='wind'))d-=1.4;return d}
+function pace(u,t,x,z,D){if(!(u.pcT>time)){u.pcT=time+R(.2,.3);let n=0,a=0,s=0;for(const o of us){if(o==u||o.team!=u.team||o.horse||o.st!='go'||o.reg&&o.sp<.5)continue;const p=o.x-u.x,q=o.z-u.z;if(p*p+q*q>80)continue;n++;a+=p*x+q*z}a=n?a/n:0;u.pc=D>4.5&&n>1?cl(1+a*.11,.62,1.22):1;
+  // первый держит врага спереди, второй заходит сбоку
+  u.side_=(t.tn||0)>1&&t.tg&&t.tg!=u&&t!=pl?Math.sign((t.tg.x-t.x)*z-(t.tg.z-t.z)*x)||1:0}return u.pc}
+function kgStep(dt){for(const u of us)u.tn=0;for(const u of us)if(u.tg&&u.st!='dead'&&u.st!='watch')u.tg.tn=(u.tg.tn||0)+1;for(const u of us){if(u.pk&&(u.pk.st=='dead'||u.pk.gone||!u.pk.car||u.pk.car.v!=u)){const c=u.pk;if(c.car&&c.car.v==u)kgDrop(c);else{u.pin=null;u.pk=null}}if(u.st=='dead')continue;const t=u.tg,g=u.car||u.rsh||(u.reg&&u.reg.cg>.35)||u.v==3&&t&&t.st!='dead'&&Math.hypot(t.x-u.x,t.z-u.z)<13||!u.im1&&t&&t!=pl&&t.st!='dead'&&u.sp>4&&Math.hypot(t.x-u.x,t.z-u.z)<22?1:0;u.cgk=mix(u.cgk||0,g,1-Math.exp(-dt*6))}ctrStep(dt)}
 // рука с оружием: копейщик держит копьё иначе, чем саблю
 function kgArm(u,k){const c=u.cgk||0,e=x=>x*x*(3-2*x);if(u.v!=3)return u.st=='go'&&c>.02&&u.v!=2?mixA(k,PO.w0,c*.75):k;const L=PO.lv.slice();L[3]-=u.horse?.3:cl(u.sp*.085,0,.52);const b=mixA(u.reg?PO.up:PO.gd,L,c);if(u.st=='go')return b;if(u.st=='wind')return mixA(PO.lv,PO.tw,e(cl(u.t/(u.wd*.7))));if(u.st=='str')return mixA(mixA(PO.tw,PO.ts,e(cl(u.t/.13))),PO.lv,e(cl((u.t-.26)/.24)));return k}
 // полк на полк: передние ряды сшибаются, ближние к зрителю — живыми парами
