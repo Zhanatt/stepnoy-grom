@@ -141,7 +141,7 @@ r("poseW(R0,{ph:u.ph,","poseW(R0,{sp:u.st=='dead'||u.st=='watch'?0:u.sp,sk:skU(u
 r("ap(b[1],[.235,.4,0]),ap(b[1],[-.235,.4,0])","ap(b[1],[MD.on?.205:.235,.4,0]),ap(b[1],[MD.on?-.205:-.235,.4,0])");
 r("RX(g.a),S(k),T(0,-.3,0)):mul(hm,HT_)","RX(g.a),S(k),T(0,-.3,0)):mul(hm,MD.on?MD.hat:HT_)");
 r("u.ph+=m*2.1+","u.ph+=m*(MD.on?mix(4.36,2.37,ss(1.7,3.4,u.sp)):2.1)+");r("(u.sp>.4?4+u.sp*.55:0):u.sp*2.1)","(u.sp>.4?4+u.sp*.55:0):u.sp*(MD.on?mix(4.36,2.37,ss(1.7,3.4,u.sp)):2.1))");
-r("gl.uniform1i(u('shr'),6);","gl.uniform1i(u('shr'),6);gl.uniform1i(u('md'),4);");r("for(const f of[sky_,mat_,phy_])","for(const f of[()=>MD.load(js),sky_,mat_,phy_])");
+r("gl.uniform1i(u('shr'),6);","gl.uniform1i(u('shr'),6);gl.uniform1i(u('md'),4);");r("for(const f of[sky_,phy_,mat_])","for(const f of[async()=>{await MD.load(js);ldGo('models')},sky_,phy_,mat_])");
 r("for(let k=0;k<4;k++){mk(3+k*2,[cap(.18,.075,0,-.28,0),20]);mk(4+k*2,[cap(.2,.048,0,-.3,0),9])}","for(let k=0;k<4;k++){if(MD.on){mk(3+k*2,[k>1?cap(.17,.085,0,-.25,0):cap(.11,.075,0,-.18,0),20]);mk(4+k*2,[cap(.18,.048,0,-.25,.0),9])}else{mk(3+k*2,[cap(.18,.075,0,-.28,0),20]);mk(4+k*2,[cap(.2,.048,0,-.3,0),9])}}");
 r("mk(0,[cap(.46,.285,0,-.02,-.05,1),250]);","mk(0,[MD.on?cap(.42,.3,0,-.09,-.08,1):cap(.46,.285,0,-.02,-.05,1),250]);");r("GX:GX_,","GX:GX_,MD,get npcs(){return npcs},");
 }
@@ -427,9 +427,11 @@ r("return mix(a*a,b*b,skq.y)*4.;}","return mix(a*a,b*b,skq.y)*4.*dsC(d.y);}");
 r("(n.x*n.x-n.y*n.y),vec3(.02));}","(n.x*n.x-n.y*n.y),vec3(.02))*mix(vec3(1.),vec3(.55,.45,.47),dsk);}");
 r("gl.uniform2f(u('ngt'),time%1e3,nt_);","gl.uniform2f(u('ngt'),time%1e3,nt_);gl.uniform1f(u('dsk'),mirDs());");
 r("ss(0,215,dn+(","ss(0,cfg?300:215,dn+(");r("m*(95+r*520)*","m*(cfg?80+r*330:95+r*520)*");
+// музыка качается, только когда начинает звучать, а не сразу при открытии
+r("for(const k in TRK){TRK[k].loop=true;","for(const k in TRK){TRK[k].preload='none';TRK[k].loop=true;");
 // записи пользователя лежат в data/golosa.js: звучат у всех, свои записи браузера главнее
 r("if(!TEST)VDB(o=>{const q=o.openCursor();q.onsuccess=()=>{const c=q.result;if(c){if(c.value.length)","const VX={};if(!TEST)VDB(o=>{const q=o.openCursor();q.onsuccess=()=>{const c=q.result;if(c){VX[c.key]=1;if(c.value.length)");
-r("c.continue()}}}).catch(()=>{})}","c.continue()}}}).catch(()=>{}).then(()=>{const s=document.createElement('script');s.src='data/golosa.js';s.onload=()=>{for(const k in window.VOK)if(!VX[k]&&!VO[k])VO[k]=window.VOK[k].map(x=>({b:unb(x)}));delete window.VOK};document.head.append(s)})}");
+r("c.continue()}}}).catch(()=>{})}","c.continue()}}}).catch(()=>{}).then(()=>GX_.load).then(()=>{const s=document.createElement('script');s.src='data/golosa.js';s.onload=()=>{for(const k in window.VOK)if(!VX[k]&&!VO[k])VO[k]=window.VOK[k].map(x=>({b:unb(x)}));delete window.VOK};document.head.append(s)})}");
 r("DM,DL,mir,mirKey,","DM,DL,VO,mir,mirKey,");
 // мышь не захватилась (Chrome держит паузу после Esc): игра идёт дальше, захват по щелчку
 r("const p=cv.requestPointerLock();if(p&&p.catch)p.catch(()=>{})};$('go')","const p=cv.requestPointerLock();if(p&&p.catch)p.catch(noLock)},noLock=()=>{if(!stage||DM.on||document.pointerLockElement||big&&big.mapO)return;showMenu(0);if(ac)mst.gain.value=.8;hint('Щёлкни мышью, чтобы управлять взглядом',6)};document.onpointerlockerror=noLock;$('go')");
