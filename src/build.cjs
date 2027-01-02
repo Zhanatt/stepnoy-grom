@@ -371,5 +371,21 @@ r("for(const u of us)stepU(u,dt);","HR.step(dt);for(const u of us)stepU(u,dt);")
 r("key[e.code]=1;if(ay.on&&stage==10)","key[e.code]=1;if(e.code=='KeyO'){HR.tog();return}if(ay.on&&stage==10)");
 r("<tr><td>M<td>большая карта</tr>","<tr><td>O<td>вид от третьего или первого лица</tr><tr><td>M<td>большая карта</tr>");
 r("LW={models:5,","LW={models:5,baatyr:3,");r("js('models','high');js('sky','high');","js('models','high');js('baatyr','high').catch(()=>{});js('sky','high');");r("ldGo('models')}","ldGo('models');ldGo('baatyr')}");
-r("if(HASH=='#t')window.G_={","if(HASH=='#t')window.G_={HR,B,");
+// кнопка вида в меню и подсказка на экране
+r('<button id="kn" class="g"></button>','<button id="kn" class="g"></button><br><button id="kw" class="g" style="margin-left:0"></button>');
+r('<div id="ats"></div>','<div id="vw"><b>O</b> Вид: <span></span></div><div id="ats"></div>');
+r("#ats{display:none;","#vw{position:fixed;left:34px;bottom:72px;font-size:17px;text-shadow:0 1px 4px #000;pointer-events:none;opacity:.85}#vw b{font-weight:400;color:#f0b871}#ats{display:none;");
+r("$('kl').onclick=kbLv;kbLb();","$('kl').onclick=kbLv;kbLb();$('kw').onclick=HR.tog;HR.lb();");
+r("-(kb.on?kb.ln*.55:0);","-(kb.on?kb.ln*(HR.tpc()?.12:.55):0);");
+// приёмы сабли
+r("HR.lock();if(!sp)pl.lastDir","{const q=HR.pick(o);if(q)Object.assign(pl.sw,q)}HR.lock();if(!sp)pl.lastDir");
+r("const reach=(w.whirl?3.2:","const reach=(w.rc||w.whirl?w.rc||3.2:");r("tol=w.whirl?9:","tol=w.tl||w.whirl?w.tl||9:");r("mxn=w.whirl?12:","mxn=w.mx||w.whirl?w.mx||12:");
+r("brk=w.fin||w.whirl||","brk=w.br||w.fin||w.whirl||");r("hit(u,(sp?(k?26:36):k?25:37)*","hit(u,(w.dm||(sp?(k?26:36):k?25:37))*");r("pl.z,w.fin||w.whirl||sp&&k?{","pl.z,w.big||w.fin||w.whirl||sp&&k?{");
+r("[a,b]=SW[pl.sw.k]","[a,b]={lunge:[[.38,-.24,-.3,-1.42,.05,0],[.1,-.17,-.98,-1.5,0,0]],rise:[[.5,-.5,-.5,-1.9,.3,-.9],[-.12,.18,-.72,-.1,-.2,-.4]],low:[[.5,-.3,-.5,-1.2,.3,-1.3],[-.36,-.46,-.66,-1.6,0,1.45]]}[pl.sw.mv]||SW[pl.sw.k]");
+r("gl.disable(gl.BLEND)}\n ps=ps0;","gl.disable(gl.BLEND)}\n HR.fx(VP,e);ps=ps0;");
+r("<td>удар; три подряд дают комбо</tr>","<td>удар; четыре подряд — связка с рубкой в прыжке</tr><tr><td>Shift + левая<td>выпад остриём с разбега</tr><tr><td>S + левая<td>подрез по ногам с отходом</tr><tr><td>Пробел, затем левая<td>вертушка по всем вокруг</tr><tr><td>Правая + левая<td>удар щитом, сбивает защиту</tr>");
+// шкалы сил больше нет, силы в бою не кончаются
+r("pl.st=cl(pl.st+dt*(run?-11:key.RMB?9:pl.sw?6:21),0,100);","pl.st=100;");
+r("</style>","#hud div:last-child,#ate{display:none!important}</style>");
+r("if(HASH=='#t')window.G_={","if(HASH=='#t')window.G_={HR,B,swg:()=>swing(),");
 fs.writeFileSync(__dirname+'/../'+(process.argv[2]||'index.html'),s);console.log('собрано',s.length);
