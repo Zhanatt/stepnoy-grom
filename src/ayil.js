@@ -84,8 +84,8 @@ function ayWalk(dt){let b=null,bd=2.3;ay.nr=null;for(const[k,t]of AYS){const d=M
 // хан заговорил с человеком
 function ayAsk(n){const k={u:'ayu',w:'ayw',c:'ayk',e:'aye',m:'aym'}[n.ro],L=SAY[k],l=L[(n.ai=(n.ai??-1)+1)%L.length];if(n.cv){n.cv.end=1}n.l=l;n.lt_=time+2+l[0].length*.06;n.tl=n.lt_;if(!TEST&&play)voPlay(l[0],n.nm)}
 function ayGame(k){audio();if(k=='chu')chuStart();else if(k=='kur')kurStart(0);else if(k=='kyz'){at.kzq=1;at.ry=1;begin(9);wx={...wxT(8)}}else if(k=='atc'){at.ry=1;begin(9);wx={...wxT(8)}}else if(k=='kbo'){begin(8);wx={...wxT(7)}}}
-function ayKey(c){if(c=='KeyP')return mTog();if(ay.md!='walk'){if(c=='KeyF')return ayBack();if(ay.md=='kur')kurKey(c);return}if(c=='KeyF'){if(ay.nr&&!(ay.np&&Math.hypot(ay.np.x-pl.x,ay.np.z-pl.z)<1.3))ayGame(ay.nr[0]);else if(ay.np)ayAsk(ay.np);else mount()}if(c=='Space')dodge()}
-function ayMouse(b,d){if(ay.md=='chu')chuMouse(b,d);else if(ay.md=='kur'&&d&&!b)kurKey('Space')}
+function ayKey(c){if(c=='KeyP')return mTog();if(ay.md!='walk'){if(c=='KeyF')return ayBack();if(ay.md=='kur')kurKey(c);return}if(c=='KeyF'){if(ay.nr&&!(ay.np&&Math.hypot(ay.np.x-pl.x,ay.np.z-pl.z)<1.3))ayGame(ay.nr[0]);else if(ay.np)ayAsk(ay.np);else mount()}if(c=='Space')HR.jump()}
+function ayMouse(b,d){if(ay.md=='chu')chuMouse(b,d);else if(ay.md=='kur'&&d&&!b)kurKey('LMB')}
 function ayBack(){const c=ay.md=='chu'?ayC.chu:ayC.kur;ay.md='walk';ay.cam=null;ay.K=ay.G=null;for(const n of npcs)if(n.kp){n.kp=0;n.x=n.px;n.z=n.pz;n.h=n.ph_;n.st='post'}pl.x=c[0]+(ay.md0=='kur'?0:3);pl.z=c[1]+5.6;pl.yaw=PI;pl.pit=-.05;pl.y=gy(pl.x,pl.z);pl.vx=pl.vz=0}
 // конец игры: возвращаемся в айыл
 function ayEnd(p){ay.pl=p;ayBack()}
@@ -120,7 +120,7 @@ function kurStep(dt){const K=ay.K,[x,z]=ayC.kur;K.t+=dt;const a=Math.sin(ay.t*.1
  if(K.ph=='thr'){if(!K.th&&K.t>.62){K.th=1;thud(1);shake=.9;dust(x+K.w*.7,z,14,1.3);drum(1)}if(K.t>1.35){K.ph='end';K.t=0;const w=K.w>0;if(w)K.me++;title(w?'Таза жеңиш!':'Жыгылдың',w?(K.r==2?'Ты — балбан всего айыла':'Соперник на лопатках'):'Тебя бросили на спину',2600)}return}
  if(K.ph=='end'&&K.t>2.7){if(K.w>0&&K.r<2)kurStart(K.r+1);else{const p=K.w>0?1:3-K.r+1;ayEnd(p)}}}
 function throw_(w){const K=ay.K;K.ph='thr';K.t=0;K.w=w;K.th=0;slowT=.55;whoosh()}
-function kurKey(c){const K=ay.K;if(c!='Space'||!K||K.ph!='go'||K.cd>ay.t)return;K.cd=ay.t+.5;if(Math.abs(K.s)>.58&&K.st>.12)throw_(1);else{K.st=Math.max(0,K.st-.22);K.v*=.4;hint(K.st<.15?'Нет сил. Переведи дух':'Рано: раскачай сильнее',1.3);hiss(350,1,.15,.35)}}
+function kurKey(c){const K=ay.K;if(c!='LMB'||!K||K.ph!='go'||K.cd>ay.t)return;K.cd=ay.t+.5;if(Math.abs(K.s)>.58&&K.st>.12)throw_(1);else{K.st=Math.max(0,K.st-.22);K.v*=.4;hint(K.st<.15?'Нет сил. Переведи дух':'Рано: раскачай сильнее',1.3);hiss(350,1,.15,.35)}}
 function kurPose(n){const K=ay.K,e=n.kp;if(!K)return ayR(n,.94,{});const w=K.w*-e>0;// w: этот бросает
  if(K.ph=='in'){const q=ss(.3,1.4,K.t);n.x=ayC.kur[0]+e*mix(1.5,.46,q);if(q<.95){ayR(n,.93,{lean:.1+.4*q,arm:[.3+.7*q,.25-.2*q,.5,0,0],sh:[.3+.6*q,.25-.25*q,.5,0,0],lg2:[[.3+.2*Math.sin(K.t*6),.4,.15],[.05-.2*Math.sin(K.t*6),.4,.15]]});return}}
  if(K.ph=='in'||K.ph=='go'){const s=K.s*-e;n.x=ayC.kur[0]+e*.46+K.s*.2;grip(n,s*.8,e>0?ss(0,.25,K.dip>0?.3:0)*(K.dip>0?1:0):key.KeyS?.8:0);return}
@@ -148,7 +148,7 @@ function chuStep(dt){const G=ay.G,[cx,cz]=ayC.chu;G.t+=dt;G.f=Math.max(0,G.f-dt)
 // ---- кыз куумай: у девушки фора, у флага роли меняются
 const KZF=430,KZE=850;
 function kzStart(){const g=us[0],hs=pl.hs;us=[g];Object.assign(g,{gz:1,sk:1.0,nm:'Айчүрөк',team:0,c:[.5,.47,.42],c1_:[.5,.04,.05],c2_:[.62,.55,.4],lane:1.5,E:1});at.kz=1;at.cq=0;at.hits=0;at.kp='';const pos=(o,s,d)=>{const p=atXY(s,d);Object.assign(o,{x:p[0],z:p[1],h:p[2],sp:0,si:null,pr:null})};pos(g,14,1.4);pos(hs,-2,-1.2);at.p0=[hs.x,hs.z,hs.h];pl.x=hs.x;pl.z=hs.z;pl.yaw=PI-hs.h;title('Кыз куумай','Догони девушку до красного флага',3200)}
-function kzStep(dt){const hs=pl.hs,g=us[0],LN=ATP.L;at.pt+=dt;at.wt+=dt;at.cd-=dt;
+function kzStep(dt){const hs=pl.hs,g=us[0],LN=ATP.L;at.pt+=dt;
  if(at.ph=='line'){hs.sp=0;const p=at.p0;pl.x=p[0]-Math.sin(p[2])*.12;pl.z=p[1]-Math.cos(p[2])*.12;hs.x=p[0];hs.z=p[1];hs.h=p[2];const n=Math.ceil(3.6-at.pt);if(n!=at.cn&&n<4&&n>0){at.cn=n;hint(['','Бир','Эки','Үч'][n],.9);drum(.9)}if(at.pt>3.6){at.ph='run';at.kp='a';at.t=0;say(SAY.ayz,'Айчүрөк',1.35,1);for(const u of atR()){u.rT=time+.35;u.rA=.16}hint('Чап! W и Shift',2.2)}}
  for(const o of atR()){const s=atS(o);if(o.pr==null)o.pr=s>LN/2?s-LN:s;else{let q=s-((o.pr%LN)+LN)%LN;q-=Math.round(q/LN)*LN;o.pr+=q}if(at.ph!='line')atWall(o,dt)}
  if(at.ph!='line'){at.t+=dt;const gap=g.pr-hs.pr,side=(g.d||0)-(hs.d||0),lv=[-.55,0,.4][kb.lv];let v;
@@ -173,6 +173,6 @@ const ayIdle=[...Array(13)].map((_,i)=>({x:i?Math.sin(i*2.4)*.13*Math.sqrt(i)*1.
 function ayHud(){if(!ay.on)return;for(const i of['sk','wpn','cn','cap','mm'])$(i).style.display='none';$('hp').parentNode.style.visibility=$('st').parentNode.style.visibility='hidden';const h=$('ayh'),k=$('ayk'),G=ay.G,K=ay.K;let s='',t='',w=null;
  if(ay.md=='walk'){t=ay.nr?'F — '+ay.nr[1]:ay.np&&!(ay.np.tl>time)?'F — поговорить: '+ay.np.nm:''}
  else if(G){s='<b>'+G.sc[0]+' : '+G.sc[1]+'</b><span>до 12 очков</span><span>'+(G.tn?'Бросает '+G.o.nm:'Твой бросок')+'</span>';w=G.tn?0:G.ch;t='F — закончить игру'}
- else if(K){s='<b>'+(K.r+1)+' / 3</b><span>A, D — раскачать</span><span>пробел — бросок</span><span>S — устоять</span>';w=K.st;t=K.dip>0?'Держи S':Math.abs(K.s)>.58&&K.ph=='go'?'Пробел!':''}
+ else if(K){s='<b>'+(K.r+1)+' / 3</b><span>A, D — раскачать</span><span>левая кнопка — бросок</span><span>S — устоять</span>';w=K.st;t=K.dip>0?'Держи S':Math.abs(K.s)>.58&&K.ph=='go'?'Пробел!':''}
  if(ay.h_!=s)h.innerHTML=ay.h_=s;h.style.display=s?'block':'none';if(ay.k_!=t+(w!=null)){ay.k_=t+(w!=null);k.firstChild.textContent=t}k.style.display=t||w!=null?'block':'none';k.lastChild.style.display=w!=null?'block':'none';if(w!=null)k.lastChild.firstChild.style.width=w*100+'%';
  const L=kVP?npcs.filter(n=>n.lt_>time&&n.l).map(n=>[Math.hypot(n.x-pl.x,n.z-pl.z),n]).filter(q=>q[0]<15&&ay.md=='walk').sort((a,b)=>a[0]-b[0]).slice(0,4):[],E=document.querySelectorAll('.ayb');E.forEach((e,i)=>{const q=L[i];if(!q){e.style.display='none';return}const n=q[1],y=gy(n.x,n.z)+(n.jb=='sit'||n.jb=='man'?1.15:n.st=='post'&&/felt|kid/.test(n.jb)?1.3:1.98)*n.s+.12,v=kVP,c=v[3]*n.x+v[7]*y+v[11]*n.z+v[15];if(c<.3){e.style.display='none';return}const X=((v[0]*n.x+v[4]*y+v[8]*n.z+v[12])/c*.5+.5)*innerWidth,Y=(.5-(v[1]*n.x+v[5]*y+v[9]*n.z+v[13])/c*.5)*innerHeight,k=cl(1.15-q[0]*.045,.55,1);if(e.t_!=n.l[0]+n.nm){e.t_=n.l[0]+n.nm;e.innerHTML='<i>'+n.nm+'</i>'+n.l[0]+'<small>'+n.l[1]+'</small>'}e.style.display='block';e.style.opacity=cl((15-q[0])/4);e.style.transform='translate('+X.toFixed(1)+'px,'+Y.toFixed(1)+'px) scale('+k.toFixed(3)+') translate(-50%,-100%)'})}

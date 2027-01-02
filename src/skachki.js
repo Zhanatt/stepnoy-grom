@@ -30,17 +30,17 @@ function atStart(){if(!at.on){at.N=npcs.map(n=>({...n}));at.O=OB.slice();at.S=sh
  if(MD.on&&!KG_)KG_=KAM.map(f=>f());us=[];Object.assign(at,{ph:'line',pt:0,t:0,res:[],pl:0,E:1,wt:9,cd:0,sayT:4,tip:0,ld:0,lp:0,cr:0,A:null,sm:0,near:null});kb.cn=kb.tb=null;kb.ln=0;kb.ch=0;kb.thr=9;kb.lift=1;
  // манера: 0 ведёт с начала, 1 держится в группе, 2 копит силы на последний круг
  let a=0,b=0;const ord=[...Array(12).keys()].sort(()=>Math.random()-.5).filter(i=>i!=8);for(let i=0;i<11;i++){const t=i<5?0:1,g=ord[i],u=unit(1,t,0,0,{horse:1,kb:1,at:1,sit:1,off:0,k1:R(.85,1.15),s:R(.9,.99),c:[[.3,.16,.08],[.16,.09,.055],[.42,.34,.26],[.12,.08,.06],[.36,.2,.1]][i%5].map(v=>v*R(.85,1.15)),sk:R(.985,1.012)});Object.assign(u,{nm:ATNM[t][t?b++:a++],st_:i%3,E:1,g_:g})}
- Object.assign(pl.hs,{team:0,me:1,sk:1,s:1,k1:1,g_:8,nm:'Ты',E:1,dr:0,st_:1});pl.mt=true;pl.eh=1;for(const o of atR()){const p=atXY(-2-(o.g_>5?4.2:0),-7.2+(o.g_%6)*2.75+(o.g_>5?1.2:0));Object.assign(o,{x:p[0],z:p[1],h:p[2],sp:0,hg:0,th:0,rT:0,tu:0,h0:null,s0:null,bk:0,si:null,fin:0,bo:0,wh:9,ld_:null,lane:-7.2+(o.g_%6)*2.75,rt:R(0,.35),pr:null,ph:R(6),sv:0})}
+ Object.assign(pl.hs,{team:0,me:1,sk:1,s:1,k1:1,g_:8,nm:'Ты',E:1,tir:0,dr:0,st_:1});pl.mt=true;pl.eh=1;for(const o of atR()){const p=atXY(-2-(o.g_>5?4.2:0),-7.2+(o.g_%6)*2.75+(o.g_>5?1.2:0));Object.assign(o,{x:p[0],z:p[1],h:p[2],sp:0,hg:0,th:0,rT:0,tu:0,h0:null,s0:null,bk:0,si:null,fin:0,bo:0,wh:9,ld_:null,lane:-7.2+(o.g_%6)*2.75,rt:R(0,.35),pr:null,ph:R(6),sv:0})}
  at.p0=[pl.hs.x,pl.hs.z,pl.hs.h];Object.assign(pl,{x:pl.hs.x,z:pl.hs.z,yaw:PI-pl.hs.h,pit:-.07,vx:0,vz:0,dodge:0});pl.y=gy(pl.x,pl.z)}
 function atLeave(){if(!at.on)return;at.on=0;atH(0);OB.length=0;OB.push(...at.O);npcs=at.N;sheep.forEach((n,i)=>Object.assign(n,at.S[i]));us=[];$('ats').style.display=$('atr').style.display=$('ate').style.display='none'}
 // ---- силы коня: чем выше ход, тем дороже каждый метр; за чужой спиной легче
-const atC=13.7,atMx=o=>16*(o.sk||1)*(o.E>0?1:.84)*(.94+.06*cl(o.E*5));
+const NTR=+(window.NTR_||.0085),atC=13.7,atMx=o=>16*(o.sk||1)*(o.E>0?1:.84)*(.94+.06*cl(o.E*5));
 const atLv=()=>[{v:.972,e:1.5},{v:.99,e:1.28},{v:1.006,e:1.08}][kb.lv];
 function atRun(o,go,dt){// go: желаемый ход
  const e=.7,sl=(gy(o.x+Math.sin(o.h)*3,o.z+Math.cos(o.h)*3)-gy(o.x-Math.sin(o.h)*3,o.z-Math.cos(o.h)*3))/6;let dr=0;for(const q of atR())if(q!=o&&q.sp>8){const x=q.x-o.x,z=q.z-o.z,f=x*Math.sin(o.h)+z*Math.cos(o.h),l=x*Math.cos(o.h)-z*Math.sin(o.h);if(f>1.8&&f<8.5&&Math.abs(l)<1.5)dr=Math.max(dr,1-ss(5,8.5,f)*.7)}o.dr=mix(o.dr||0,dr,1-Math.exp(-dt*3));
  o.bo=Math.max(0,(o.bo||0)-dt);const mx=atMx(o)+(o.bo>0&&o.E>0?1.7:0);let v=Math.min(go,mx)+(o.bo>0&&o.E>0?.4:0);if(v>5)v-=cl(sl,-.12,.14)*11;const a=v-o.sp;o.sp+=a>0?Math.min(a*1.6,mix(4.6,1.3,cl(o.sp/16)))*dt:Math.max(a*1.5,go<1?-6:-3.2)*dt;
- const w=Math.max(0,o.sp-12.4);o.E=cl(o.E+dt*(w>0?-.0024*Math.pow(w,1.55)*(1-.42*o.dr)*(o.me?1:atLv().e*(1-.3*(o.bh||0))):o.sp<11.8?.011:.003))}
-const atWh=o=>{o.bo=1.7;o.E=cl(o.E-.03);{const d=Math.hypot(o.x-pl.x,o.z-pl.z);if(o.me)zv1('k'+(Math.random()*3|0),.6,R(.96,1.05));else if(d<16)zv1('k'+(Math.random()*3|0),.28/(1+d*.15),R(.9,1.1),panO(o))}if(o.me)at.wt=0;else o.wh=0};
+ const w=Math.max(0,o.sp-12.4);o.E=cl(o.E+dt*(w>0?-.0024*Math.pow(w,1.55)*(1-.42*o.dr)*(o.me?1:atLv().e*(1-.3*(o.bh||0))):o.sp<11.8?.011:.003)+(o.me&&!(key.ShiftLeft||key.ShiftRight)&&o.sp>4?dt*NTR:0))}
+const atWh=o=>{o.bo=o.me?.95:1.7;o.E=cl(o.E-(o.me?.006:.03));{const d=Math.hypot(o.x-pl.x,o.z-pl.z);if(o.me)zv1('k'+(Math.random()*3|0),.6,R(.96,1.05));else if(d<16)zv1('k'+(Math.random()*3|0),.28/(1+d*.15),R(.9,1.1),panO(o))}if(!o.me)o.wh=0};
 function atBr(o,dt){o.ph+=dt*(o.me?0:HF(o.sp));if(!o.me&&o.nr_)hoof(o,.3);
  // пыль шлейфом и комья из-под задних копыт
  if(o.sp>7){const d=Math.hypot(o.x-pl.x,o.z-pl.z),x=o.x-Math.sin(o.h)*1.1,z=o.z-Math.cos(o.h)*1.1;if(d<120&&Math.random()<dt*(d<45?20:8))dust(x,z,1,1.7+o.sp*.05,o.me?.12:.4);if(d<26&&!o.me&&Math.random()<dt*20)for(let i=0;i<2;i++)part(x+R(-.25,.25),gy(x,z)+.12,z+R(-.25,.25),{vx:Math.sin(o.h)*(o.sp*.45-R(2,5))+R(-1.2,1.2),vz:Math.cos(o.h)*(o.sp*.45-R(2,5))+R(-1.2,1.2),vy:R(2.2,4.6),g:9.8,s:R(.025,.06),gs:0,a:.95,l:R(.6,1),c:[.24,.17,.1]})}}
@@ -64,12 +64,12 @@ function atU(o,dt){const L=atR(),s=atS(o),left=ATL*ATP.L-(o.pr||0),lv=atLv();let
  if(bk&&bf<3.4&&bk.sp<v)v=Math.min(v,bk.sp+(bf-2.9)*1.2);
  const la=Math.max(7,o.sp*.95),p=atXY(s+la,o.lane),df=wrap(Math.atan2(p[0]-o.x,p[1]-o.z)-o.h),w=Math.min(1.8,8.5/Math.max(1,o.sp));o.h+=cl(df*3.2,-w,w)*dt;atRun(o,v,dt);o.x+=Math.sin(o.h)*o.sp*dt;o.z+=Math.cos(o.h)*o.sp*dt;if(!o.me){o.wh+=dt;atBr(o,dt)}}
 // ход коня игрока
-function atSp(dt){const hs=pl.hs;if(at.ph=='line'||at.auto)return hs.sp;const go=at.ph=='end'||over?6:key.KeyW?(key.ShiftLeft||key.ShiftRight?16.6:atC):key.KeyS?0:9;atRun(hs,go,dt);return hs.sp}
+function atSp(dt){const hs=pl.hs;if(at.ph=='line'||at.auto)return hs.sp;const go=at.ph=='end'||over?6:key.KeyW||key.ShiftLeft||key.ShiftRight?(key.ShiftLeft||key.ShiftRight?(hs.tir?12.4:16.6):atC):key.KeyS?0:9;atRun(hs,go,dt);return hs.sp}
 const atPl=()=>{const m=pl.hs;return 1+atR().filter(o=>o!=m&&(o.fin?!m.fin||o.fin<m.fin:!m.fin&&o.pr>m.pr)).length};
 const atOrd=()=>atR().sort((a,b)=>a.fin&&b.fin?a.fin-b.fin:a.fin?-1:b.fin?1:b.pr-a.pr);
-function atStep(dt){if(!at.on||dt<=0)return;const hs=pl.hs,A=at.auto;at.pt+=dt;at.wt+=dt;at.cd-=dt;
+function atStep(dt){if(!at.on||dt<=0)return;const hs=pl.hs,A=at.auto;at.pt+=dt;
  if(at.ph=='line'){hs.sp=0;const p=at.p0;pl.x=p[0]-Math.sin(p[2])*.12;pl.z=p[1]-Math.cos(p[2])*.12;hs.x=p[0];hs.z=p[1];hs.h=p[2];for(const u of us)if(!(u.rT>time)&&Math.random()<dt*.12){u.rT=time+.6;u.rA=R(.1,.3)}
-  const n=Math.ceil(3.6-at.pt);if(n!=at.cn&&n<4&&n>0){at.cn=n;hint(['','Бир','Эки','Үч'][n],.9);drum(.9)}if(at.pt>3.6){at.ph='run';hint('Чап! Держи W, Shift — в полный мах',2.6);say(SAY.atg,'Аксакал',1,1);for(const u of atR()){u.rT=time+.35;u.rA=.16}}}
+  const n=Math.ceil(3.6-at.pt);if(n!=at.cn&&n<4&&n>0){at.cn=n;hint(['','Бир','Эки','Үч'][n],.9);drum(.9)}if(at.pt>3.6){at.ph='run';hint('Чап! W — скакать, держи Shift — камча',2.6);say(SAY.atg,'Аксакал',1,1);for(const u of atR()){u.rT=time+.35;u.rA=.16}}}
  if(A&&at.ph!='line'){if(at.A)Object.assign(hs,at.A);atU(hs,dt);at.A={x:hs.x,z:hs.z,h:hs.h,sp:hs.sp};pl.x=hs.x;pl.z=hs.z;pl.vx=pl.vz=0;pl.yaw=PI-hs.h+(at.vy||0)}
  if((at.nt=(at.nt||0)-dt)<0){at.nt=.4;us.map(u=>[(u.x-pl.x)**2+(u.z-pl.z)**2,u]).sort((a,b)=>a[0]-b[0]).forEach(([d,u],i)=>u.nr_=i<2&&d<256)}if(at.ph!='line'){at.t+=dt;atBump(dt)}at.top=Math.max(...atR().map(o=>o.pr||0));
  const LN=ATP.L;for(const o of atR()){const s=atS(o);if(o.pr==null)o.pr=s>LN/2?s-LN:s;else{let q=s-((o.pr%LN)+LN)%LN;q-=Math.round(q/LN)*LN;const w=o.pr;o.pr+=q;if(!o.fin&&o.pr>=LN*ATL){o.fin=at.t-(o.pr-LN*ATL)/Math.max(1,o.sp);at.res.push(o);if(o==hs)atFin();else if(at.res.length==1){}}}if(at.ph!='line')atWall(o,dt)}
@@ -85,11 +85,11 @@ function atStep(dt){if(!at.on||dt<=0)return;const hs=pl.hs,A=at.auto;at.pt+=dt;a
  for(const n of npcs){n.tx=null;n.t=9;let b=pl,bd=1e9;for(const o of atR()){const d=(o.x-n.x)**2+(o.z-n.z)**2;if(d<bd){bd=d;b=o}}if(bd<1600)n.h+=cl(wrap(Math.atan2(b.x-n.x,b.z-n.z)-n.h),-1.2,1.2)*Math.min(1,dt*4);n.ch_=bd<900?mix(n.ch_||0,1,Math.min(1,dt*4)):mix(n.ch_||0,0,Math.min(1,dt*2))}
  if(at.ph=='end'&&at.pt>8.5&&!won){won=true;stT=6}}
 function atFin(){const p=atPl(),hs=pl.hs;at.ph='end';at.pt=0;at.pl=p;const w=at.res.find(o=>o!=hs),gap=p==1?null:hs.fin-at.res[0].fin;title(['','Биринчи!','Экинчи!','Үчүнчү!'][p]||p+'-е место',p==1?'Твой конь первый у финиша':'Первым пришёл '+at.res[0].nm+', '+(gap<.35?'всего на '+gap.toFixed(2)+' с раньше':'разрыв '+gap.toFixed(1)+' с'),4200);if(p<4)say(SAY.atw,'Жигит',1,1)}
-function atKey(c){if(c=='Space')atDown(0);if(c=='KeyP')mTog()}
-function atDown(){if(at.ph!='run'||at.cd>0)return;const hs=pl.hs;at.cd=1.15;if(hs.E<.03){hint('Конь выдохся. Дай ему отдышаться',1.6);return}atWh(hs);shake=Math.max(shake,.12)}
+function atKey(c){if(c=='Space')HR.jump();if(c=='KeyP')mTog()}
+function atDown(){}
 Object.assign(SAY,{atg:[['Чап, балдар!','Скачите, ребята!']],atr:[['Атыңды аяба!','Не жалей коня!'],['Аркасына кир!','Встань ему за спину!'],['Ичин ал!','Бери внутреннюю дорожку!']],att:[['Атың чарчады, тарт!','Конь устал, придержи!']],atl:[['Акыркы айлампа!','Последний круг!']],atf:[['Камчылан!','Подгоняй камчой!'],['Чу, чу, жаныбар!','Но, но, родимый!']]});
 // ---- руки игрока: повод, толчок в такт скачку, камча
-function atVM(dr,iv){if(!kb.vs)return;const h=kb.vs.slice(0,3);h[0]+=lagX;h[1]+=lagY;put(0,M(iv,T(h[0]+.01,h[1]+.02,h[2]-.03),RZ(-.35+at.wr*.5),RX(-.55+at.wr*2.3)));dr(at.W,C1T[0],C2T[0]);
+function atVM(dr,iv){if(!kb.vs)return;const h=kb.vs.slice(0,3);h[0]+=lagX;h[1]+=lagY;HR.fpw(dr,M(iv,T(h[0]+.01,h[1]+.02,h[2]-.03),RZ(-.35+at.wr*.5),RX(-.55+at.wr*2.3)));if(!at.on){put(0,I);return}
  // повод: от кулака к удилам, с поправкой на другой угол зрения рук
  const q=at.fo||1,hs=pl.hs,V=view(eyeW,lookW,upV());for(const e of[1,-1]){const o=e>0?h:kb.vs.slice(3,6);if(e<0){o[0]+=lagX;o[1]+=lagY}const w=MD.hd?MD.mouth(-e):[0,0,0],c=ap(V,w);if(!MD.hd||c[2]>-.3)continue;put(0,mul(iv,aim([o[0]-.01*e,o[1]-.01,o[2]-.04],[c[0]*q,c[1]*q,c[2]],1)));dr(at.L,C1T[0],C2T[0])}put(0,I)}
 function atHand(a,d){const hs=pl.hs,g=gal(hs.sp),p=cl((hs.sp-13.6)/2.4),s=Math.sin(hs.ph+.5);for(const h of[a,d]){h[1]-=.02*g*s;h[2]-=(.03+.07*p)*g*(.5+.5*s)}const w=at.wt,r=w<.16?ss(0,.16,w):w<.36?1-ss(.2,.34,w)*1.45:w<.7?-.45*(1-ss(.4,.7,w)):0;a[0]+=.1*Math.abs(r);a[1]+=r>0?.3*r:.12*r;a[2]+=r>0?.1*r:-.3*r;at.wr=r;at.ha=a}

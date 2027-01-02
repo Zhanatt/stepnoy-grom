@@ -6,7 +6,7 @@ r('<canvas id="c"></canvas>','<canvas id="c"></canvas><canvas id="ov"></canvas><
 r('<div id="m"><div>','<div id="wm"><div id="wt"></div><canvas id="wmc"></canvas><div id="wb"><div id="wi"></div><div id="wk"></div><button id="wx">Жабуу <i>M</i></button></div></div><div id="m"><div>');
 r('<button id="tb" class="g">','<button id="bb" class="g">Большой поход</button><button id="tb" class="g">');
 r('<div id="tr"><label>','<div id="ag"><div id="rows"></div><div class="tot"><span>Жалпы</span><b id="tot"></b></div><div class="two"><label><span>Баш кол башынын аты</span><input type="text" id="nm" maxlength="24" value="Эр Солтоной"></label><label><span>Өз урууң</span><select id="tu"></select></label><label><span>Душмандын саны: <b id="ev"></b></span><input type="range" id="en" min="1000" max="50000" step="1000" value="30000"></label><label><span>Дайын курамдар</span><select id="pr"><option value="">Өзүм түзөм</option><option value="0">Тең курам</option><option value="1">Атчан кол</option><option value="2">Жөө кол</option><option value="3">Чакан кошуун</option></select></label></div><button id="g1">Жортуулга чыгуу</button><button id="g2" class="g">Түз кармашуу</button><div id="gw" role="status"></div></div><div id="tr"><label>');
-r('<tr><td>P<td>','<tr><td colspan="2"><br>Большой поход: ты баш кол башы</tr><tr><td>4, 5, 6, 7<td>выбрать конницу, мечников, лучников, копейщиков</tr><tr><td>8, 9, 0<td>левое крыло, правое крыло, всё войско</tr><tr><td>T<td>атаковать туда, куда смотришь</tr><tr><td>B<td>идти туда, куда смотришь</tr><tr><td>H<td>за мной</tr><tr><td>N, J<td>стоять, держать оборону</tr><tr><td>G<td>военный приём: 8 схем, выбор цифрой 1–8</tr><tr><td>U, I<td>разделить выбранных пополам, взять вторую половину</tr><tr><td>K, L<td>оставить в резерве, вывести резерв в бой</tr><tr><td>Z, X, C, V<td>линия, клин, стена, рассыпной строй</tr><tr><td>Ё, Y, колесо<td>взлететь беркутом, ещё раз — вернуться</tr><tr><td>в полёте<td>мышь — куда лететь, W и Shift — быстрее, S — медленнее, пробел — вверх; врежься во врага, чтобы схватить, ЛКМ — бросить</tr><tr><td>M<td>карта: рамка выбирает, правая кнопка ведёт, колесо приближает</tr><tr><td>P<td>');
+r('<tr><td>P<td>','<tr><td colspan="2"><br>Большой поход: ты баш кол башы</tr><tr><td>4, 5, 6, 7<td>выбрать конницу, мечников, лучников, копейщиков</tr><tr><td>8, 9, 0<td>левое крыло, правое крыло, всё войско</tr><tr><td>T<td>атаковать туда, куда смотришь</tr><tr><td>B<td>идти туда, куда смотришь</tr><tr><td>H<td>за мной</tr><tr><td>N, J<td>стоять, держать оборону</tr><tr><td>G<td>военный приём: 8 схем, выбор цифрой 1–8</tr><tr><td>U, I<td>разделить выбранных пополам, взять вторую половину</tr><tr><td>K, L<td>оставить в резерве, вывести резерв в бой</tr><tr><td>Z, X, C, O<td>линия, клин, стена, рассыпной строй</tr><tr><td>Ё, Y, колесо<td>взлететь беркутом, ещё раз — вернуться</tr><tr><td>в полёте<td>мышь — куда лететь, W и Shift — быстрее, S — медленнее, пробел — вверх; врежься во врага, чтобы схватить, ЛКМ — бросить</tr><tr><td>M<td>карта: рамка выбирает, правая кнопка ведёт, колесо приближает</tr><tr><td>P<td>');
 // ---- беркут
 r("function skill(i){",fs.readFileSync(__dirname+'/eagle.js','utf8')+"function skill(i){");
 r("pl.noSp-=dt;pl.ct=","eagleStep(dt);pl.noSp-=dt;pl.ct=");
@@ -299,7 +299,6 @@ r("at.on?at.N:npcs)","at.on?at.N:ay.on?ay.N:npcs)");
 r("if(at.on){atKey(e.code);return}","if(ay.on&&stage==10){ayKey(e.code);return}if(at.on){atKey(e.code);return}");
 r("if(at.on){e.preventDefault();if(!e.button)atDown();return}","if(ay.on&&stage==10){e.preventDefault();ayMouse(e.button,1);return}if(at.on){e.preventDefault();if(!e.button)atDown();return}");
 r("onmouseup=e=>{if(at.on)return;","onmouseup=e=>{if(ay.on&&stage==10){if(play)ayMouse(e.button,0);return}if(at.on)return;");
-r("function atDown(){if(at.ph!='run'||at.cd>0)return;","function atDown(){if(at.ph!='run'||at.cd>0)return;");
 r("f=[Math.sin(yw)*Math.cos(pt),Math.sin(pt),-Math.cos(yw)*Math.cos(pt)];","f=[Math.sin(yw)*Math.cos(pt),Math.sin(pt),-Math.cos(yw)*Math.cos(pt)];if(ay.on&&ay.cam){e=ay.cam.e.map(v=>v+R(-q,q)*.5);f=nrm(sub(ay.cam.l,e))}");
 r("if(!over&&stage&&!pl.nv&&!eg.on){","if(!over&&stage&&!pl.nv&&!eg.on&&!ay.on){");
 r("else dr(RKS,C1T[0],C2T[0])}","else dr(RKS,C1T[0],C2T[0]);if(ay.on&&AYM)ayDraw(dr)}");
@@ -368,12 +367,12 @@ r("if(!sp)pl.lastDir=k||pl.lastDir;","HR.lock();if(!sp)pl.lastDir=k||pl.lastDir;
 r("&&f>0&&pl.st>2","&&(f>0||HR.tpc()&&!pl.mt&&(f||s))&&pl.st>2");
 r("function hurtPl(d){","function hurtPl(d){HR.hit=Math.min(1.2,HR.hit+.35+d*.02);");
 r("for(const u of us)stepU(u,dt);","HR.step(dt);for(const u of us)stepU(u,dt);");
-r("key[e.code]=1;if(ay.on&&stage==10)","key[e.code]=1;if(e.code=='KeyO'){HR.tog();return}if(ay.on&&stage==10)");
-r("<tr><td>M<td>большая карта</tr>","<tr><td>O<td>вид от третьего или первого лица</tr><tr><td>M<td>большая карта</tr>");
+r("key[e.code]=1;if(ay.on&&stage==10)","key[e.code]=1;if(e.code=='KeyV'){HR.tog();return}if(ay.on&&stage==10)");
+r("<tr><td>M<td>большая карта</tr>","<tr><td>V<td>вид от третьего или первого лица</tr><tr><td>M<td>большая карта</tr>");
 r("LW={models:5,","LW={models:5,baatyr:3,");r("js('models','high');js('sky','high');","js('models','high');js('baatyr','high').catch(()=>{});js('sky','high');");r("ldGo('models')}","ldGo('models');ldGo('baatyr')}");
 // кнопка вида в меню и подсказка на экране
 r('<button id="kn" class="g"></button>','<button id="kn" class="g"></button><br><button id="kw" class="g" style="margin-left:0"></button>');
-r('<div id="ats"></div>','<div id="vw"><b>O</b> Вид: <span></span></div><div id="ats"></div>');
+r('<div id="ats"></div>','<div id="vw"><b>V</b> Вид: <span></span></div><div id="ats"></div>');
 r("#ats{display:none;","#vw{position:fixed;left:34px;bottom:72px;font-size:17px;text-shadow:0 1px 4px #000;pointer-events:none;opacity:.85}#vw b{font-weight:400;color:#f0b871}#ats{display:none;");
 r("$('kl').onclick=kbLv;kbLb();","$('kl').onclick=kbLv;kbLb();$('kw').onclick=HR.tog;HR.lb();");
 r("-(kb.on?kb.ln*.55:0);","-(kb.on?kb.ln*(HR.tpc()?.12:.55):0);");
@@ -383,9 +382,20 @@ r("const reach=(w.whirl?3.2:","const reach=(w.rc||w.whirl?w.rc||3.2:");r("tol=w.
 r("brk=w.fin||w.whirl||","brk=w.br||w.fin||w.whirl||");r("hit(u,(sp?(k?26:36):k?25:37)*","hit(u,(w.dm||(sp?(k?26:36):k?25:37))*");r("pl.z,w.fin||w.whirl||sp&&k?{","pl.z,w.big||w.fin||w.whirl||sp&&k?{");
 r("[a,b]=SW[pl.sw.k]","[a,b]={lunge:[[.38,-.24,-.3,-1.42,.05,0],[.1,-.17,-.98,-1.5,0,0]],rise:[[.5,-.5,-.5,-1.9,.3,-.9],[-.12,.18,-.72,-.1,-.2,-.4]],low:[[.5,-.3,-.5,-1.2,.3,-1.3],[-.36,-.46,-.66,-1.6,0,1.45]]}[pl.sw.mv]||SW[pl.sw.k]");
 r("gl.disable(gl.BLEND)}\n ps=ps0;","gl.disable(gl.BLEND)}\n HR.fx(VP,e);ps=ps0;");
-r("<td>удар; три подряд дают комбо</tr>","<td>удар; четыре подряд — связка с рубкой в прыжке</tr><tr><td>Shift + левая<td>выпад остриём с разбега</tr><tr><td>S + левая<td>подрез по ногам с отходом</tr><tr><td>Пробел, затем левая<td>вертушка по всем вокруг</tr><tr><td>Правая + левая<td>удар щитом, сбивает защиту</tr>");
+r("<td>удар; три подряд дают комбо</tr>","<td>удар; четыре подряд — связка с рубкой в прыжке</tr><tr><td>Shift + левая<td>выпад остриём с разбега</tr><tr><td>S + левая<td>подрез по ногам с отходом</tr><tr><td>Дважды A, S или D<td>уклониться; сразу после этого левая кнопка — вертушка</tr><tr><td>Пробел + левая<td>рубка в прыжке</tr><tr><td>Правая + левая<td>удар щитом, сбивает защиту</tr>");
 // шкалы сил больше нет, силы в бою не кончаются
 r("pl.st=cl(pl.st+dt*(run?-11:key.RMB?9:pl.sw?6:21),0,100);","pl.st=100;");
 r("</style>","#hud div:last-child,#ate{display:none!important}</style>");
+// пробел — прыжок везде, Shift верхом — камча, V — вид
+r("pl.y=mix(pl.y,gy(pl.x,pl.z),Math.min(1,dt*14));","pl.y=mix(pl.y-(pl.jy||0),gy(pl.x,pl.z),Math.min(1,dt*14));HR.jst(dt);pl.jy=pl.mt?0:pl.jp;pl.y+=pl.jy;");
+r("hs.ph+=HF(hs.sp)*dt;if(Math.abs(hs.sp)>2){","hs.ph+=HF(hs.sp)*dt*(hs.jon?.1:1);if(Math.abs(hs.sp)>2&&!hs.jon){");
+s=s.replace(/if\(e\.code=='Space'\)dodge\(\);/g,"if(e.code=='Space')HR.jump();");
+r("key[e.code]=1;if(e.code=='KeyV')","key[e.code]=1;if(/^Key[ASD]$/.test(e.code)){const n=performance.now();if(HR.dk==e.code&&n-HR.dt_<260&&!pl.mt&&!at.on&&!kb.on&&!eg.on&&!(ay.on&&ay.md!='walk')){HR.dk='';dodge()}else{HR.dk=e.code;HR.dt_=n}}if(e.code=='KeyV')");
+r("/^Key[TBHNJZXCVGUIKL]$/","/^Key[TBHNJZXCOGUIKL]$/");r("'ZXCV'.indexOf(k)","'ZXCO'.indexOf(k)",1);
+r("at.on?72+14*cl((pl.hs.sp-7)/10):","at.on?72+14*cl((pl.hs.sp-7)/10)+7*(HR.nf||0):");
+r("if(at.on)atHand(a,d);","if(at.on||kb.on&&HR.nit)atHand(a,d);");r("if(at.on)atVM(dr,iw);","if(at.on||kb.on&&at.wt<.7&&HR.mH)atVM(dr,iw);");
+r("<tr><td>Пробел<td>рывок коня</tr>","<tr><td>Держать Shift<td>камча, рывок коня</tr><tr><td>Пробел<td>прыжок на коне</tr>");
+r("<tr><td>Пробел<td>уклониться</tr>","<tr><td>Пробел<td>прыжок: пешим и на коне, во всех играх</tr><tr><td>Shift верхом<td>камча: конь идёт на рывке, пока держишь</tr>");
+r("<tr><td>Shift<td>полный мах, конь быстро устаёт</tr><tr><td>Левая кнопка или пробел<td>камча: короткий рывок</tr>","<tr><td>Держать Shift<td>камча, рывок; конь устаёт, отпусти — отдышится</tr><tr><td>Пробел<td>прыжок</tr>");
 r("if(HASH=='#t')window.G_={","if(HASH=='#t')window.G_={HR,B,swg:()=>swing(),");
 fs.writeFileSync(__dirname+'/../'+(process.argv[2]||'index.html'),s);console.log('собрано',s.length);
