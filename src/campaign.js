@@ -18,7 +18,9 @@ function slotW(r,s){if(!r.hi)trail(r,0);const n=Math.ceil(r.n),sd=r.id%97,h1=HH(
  if(w>.001){const a=X-pl.x,b=Z-pl.z,l=Math.hypot(a,b)+.001,e=Math.max(l-4.5-h2*5,0)*.5*S_(62,26,l),nl=l-e*w,z=1-nl/l;o[0]=pl.x+a/l*nl;o[1]=pl.z+b/l*nl;o[2]+=-a/l*e*r.swr+hvx*z;o[3]+=-b/l*e*r.swr+hvz*z}return o}
 let nT=0,plT=0,sT=0,place=null,cnear=null,fol=null,folA=null,folT=0,kills=0;
 function spawn(r,s,x,z){const sd=r.id%97,h1=HH(sd,s),h2=h1*37.7%1,h3=h1*91.3%1,cav=!r.type,k=h2<.42?[.2,.095,.045]:h2<.6?[.055,.04,.034]:h2<.74?[.33,.19,.085]:h2<.86?[.36,.33,.3]:[.12,.06,.035];if(r.re&&r.re.delete(s)){x-=Math.sin(r.h)*7;z-=Math.cos(r.h)*7}
- const u=unit(cav?(h1<=.55?3:0):[0,0,1,3][r.type],r.side,x,z,{h:slotW(r,s)[4],hp:r.side?(cav?40:48):85,reg:r,sl:s,ty:r.type,sp:r.v,ph:r.ph+h1*6.283,sit:cav?1:0,k1:.75+.5*h2,c:k.map(v=>v*(.8+.4*h3)),s:.95+.1*h3,off:R(-1.5,1.5)});if(cav)u.horse=1;(r.hid=r.hid||new Map()).set(s,u)}
+ const u=unit(cav?(h1<=.55?3:0):[0,0,1,3][r.type],r.side,x,z,{h:slotW(r,s)[4],hp:r.side?(cav?40:48):85,reg:r,sl:s,ty:r.type,sp:r.v,ph:r.ph+h1*6.283,sit:cav?1:0,k1:.75+.5*h2,c:k.map(v=>v*(.8+.4*h3)),s:.95+.1*h3,off:R(-1.5,1.5)});if(cav)u.horse=1;(r.hid=r.hid||new Map()).set(s,u);return u}
+// один боец из строя становится живым: его несёт беркут
+function pick(r,x,z){if(r.n<1)return null;const n=Math.ceil(r.n);let b=-1,m=1e9,q=null;for(let i=0;i<30;i++){const s=Math.random()*n|0;if(r.hid&&r.hid.has(s))continue;const p=slotW(r,s),d=Math.hypot(p[0]-x,p[1]-z);if(d<m){m=d;b=s;q=p}}if(b<0)return null;return spawn(r,b,q[0],q[1])}
 function release(u){if(u.reg&&u.reg.hid)u.reg.hid.delete(u.sl);u.gone=1}
 const fd_=(x,z)=>{const e=eg.on&&eg.y-gy(eg.x,eg.z)<45;return Math.hypot(x-(e?eg.x:pl.x),z-(e?eg.z:pl.z))};
 function nearUp(){const cnt=[0,0];let dead=0;for(const r of regs)if(r.hid)for(const[s,u]of r.hid)if(u.t0&&time>u.t0){if(time<u.t0+45&&r.hid.size<r.n*.5){const p=slotW(r,s),d=fd_(p[0],p[1]);if(d>15&&d<75)continue}r.hid.delete(s);(r.re=r.re||new Set()).add(s)}

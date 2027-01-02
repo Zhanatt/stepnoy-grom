@@ -26,7 +26,7 @@ g.ph=r;recs.set(u,r)}
 const free=r=>{for(const x of r.b)W_.removeRigidBody(x.b);r.b=[]};
 function sync(u){const g=u.rg,r=g.ph;r.t+=0;const M_=r.b.map(x=>mat(x.b));r.pt.forEach((q,i)=>{g.P[i]=ap(M_[q[0]],q[1])});if(r.hat!=null){g.hm=M_[r.hat];g.P[15]=g.hm.slice(12,15)}if(r.sh!=null)g.sm=M_[r.sh];const p=g.P[0];u.x=p[0];u.z=p[2];
 if(!g.land&&p[1]<gy(p[0],p[2])+.3){g.land=1;thud(vol(p[0],p[2]));dust(p[0],p[2],9,1.2)}
-if(g.t>7&&!r.zz){const v=r.b[0].b.linvel();if(Math.hypot(v.x,v.y,v.z)<.35||g.t>14){r.zz=1;for(const x of r.b)x.b.sleep()}}g.off=r.b[0].b.isSleeping()||g.t>14?1:0}
+if(g.t>(recs.size>12?2.6:7)&&!r.zz){const v=r.b[0].b.linvel();if(Math.hypot(v.x,v.y,v.z)<(recs.size>12?.8:.35)||g.t>(recs.size>12?5:14)){r.zz=1;for(const x of r.b)x.b.sleep()}}g.off=r.b[0].b.isSleeping()||g.t>14?1:0}
 // ---- конь: те же кости, что у живого
 const HB=[[0,'z',.52,.29,260],[1,'y',.33,.1,38],[2,'z',.22,.08,18]];
 function horse(x,z,h,ph,sp,c,c1,im){if(!R3||dh.length>9)return false;floorNear(x,z);poseH(x,z,h,ph,cl(sp/8));const M0=[];for(let i=0;i<12;i++)M0.push(bm(i));const vx=Math.sin(h)*sp,vz=Math.cos(h)*sp,sd=Math.random()<.5?-1:1,w=[Math.cos(h)*sp*.16+Math.sin(h)*sd*2.6,R(-.6,.6),-Math.sin(h)*sp*.16+Math.cos(h)*sd*2.6],b=[];
@@ -41,7 +41,9 @@ function floorNear(){const e=typeof eg!='undefined'&&eg.on?eg:pl;floor(e.x,e.z)}
 function movers(){const L=[];if(pl.hs)L.push(pl.hs);for(const l of loose)L.push(l);for(const u of us)if(u.horse&&u.st!='dead')L.push(u);const N=L.map(h=>[h,(h.x-pl.x)**2+(h.z-pl.z)**2]).filter(q=>q[1]<900).sort((a,b)=>a[1]-b[1]).slice(0,14);while(kin.length<N.length){const b=W_.createRigidBody(R3.RigidBodyDesc.kinematicPositionBased().setTranslation(0,-500,0));W_.createCollider(R3.ColliderDesc.capsule(.6,.3).setRotation({x:.7071,y:0,z:0,w:.7071}).setFriction(.2),b);kin.push({b,h:null})}
 kin.forEach((k,i)=>{const h=N[i]?.[0];if(!h){if(k.h){k.b.setTranslation({x:i*4,y:-500,z:0},false);k.h=null}return}const p={x:h.x,y:gy(h.x,h.z)+.72,z:h.z},q={x:0,y:Math.sin(h.h/2),z:0,w:Math.cos(h.h/2)};if(k.h!=h){k.b.setTranslation(p,false);k.b.setRotation(q,false);k.h=h}else{k.b.setNextKinematicTranslation(p);k.b.setNextKinematicRotation(q)}})}
 return{init(m){R3=m;W_=new R3.World({x:0,y:-9.81,z:0});W_.numSolverIterations=6;gx=1e9},get on(){return!!R3},get n(){return{люди:recs.size,кони:dh.length,тела:W_?W_.bodies.len():0}},dh,horse,
-rag(u){if(!R3||u.pin||u.fallA&&falling.includes(u))return false;floorNear();if(Math.hypot(u.x-gx,u.z-gz)>44)return false;man(u);return true},sync,
+rag(u){if(!R3||u.pin||u.fallA&&falling.includes(u))return false;
+// дорогая физика только свежим и ближним, остальных ведёт лёгкий расчёт
+if(u.rg.nph||u.rg.t>.4&&!u.fallA)return false;{const L=eg.on?eg:pl,d=Math.hypot(u.x-L.x,u.z-L.z);let n=0;for(const r of recs.values())if(!r.zz)n++;if(n>=(d<9?16:d<22?11:5)){u.rg.nph=1;return false}}floorNear();if(Math.hypot(u.x-gx,u.z-gz)>44)return false;man(u);return true},sync,
 step(dt){if(!R3||dt<=0)return;for(const[u,r]of recs)if(!us.includes(u)||u.rg?.ph!=r||u.gone){free(r);recs.delete(u)}for(let i=dh.length-1;i>=0;i--){const h=dh[i];h.t+=dt;const p=h.b[0].translation();h.x=p.x;h.z=p.z;if(Math.hypot(p.x-pl.x,p.z-pl.z)>75||p.y<gy(p.x,p.z)-4||h.t>50){h.b.forEach(b=>W_.removeRigidBody(b));dh.splice(i,1)}}
 if(!recs.size&&!dh.length)return;floorNear();movers();const n=Math.max(1,Math.ceil(dt/.0125));W_.timestep=dt/n;for(let i=0;i<n;i++)W_.step();
 for(const r of recs.values())if(!r.b[0]?.b.isSleeping())for(const x of r.b){const v=x.b.linvel(),l=Math.hypot(v.x,v.y,v.z),p=x.b.translation();if(l>22)x.b.setLinvel({x:v.x*22/l,y:v.y*22/l,z:v.z*22/l},true);const y=gy(p.x,p.z);if(p.y<y-.35){x.b.setTranslation({x:p.x,y:y+.12,z:p.z},true);x.b.setLinvel({x:0,y:0,z:0},true)}}},

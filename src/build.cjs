@@ -335,7 +335,7 @@ r("const nf_=noFlames(e),","const nf_=noFlames(e).concat(whirlFx()),");
 r("if(eg.on&&!/^Key[MP]$/.test(e.code))return;","if(eg.on&&e.code=='KeyQ'){flock();return}if(eg.on&&e.code=='KeyE'){whirl();return}if(eg.on&&!/^Key[MP]$/.test(e.code))return;");
 r("if(ay.on&&ay.cam){e=","if(eg.on&&eg.tw>0){const w_=whirlCam(e,f);if(w_){e=w_.e;f=w_.f}}if(ay.on&&ay.cam){e=");
 r("falling.length=0;eg.cd=0;","falling.length=0;eg.cd=0;egReset();");
-r("return{ext,head:r=>{","return{ext,wound:(r,k)=>hit(r,k,null,1.6),follow,head:r=>{");
+r("return{ext,head:r=>{","return{ext,pick,pick,wound:(r,k)=>hit(r,k,null,1.6),follow,head:r=>{");
 r('<div id="ats"></div>','<div id="egs"><div><b>Q</b><span>Стая</span><i></i><em></em></div><div><b>E</b><span>Смерч</span><i></i><em></em></div></div><div id="ats"></div>');
 r("#ats{display:none;","#egs{display:none;position:fixed;right:34px;bottom:120px;gap:12px;pointer-events:none}#egs div{position:relative;width:92px;height:92px;background:#17110cd8;text-align:center;overflow:hidden;color:#f2e4cc}#egs .on{background:#8e2013}#egs b{display:block;font-weight:400;font-size:30px;margin-top:12px;color:#f0b871}#egs span{display:block;font-size:17px}#egs i{position:absolute;right:6px;top:4px;font-style:normal;font-size:14px}#egs em{position:absolute;left:0;bottom:0;width:100%;background:#000a}#ats{display:none;");
 r("ay,ayGame,ayC,","flock,whirl,ay,ayGame,ayC,");
@@ -398,7 +398,7 @@ r("<tr><td>Пробел<td>рывок коня</tr>","<tr><td>Держать Shi
 r("<tr><td>Пробел<td>уклониться</tr>","<tr><td>Пробел<td>прыжок: пешим и на коне, во всех играх</tr><tr><td>Shift верхом<td>камча: конь идёт на рывке, пока держишь</tr>");
 r("<tr><td>Shift<td>полный мах, конь быстро устаёт</tr><tr><td>Левая кнопка или пробел<td>камча: короткий рывок</tr>","<tr><td>Держать Shift<td>камча, рывок; конь устаёт, отпусти — отдышится</tr><tr><td>Пробел<td>прыжок</tr>");
 // ---- сорок чилтенов
-r("function eagleDraw(put,vis){",rd_('duhi.js')+rd_('chilten.js')+"\nfunction eagleDraw(put,vis){");
+r("function eagleDraw(put,vis){",rd_('boy.js')+rd_('duhi.js')+rd_('chilten.js')+"\nfunction eagleDraw(put,vis){");
 r("function eagleStep(dt){","function eagleStep(dt){chStep(dt);");
 r("egReset();over=0;","egReset();chReset();over=0;");
 r("concat(whirlFx()),","concat(whirlFx(),chFx()),");
@@ -429,8 +429,8 @@ r("if(u.rg)return;u.hp-=d;","if(u.rg)return;if(byP&&u.team)chPow(Math.min(d,u.hp
 r("<tr><td>Y (Н)<td>","<tr><td colspan=\"2\">Твои удары и убийства ускоряют перезарядку всех сил</tr><tr><td>Y (Н)<td>");
 r('<div id="egs">','<div id="chd" style="position:fixed;inset:0;pointer-events:none;opacity:0;display:none;background:radial-gradient(ellipse at 50% 55%,#05060a33 20%,#020308cc 100%)"></div><div id="egs">');
 // ---- кто за кадром: считаем по настоящему направлению взгляда, с наклоном вниз и вверх
-r("function render(){size();","const offV=(x,z,d,e,f)=>{const dy=gy(x,z)+1.2-e[1],al=(x-e[0])*f[0]+dy*f[1]+(z-e[2])*f[2],D=Math.hypot(d,dy);return al<-4||D>9&&al<D*.3};\nfunction render(){size();");
-r("al=dx*f[0]+dz*f[2],bk=al<-4||(d>12&&al<d*.45);","bk=offV(u.x,u.z,d,e,f);");
+r("function render(){size();","const offV=(x,z,d,e,f,y)=>{const dy=(y??gy(x,z)+1.2)-e[1],al=(x-e[0])*f[0]+dy*f[1]+(z-e[2])*f[2],D=Math.hypot(d,dy);return al<-4||D>9&&al<D*.3};\nfunction render(){size();");
+r("al=dx*f[0]+dz*f[2],bk=al<-4||(d>12&&al<d*.45);","bk=offV(u.x,u.z,d,e,f,u.rg?u.rg.P[0][1]:undefined);");
 r("al=dx*f[0]+dz*f[2];return{d,b:al<-3||d>12&&al<d*.45}","b=offV(x,z,d,e,f);return{d,b}");
 // ---- эффект скорости: мир смазывается по ходу коня (ближнее сильнее, горы почти нет), всадник и скачущие рядом остаются чёткими
 r("const DV=BV.replace(",`const MF=\`in vec2 v;out vec4 o;uniform sampler2D s;uniform highp sampler2D b,g;uniform vec4 pj;uniform vec2 nf;uniform float hv;uniform vec3 mv,hc,hh,hu;uniform vec4 ot[6];uniform float k;
@@ -457,5 +457,14 @@ r("(ch?2.1:1.75):t==pl?3.5:2.1;","(ch?2.1:1.75):t==pl?3.1+1.1*Math.sin(time*.9+u
 r("u.gt-=dt;u.g+=","u.x0_=u.x0_??R(6.28);u.gt-=dt;u.g+=");
 // отбитый айыл: оставшиеся монголы тоже не стоят, а падают в последнем бою
 r("const fin=kb.on||at.on||ay.on?0:big?","if(won&&!big&&stage==4)for(const u of us)if(u.team&&u.st!='dead'){u.st=u.st=='watch'?'go':u.st;u.fin=(u.fin??R(.2,4))-dt;if(u.fin<0)kill(u)}const fin=kb.on||at.on||ay.on?0:big?");
-r("if(HASH=='#t')window.G_={","if(HASH=='#t')window.G_={HR,B,BK:BKT,CH,chCall:()=>chCall(),us_:()=>us,swg:()=>swing(),au:(c,m,n)=>{ac=c;mst=m;audio.n=n},DUF:{duMoan,duWhis,duGrowl,duWail,duCall,duBye,duBed},");
+// ---- когти: держит та птица, что схватила; живой вырывается на каждом шаге
+r("w=(k+1)/n,x=Math.cos(eg.yaw)*.17,z=Math.sin(eg.yaw)*.17;","w=(k+1)/n,hb=u.hb||eg,x=Math.cos(hb.yaw)*.17,z=Math.sin(hb.yaw)*.17;");
+r("v[0]+=(eg.vx-v[0])*q;v[1]+=(eg.vy-v[1])*q*.5;v[2]+=(eg.vz-v[2])*q}","const hb=u.hb||eg;v[0]+=(hb.vx-v[0])*q*.5;v[1]+=(hb.vy-v[1])*q*.25;v[2]+=(hb.vz-v[2])*q*.5}");
+r("const o=g.P.map(p=>[...p]);","if(u.liv)strug(u,h);const o=g.P.map(p=>[...p]);");
+r("const fin=kb.on||at.on||ay.on?0:","const fin=kb.on||at.on||ay.on||!big&&us.some(u=>u.liv)?0:");
+// ---- звуки ударов
+r("dust(u.x,u.z,2,.7);thud(v*.9);","dust(u.x,u.z,2,.7);thud(v*.5);boHit(u,d);");
+r("clang=(v=1)=>{","clang=(v=1)=>{if(BO.b.met){if(v>.03&&ac&&play){const t=ac.currentTime;if(t>(BO.l.met||0)){BO.l.met=t+.045;const s=ac.createBufferSource(),g=ac.createGain(),A=BO.b.met;s.buffer=A[Math.random()*A.length|0];s.playbackRate.value=R(.88,1.15);g.gain.value=Math.min(.8,.5*v);s.connect(g).connect(mst);s.start()}}return}");
+r("HR.hit=Math.min(1.2,HR.hit+.35+d*.02);","HR.hit=Math.min(1.2,HR.hit+.35+d*.02);if(d>3){bo('cut',pl.x,pl.z,.75);bo('grunt',pl.x,pl.z,.6,.92,.04)}");
+r("if(HASH=='#t')window.G_={","if(HASH=='#t')window.G_={HR,B,BK:BKT,CH,chCall:()=>chCall(),us_:()=>us,swg:()=>swing(),BO,boMk,boInit:()=>boInit(),flock:()=>flock(),grab:u=>grab(u),drp:()=>drop(),au:(c,m,n)=>{ac=c;mst=m;audio.n=n},DUF:{duMoan,duWhis,duGrowl,duWail,duCall,duBye,duBed},");
 fs.writeFileSync(__dirname+'/../'+(process.argv[2]||'index.html'),s);console.log('собрано',s.length);
