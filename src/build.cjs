@@ -397,5 +397,25 @@ r("if(at.on)atHand(a,d);","if(at.on||kb.on&&HR.nit)atHand(a,d);");r("if(at.on)at
 r("<tr><td>Пробел<td>рывок коня</tr>","<tr><td>Держать Shift<td>камча, рывок коня</tr><tr><td>Пробел<td>прыжок на коне</tr>");
 r("<tr><td>Пробел<td>уклониться</tr>","<tr><td>Пробел<td>прыжок: пешим и на коне, во всех играх</tr><tr><td>Shift верхом<td>камча: конь идёт на рывке, пока держишь</tr>");
 r("<tr><td>Shift<td>полный мах, конь быстро устаёт</tr><tr><td>Левая кнопка или пробел<td>камча: короткий рывок</tr>","<tr><td>Держать Shift<td>камча, рывок; конь устаёт, отпусти — отдышится</tr><tr><td>Пробел<td>прыжок</tr>");
-r("if(HASH=='#t')window.G_={","if(HASH=='#t')window.G_={HR,B,swg:()=>swing(),");
+// ---- сорок чилтенов
+r("function eagleDraw(put,vis){",rd_('chilten.js')+"\nfunction eagleDraw(put,vis){");
+r("function eagleStep(dt){","function eagleStep(dt){chStep(dt);");
+r("egReset();over=0;","egReset();chReset();over=0;");
+r("concat(whirlFx()),","concat(whirlFx(),chFx()),");
+r("if(big)big.fx(use,VP,H);","if(big)big.fx(use,VP,H);chDraw(use,VP);");
+r("uniform float flash,vmf,hum;uniform highp sampler2DArray md;","uniform float flash,vmf,hum;uniform vec4 gho;uniform highp sampler2DArray md;");
+r("void main(){int m=int(Mt+.5);vec3 a=Cc,n=normalize(N),v=normalize(eye-P);",`void main(){int m=int(Mt+.5);vec3 a=Cc,n=normalize(N),v=normalize(eye-P);
+if(gho.x>0.){if(m==22)discard;float yy=P.y-gho.w,w1=fb(vec2(P.x+P.z,P.y*1.3-t*.9)*2.3+gho.z),ds_=w1*.75+yy*.12,ct=gho.y*1.25-.05;if(ds_<ct)discard;float nv=abs(dot(n,v)),fr=pow(1.-nv,2.2),L=dot(a,vec3(.33)),df=.35+.65*max(dot(n,normalize(sD+vec3(0.,.4,0.))),0.),ed=smoothstep(.1,0.,ds_-ct)*step(.001,gho.y);float dy=.55+.45*(1.-ngt.y);vec3 c=mix(vec3(.16,.34,.62),vec3(.62,.8,1.),L*.8)*df*1.1*dy+vec3(.55,.95,1.6)*fr*1.25+vec3(.5,.9,1.5)*pow(w1,3.)*.7+vec3(.55,.8,1.15)*ed;float al=(.4+.5*fr+.22*L)*mix(.35,1.,smoothstep(-.05,.75,yy))+ed*.25;o=vec4(c,clamp(al,0.,.95)*gho.x);return;}`);
+r("$('sk').childNodes.forEach((d,i)=>{if(i==3){","$('sk').childNodes.forEach((d,i)=>{if(i==4){chHud(d);return}if(i==3){");
+r("<div><b>Ё</b><span>Беркут</span><i></i></div>","<div><b>Ё</b><span>Беркут</span><i></i></div><div><b>Y</b><span>Чилтен</span><i></i></div>");
+r("if(e.code=='Backquote'||e.code=='KeyY'){launchEagle();return}","if(e.code=='KeyY'){chCall();return}if(e.code=='Backquote'){launchEagle();return}");
+r("if(e.code=='Backquote'||e.code=='KeyY')launchEagle();","");
+r("if(eg.on)d*=.3;","if(eg.on)d*=.3;if(CH.on)d*=.3;");
+r("<tr><td>Пробел<td>прыжок: пешим и на коне, во всех играх</tr>","<tr><td>Пробел<td>прыжок: пешим и на коне, во всех играх</tr><tr><td>Y (Н)<td>Кырк чилтен: сорок незримых всадников бьются за тебя 20 секунд</tr>");
+// ---- беркут-спутник
+r("function eagleDraw(put,vis){",rd_('berkut.js')+"\nfunction eagleDraw(put,vis){");
+r("function eagleStep(dt){","function eagleStep(dt){bkStep(dt);");
+r("HR.vis(vis);","HR.vis(vis);bkDraw(put,vis);");
+r("put(0,m);put(1,mul(m,M(RZ(-f),RY(-s))));put(2,mul(m,M(RZ(f),RY(s))));vis.push({u:{},d:4,B:B.slice(),m:EG,","if(HR.on&&!(eg.tw>0))bkEagle(m);else{put(0,m);put(1,mul(m,M(RZ(-f),RY(-s))));put(2,mul(m,M(RZ(f),RY(s))))}vis.push({u:{},d:4,B:B.slice(),m:HR.on&&!(eg.tw>0)?BKM:EG,");
+r("if(HASH=='#t')window.G_={","if(HASH=='#t')window.G_={HR,B,BK:BKT,CH,chCall:()=>chCall(),us_:()=>us,swg:()=>swing(),");
 fs.writeFileSync(__dirname+'/../'+(process.argv[2]||'index.html'),s);console.log('собрано',s.length);
