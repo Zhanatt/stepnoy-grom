@@ -398,7 +398,7 @@ r("<tr><td>Пробел<td>рывок коня</tr>","<tr><td>Держать Shi
 r("<tr><td>Пробел<td>уклониться</tr>","<tr><td>Пробел<td>прыжок: пешим и на коне, во всех играх</tr><tr><td>Shift верхом<td>камча: конь идёт на рывке, пока держишь</tr>");
 r("<tr><td>Shift<td>полный мах, конь быстро устаёт</tr><tr><td>Левая кнопка или пробел<td>камча: короткий рывок</tr>","<tr><td>Держать Shift<td>камча, рывок; конь устаёт, отпусти — отдышится</tr><tr><td>Пробел<td>прыжок</tr>");
 // ---- сорок чилтенов
-r("function eagleDraw(put,vis){",rd_('chilten.js')+"\nfunction eagleDraw(put,vis){");
+r("function eagleDraw(put,vis){",rd_('duhi.js')+rd_('chilten.js')+"\nfunction eagleDraw(put,vis){");
 r("function eagleStep(dt){","function eagleStep(dt){chStep(dt);");
 r("egReset();over=0;","egReset();chReset();over=0;");
 r("concat(whirlFx()),","concat(whirlFx(),chFx()),");
@@ -406,7 +406,7 @@ r("if(q.hr){HR.draw(dr,p,q,sh);continue}","if(q.hr==2){HR.dcopy(dr,p,q,sh);conti
 r("uniform float flash,vmf,hum;uniform highp sampler2DArray md;","uniform float flash,vmf,hum;uniform vec4 gho;uniform highp sampler2DArray md;");
 r("void main(){int m=int(Mt+.5);vec3 a=Cc,n=normalize(N),v=normalize(eye-P);",`void main(){int m=int(Mt+.5);vec3 a=Cc,n=normalize(N),v=normalize(eye-P);
 if(gho.x>1.){if(m==22)discard;float yy=P.y-gho.w,nv=abs(dot(n,v)),w1=fb(vec2(P.x+P.z,P.y*1.1-t*.55)*2.7+gho.z),w2=fb(vec2(P.x-P.z,P.y*2.-t*1.1)*5.+gho.z*2.),ct=gho.y*1.35-.05;if(gho.y>.001&&w1*.75+yy*.14<ct)discard;if(w1+yy*1.7<.5)discard;
-float L=dot(a,vec3(.33)),rm=pow(1.-nv,3.);vec3 c=vec3(.0035,.0038,.005)+vec3(.03,.034,.045)*rm*(.5+w2)+vec3(.02,.022,.03)*pow(max(dot(n,normalize(v+sD)),0.),24.);if(m==23||m==29)c=vec3(1.5,1.75,2.1)*(.75+.25*sin(t*2.3+gho.z*9.));o=vec4(mix(c,fog(c,P),.35),1.);return;}`);
+float L=dot(a,vec3(.33)),rm=pow(1.-nv,3.);vec3 c=vec3(.0035,.0038,.005)+vec3(.03,.034,.045)*rm*(.5+w2)+vec3(.02,.022,.03)*pow(max(dot(n,normalize(v+sD)),0.),24.);if(m==23||m==29)c=vec3(7.5,.16,.05)*(.8+.2*sin(t*2.3+gho.z*9.));o=vec4(mix(c,fog(c,P),.35),1.);return;}`);
 r("$('sk').childNodes.forEach((d,i)=>{if(i==3){","$('sk').childNodes.forEach((d,i)=>{if(i==4){chHud(d);return}if(i==3){");
 r("<div><b>Ё</b><span>Беркут</span><i></i></div>","<div><b>Ё</b><span>Беркут</span><i></i></div><div><b>Y</b><span>Чилтен</span><i></i></div>");
 r("if(e.code=='Backquote'||e.code=='KeyY'){launchEagle();return}","if(e.code=='KeyY'){chCall();return}if(e.code=='Backquote'){launchEagle();return}");
@@ -432,5 +432,22 @@ r('<div id="egs">','<div id="chd" style="position:fixed;inset:0;pointer-events:n
 r("function render(){size();","const offV=(x,z,d,e,f)=>{const dy=gy(x,z)+1.2-e[1],al=(x-e[0])*f[0]+dy*f[1]+(z-e[2])*f[2],D=Math.hypot(d,dy);return al<-4||D>9&&al<D*.3};\nfunction render(){size();");
 r("al=dx*f[0]+dz*f[2],bk=al<-4||(d>12&&al<d*.45);","bk=offV(u.x,u.z,d,e,f);");
 r("al=dx*f[0]+dz*f[2];return{d,b:al<-3||d>12&&al<d*.45}","b=offV(x,z,d,e,f);return{d,b}");
-r("if(HASH=='#t')window.G_={","if(HASH=='#t')window.G_={HR,B,BK:BKT,CH,chCall:()=>chCall(),us_:()=>us,swg:()=>swing(),");
+// ---- эффект скорости: мир смазывается по ходу коня (ближнее сильнее, горы почти нет), всадник и скачущие рядом остаются чёткими
+r("const DV=BV.replace(",`const MF=\`in vec2 v;out vec4 o;uniform sampler2D s;uniform highp sampler2D b,g;uniform vec4 pj;uniform vec2 nf;uniform float hv;uniform vec3 mv,hc,hh,hu;uniform vec4 ot[6];uniform float k;
+float lz(vec2 u){float d=texture(b,u).r*2.-1.;return 2.*nf.x*nf.y/(nf.y+nf.x-d*(nf.y-nf.x));}
+float kp(vec2 u,float z){vec3 q=vec3((u*2.-1.)*pj.xy*z,z)-hc;float a=dot(q,hh),c=dot(q,hu);vec3 r=q-hh*a-hu*c;if(hv>.5&&texture(g,u).r<.9999)return 0.;return smoothstep(.82,1.2,length(vec3(a/1.75,c/1.55,length(r)/.95)))*smoothstep(.7,1.3,z);}
+void main(){vec2 u=v*.5+.5;float z=lz(u);vec4 c0=texture(s,u);float m=kp(u,z);vec3 p=vec3((u*2.-1.)*pj.xy*z,z);for(int i=0;i<6;i++)if(ot[i].w>0.)m*=mix(1.,smoothstep(.9,1.7,length(p-ot[i].xyz)),.85);
+vec3 p2=p-mv;p2.z=max(p2.z,.25);vec2 d=(p2.xy/(p2.z*pj.xy)*.5+.5)-u;
+vec2 c=mv.z>.05?mv.xy/(mv.z*pj.xy)*.5+.5:vec2(.5);c=clamp(c,vec2(.1),vec2(.9));vec2 w=u-c;float e=smoothstep(.16,.75,length(w*vec2(1.25,1.)));d+=w*e*.13*k;float l=length(d);d*=min(1.,.2/max(l,1e-4));d*=m;
+vec3 a=min(c0.rgb,vec3(24.));float n=1.,j=h1(gl_FragCoord.xy+fract(t)*57.);if(m>.01)for(int i=0;i<18;i++){vec2 q=clamp(u+d*((float(i)+j)/18.-.5),vec2(.001),vec2(.999));float g=.03+.97*kp(q,lz(q));a+=min(texture(s,q).rgb,vec3(24.))*g;n+=g;}a/=n;
+float an=atan(w.y,w.x)*38.,id=floor(an),h=h1(vec2(id,7.)),f=fract(h*9.+t*(1.6+h*2.)-length(w)*1.1),ln=step(.72,h)*smoothstep(.5,.12,abs(fract(an)-.5))*smoothstep(.0,.25,f)*smoothstep(.6,.25,f);a+=(a*.55+.035)*ln*e*k*m;
+o=vec4(mix(c0.rgb,a,smoothstep(0.,.12,k)),c0.a);}\`;
+const DV=BV.replace(`);
+r("pC=prog(QV,CF),","pC=prog(QV,CF),pM=prog(QV,MF),");
+r("let dT,aoT,","let dT,aoT,moT,hvT,");r("for(const o of[full,q1,q2,q3])","for(const o of[full,q1,q2,q3,moT,hvT])");r("full=tgt(w,h);","full=tgt(w,h);moT=tgt(w,h);hvT=tgt(w,h);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,null,0);gl.deleteTexture(hvT.x);hvT.x=tex(w,h,gl.DEPTH_COMPONENT24,gl.DEPTH_COMPONENT,gl.UNSIGNED_INT,gl.NEAREST);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.TEXTURE_2D,hvT.x,0);gl.drawBuffers([gl.NONE]);gl.readBuffer(gl.NONE);");
+r(" ps_(pC,null,[full,q1,q3,aoT],",` const sf=HR.sf||0;if(sf>.01&&pl.hs){const o=pl.hs,V=(x,y,z)=>[x*iV[0]+y*iV[1]+z*iV[2],x*iV[4]+y*iV[5]+z*iV[6],x*f[0]+y*f[1]+z*f[2]],sn=Math.sin(o.h),cs=Math.cos(o.h),q=sf*(at.on||kb.on?.05:.075)*Math.max(o.sp,9),O=new Float32Array(24);let n=0;for(const u of us)if(n<6&&u.horse&&u.st!='dead'&&Math.hypot(u.x-o.x,u.z-o.z)<22&&u.sp>o.sp*.6&&Math.cos(u.h-o.h)>.6){O.set([...V(u.x-e[0],gy(u.x,u.z)+1.3-e[1],u.z-e[2]),1],n++*4)}
+  const hv=!HR.tpc();if(hv){gl.bindFramebuffer(gl.READ_FRAMEBUFFER,ms.f);gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER,hvT.f);gl.blitFramebuffer(0,0,W,H,0,0,W,H,gl.DEPTH_BUFFER_BIT,gl.NEAREST)}ps_(pM,moT,[full,dT,hvT],p=>{gl.uniform1f(p.u('hv'),hv?1:0);gl.uniform4f(p.u('pj'),asp/fo,1/fo,0,0);gl.uniform2f(p.u('nf'),big?.12:.05,big?9500:2600);gl.uniform3fv(p.u('mv'),V(sn*q,0,cs*q));gl.uniform3fv(p.u('hc'),V(o.x+sn*.15-e[0],gy(o.x,o.z)+1.4+(o.jp||0)-e[1],o.z+cs*.15-e[2]));gl.uniform3fv(p.u('hh'),V(sn,0,cs));gl.uniform3fv(p.u('hu'),V(0,1,0));gl.uniform4fv(p.u('ot[0]'),O);gl.uniform1f(p.u('k'),sf);gl.uniform1f(p.u('t'),time%1e3)})}
+ ps_(pC,null,[sf>.01&&pl.hs?moT:full,q1,q3,aoT],`);
+r("HR.tpc()&&!at.on?HR.fov(72):","HR.tpc()&&!at.on?HR.fov(72)+(HR.sf||0)*13:");
+r("if(HASH=='#t')window.G_={","if(HASH=='#t')window.G_={HR,B,BK:BKT,CH,chCall:()=>chCall(),us_:()=>us,swg:()=>swing(),au:(c,m,n)=>{ac=c;mst=m;audio.n=n},DUF:{duMoan,duWhis,duGrowl,duWail,duCall,duBye,duBed},");
 fs.writeFileSync(__dirname+'/../'+(process.argv[2]||'index.html'),s);console.log('собрано',s.length);
