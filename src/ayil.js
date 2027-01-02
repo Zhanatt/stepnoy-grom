@@ -65,8 +65,8 @@ function ayStart(){if(ay.on)ayLeave();ay.on=1;ay.N=npcs;ay.t=0;ay.cv=[];ay.cam=n
  us=[];pl.mt=false;pl.eh=0;pl.x=0;pl.z=27;pl.yaw=PI;pl.pit=-.06;pl.y=gy(0,27);Object.assign(pl.hs,{x:3.6,z:25,h:.6,sp:0,call:0});sheep.forEach((q,i)=>{q.x=27+(i%4)*1.7+R(-.6,.6);q.z=29+(i>>2)*1.8+R(-.6,.6)});
  if(ay.want){const w=ay.want;ay.want=0;ayGame(w)}}
 function ayLeave(){if(!ay.on)return;ay.on=0;npcs=ay.N;ay.cam=null;for(const i of['ayh','ayk'])$(i).style.display='none';document.querySelectorAll('.ayb').forEach(b=>b.style.display='none')}
-// ---- о чём говорят: зависит от дел державы
-function ayCond(c){if(!c)return 1;const S=DL.S;if(!S||!S.dy)return 0;return c=='war'?Object.keys(S.W).some(k=>k.split('|').includes('kg')):c=='win'?DL.season()==3:c=='spr'?DL.season()==0:c=='hun'?S.hun!=null&&S.t-S.hun<3:c=='brn'?S.born!=null&&S.t-S.born<4:c=='new'?S.nk!=null&&S.t-S.nk<4:c=='baz'?DL.all('baz')>0:c=='tas'?DL.all('tas')>0:0}
+// ---- разговоры без условий (условия зависели от карты, её больше нет)
+function ayCond(c){return c?0:1}
 function ayPick(a,b){const L=[];AYD.forEach((d,i)=>{if(!ayCond(d[2]))return;const w=(d[2]?3:1)/(1+(d.u||0)*2);if(d[0]==a.ro&&d[1]==b.ro)L.push([i,a,b,w]);else if(d[0]==b.ro&&d[1]==a.ro)L.push([i,b,a,w])});let s=L.reduce((x,l)=>x+l[3],0)*Math.random();for(const l of L)if((s-=l[3])<=0)return l;return L[0]}
 const ayFree=n=>!n.cv&&!n.mut&&n.st=='post'&&!(n.tl>time);
 function ayTalkStep(dt){ay.nx-=dt;if(ay.nx<0&&ay.md=='walk'){ay.nx=R(1.2,2.6);if(ay.cv.length<5){const M_=npcs.filter(n=>ayFree(n)&&!n.fix&&n.t<0).sort(()=>Math.random()-.5);for(const a of M_){const B_=npcs.filter(n=>n!=a&&ayFree(n)&&Math.hypot(n.x-a.x,n.z-a.z)<30&&ayPick(a,n)).sort(()=>Math.random()-.5);if(!B_.length)continue;const b=B_[0],[i,p,q]=ayPick(a,b);AYD[i].u=(AYD[i].u||0)+1;const c={i,p,q,a,b,k:-1,t:0};a.cv=b.cv=c;a.st='go';a.lt=0;ay.cv.push(c);break}}}
@@ -84,11 +84,11 @@ function ayWalk(dt){let b=null,bd=2.3;ay.nr=null;for(const[k,t]of AYS){const d=M
 // хан заговорил с человеком
 function ayAsk(n){const k={u:'ayu',w:'ayw',c:'ayk',e:'aye',m:'aym'}[n.ro],L=SAY[k],l=L[(n.ai=(n.ai??-1)+1)%L.length];if(n.cv){n.cv.end=1}n.l=l;n.lt_=time+2+l[0].length*.06;n.tl=n.lt_;if(!TEST&&play)voPlay(l[0],n.nm)}
 function ayGame(k){audio();if(k=='chu')chuStart();else if(k=='kur')kurStart(0);else if(k=='kyz'){at.kzq=1;at.ry=1;begin(9);wx={...wxT(8)}}else if(k=='atc'){at.ry=1;begin(9);wx={...wxT(8)}}else if(k=='kbo'){begin(8);wx={...wxT(7)}}}
-function ayKey(c){if(c=='KeyP')return mTog();if(ay.md!='walk'){if(c=='KeyF'&&!DM.ty)return ayBack();if(ay.md=='kur')kurKey(c);return}if(c=='KeyF'){if(ay.nr&&!(ay.np&&Math.hypot(ay.np.x-pl.x,ay.np.z-pl.z)<1.3))ayGame(ay.nr[0]);else if(ay.np)ayAsk(ay.np);else mount()}if(c=='Space')dodge()}
+function ayKey(c){if(c=='KeyP')return mTog();if(ay.md!='walk'){if(c=='KeyF')return ayBack();if(ay.md=='kur')kurKey(c);return}if(c=='KeyF'){if(ay.nr&&!(ay.np&&Math.hypot(ay.np.x-pl.x,ay.np.z-pl.z)<1.3))ayGame(ay.nr[0]);else if(ay.np)ayAsk(ay.np);else mount()}if(c=='Space')dodge()}
 function ayMouse(b,d){if(ay.md=='chu')chuMouse(b,d);else if(ay.md=='kur'&&d&&!b)kurKey('Space')}
 function ayBack(){const c=ay.md=='chu'?ayC.chu:ayC.kur;ay.md='walk';ay.cam=null;ay.K=ay.G=null;for(const n of npcs)if(n.kp){n.kp=0;n.x=n.px;n.z=n.pz;n.h=n.ph_;n.st='post'}pl.x=c[0]+(ay.md0=='kur'?0:3);pl.z=c[1]+5.6;pl.yaw=PI;pl.pit=-.05;pl.y=gy(pl.x,pl.z);pl.vx=pl.vz=0}
-// конец игры: место уходит на карту или остаёмся в айыле
-function ayEnd(p){ay.pl=p;if(DM.ty){won=true;stT=9}else ayBack()}
+// конец игры: возвращаемся в айыл
+function ayEnd(p){ay.pl=p;ayBack()}
 // ---- позы за делом
 const ayR=(n,H,o)=>{const y=gy(n.x,n.z)+H*n.s;poseW(M(T(n.x,y,n.z),RY(n.h),S(n.s)),{sp:0,nm:1,ph:0,a:0,lean:.05,tw:0,hip:0,hy:0,nod:0,arm:[.12,.14,.25,0,0],sh:[.12,.14,.25,0,0],lg2:L0_,...o})};
 function ayPose(n){if(n.kp){kurPose(n);return 1}if(n.sp>.12)return 0;const t=time,p=n.id*1.7,sp=n.lt_>t,cv=n.cv&&n.cv.k>=0,at_=n.tl>t,talk=cv||at_,g=sp?1:0;n.g_=mix(n.g_||0,g,.12);const q=n.g_,ls=talk&&!sp,hy=cl(n.lk||0,-1,1)*.85+Math.sin(t*.5+p)*.08*(talk?0:1),nod=(ls?.07*Math.max(0,Math.sin(t*2.3+p)):0)+q*.05*Math.sin(t*5+p),
@@ -172,7 +172,7 @@ const ayIdle=[...Array(13)].map((_,i)=>({x:i?Math.sin(i*2.4)*.13*Math.sqrt(i)*1.
 // ---- подписи и облачка речи
 function ayHud(){if(!ay.on)return;for(const i of['sk','wpn','cn','cap','mm'])$(i).style.display='none';$('hp').parentNode.style.visibility=$('st').parentNode.style.visibility='hidden';const h=$('ayh'),k=$('ayk'),G=ay.G,K=ay.K;let s='',t='',w=null;
  if(ay.md=='walk'){t=ay.nr?'F — '+ay.nr[1]:ay.np&&!(ay.np.tl>time)?'F — поговорить: '+ay.np.nm:''}
- else if(G){s='<b>'+G.sc[0]+' : '+G.sc[1]+'</b><span>до 12 очков</span><span>'+(G.tn?'Бросает '+G.o.nm:'Твой бросок')+'</span>';w=G.tn?0:G.ch;t=DM.ty?'':'F — закончить игру'}
+ else if(G){s='<b>'+G.sc[0]+' : '+G.sc[1]+'</b><span>до 12 очков</span><span>'+(G.tn?'Бросает '+G.o.nm:'Твой бросок')+'</span>';w=G.tn?0:G.ch;t='F — закончить игру'}
  else if(K){s='<b>'+(K.r+1)+' / 3</b><span>A, D — раскачать</span><span>пробел — бросок</span><span>S — устоять</span>';w=K.st;t=K.dip>0?'Держи S':Math.abs(K.s)>.58&&K.ph=='go'?'Пробел!':''}
  if(ay.h_!=s)h.innerHTML=ay.h_=s;h.style.display=s?'block':'none';if(ay.k_!=t+(w!=null)){ay.k_=t+(w!=null);k.firstChild.textContent=t}k.style.display=t||w!=null?'block':'none';k.lastChild.style.display=w!=null?'block':'none';if(w!=null)k.lastChild.firstChild.style.width=w*100+'%';
  const L=kVP?npcs.filter(n=>n.lt_>time&&n.l).map(n=>[Math.hypot(n.x-pl.x,n.z-pl.z),n]).filter(q=>q[0]<15&&ay.md=='walk').sort((a,b)=>a[0]-b[0]).slice(0,4):[],E=document.querySelectorAll('.ayb');E.forEach((e,i)=>{const q=L[i];if(!q){e.style.display='none';return}const n=q[1],y=gy(n.x,n.z)+(n.jb=='sit'||n.jb=='man'?1.15:n.st=='post'&&/felt|kid/.test(n.jb)?1.3:1.98)*n.s+.12,v=kVP,c=v[3]*n.x+v[7]*y+v[11]*n.z+v[15];if(c<.3){e.style.display='none';return}const X=((v[0]*n.x+v[4]*y+v[8]*n.z+v[12])/c*.5+.5)*innerWidth,Y=(.5-(v[1]*n.x+v[5]*y+v[9]*n.z+v[13])/c*.5)*innerHeight,k=cl(1.15-q[0]*.045,.55,1);if(e.t_!=n.l[0]+n.nm){e.t_=n.l[0]+n.nm;e.innerHTML='<i>'+n.nm+'</i>'+n.l[0]+'<small>'+n.l[1]+'</small>'}e.style.display='block';e.style.opacity=cl((15-q[0])/4);e.style.transform='translate('+X.toFixed(1)+'px,'+Y.toFixed(1)+'px) scale('+k.toFixed(3)+') translate(-50%,-100%)'})}

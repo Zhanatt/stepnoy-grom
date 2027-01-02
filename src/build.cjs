@@ -283,21 +283,7 @@ r("if(q.d>90||q.b&&q.d>25)continue;poseN(n);","if(q.d>(n.at?150:90)||q.b&&q.d>25
 r(" const vis=[];for(const u of us){"," const vis=[],nh_=[];eyeW=e;for(const u of us){");r(" const scene=(p,vp)=>{"," NO.H=nh_;const scene=(p,vp)=>{");
 // меню и пауза 30 кадров, игра до ~120: не занимать видеокарту целиком
 r("function frame(ms_){","function frame(ms_){if(!TEST&&last&&ms_>last&&ms_-last<(play?5.4:30)){requestAnimationFrame(frame);return}");
-// ================= көчмөндөр дүйнөсү
-r("// ---------- кадр\n",rd_('dunuyo_law.js')+rd_('dunuyo.js')+"// ---------- кадр\n");
-r('#ats{display:none;',"#dw{display:none;position:fixed;inset:0;z-index:7;background:#14100c}#dk,#do{position:absolute;inset:0;width:100%;height:100%}#do{touch-action:none;cursor:pointer}#dh{position:absolute;left:0;top:0;right:0;display:flex;gap:34px;align-items:center;padding:12px 28px 26px;background:linear-gradient(#120c07e6,#120c0700);pointer-events:none;font-size:16px}#dh>div{pointer-events:auto}#dh small{display:block;font-size:14px;color:#cdbb99}#dh b{font-weight:400;font-size:23px;color:#fff3d8;font-variant-numeric:tabular-nums}#dh .s{min-width:190px;color:#cdbb99}#dh .s b{display:block;color:#f0b871}#dh i{font-style:normal;margin-left:7px;color:#a5c97a}#dh i.m{color:#ef8468}#dp{position:absolute;right:22px;top:92px;width:310px;max-height:calc(100vh - 210px);overflow:auto;background:#17110cf6;padding:18px 20px;font-size:16px;scrollbar-width:thin;scrollbar-color:#6b5438 #0000}#dp h3{margin:0;font-weight:400;font-size:27px;color:#fff3d8}#dp h4{margin:18px 0 6px;font-weight:400;font-size:16px;color:#f0b871}#dp p{font-size:16px;line-height:1.4;margin:4px 0 12px;color:#dccdb0}#dp td{font-size:15.5px;padding:3px 14px 3px 0;vertical-align:top;line-height:1.4}#dp td:first-child{color:#b7a482}#dp td .on{color:#ffe2a0}#dp em{font-style:normal;color:#ef8468}#dp .d{display:inline-block;width:12px;height:12px;margin-right:8px}#dp button{display:block;width:100%;margin:7px 0 0;padding:9px 13px;font-size:17px;text-align:left;background:#5d4125}#dp button:hover{background:#7a5631}#dp button small{display:block;font-size:13.5px;color:#e2d0ab}#dp button:disabled,#dn:disabled{opacity:.42;cursor:default}#dl{position:absolute;left:22px;bottom:26px;width:390px;background:#17110cd0;padding:9px 16px 13px;font-size:16px;line-height:1.35;text-shadow:0 1px 4px #000,0 0 3px #000;pointer-events:none}#dl div{margin-top:5px;color:#e9dcc0}#dl .g{color:#b9dc8c}#dl .b{color:#ffa088}#dl .w{color:#e6c07e}#dn{position:absolute;right:22px;bottom:26px;width:310px;margin:0}#db{position:absolute;right:22px;top:18px}#db button{margin:0 0 0 8px;padding:9px 16px;font-size:16px;background:#5d4125}#dt{position:absolute;left:50%;top:104px;transform:translateX(-50%);max-width:640px;text-align:center;font-size:22px;line-height:1.35;background:#17110cd8;padding:10px 22px;opacity:0;transition:opacity .4s;pointer-events:none}#dt b{font-weight:400;color:#f0b871;font-size:26px}#dq,#dz{display:none;position:absolute;inset:0;align-items:center;justify-content:center;background:#0d0906a0}#dz{font-size:26px;background:#14100c}#dq>div{width:min(560px,90vw);background:#1d150e;padding:30px 34px}#dq h2{margin:0 0 12px;font-weight:400;font-size:34px;color:#f0b871}#dq p{font-size:18px;line-height:1.5}#dq .v{display:inline-block;width:50%;vertical-align:top;margin-bottom:14px;color:#cdbb99}#dq .v b{display:block;font-weight:400;font-size:34px;color:#fff3d8}#dq button{display:block;width:100%;margin:9px 0 0;font-size:19px;padding:12px 18px}#dq button.g{background:#5d4125}"+'#ats{display:none;');r('<div id="ats"></div>',"<div id=\"dw\"><canvas id=\"dk\"></canvas><canvas id=\"do\"></canvas><div id=\"dh\"></div><div id=\"dl\"></div><div id=\"dp\"></div><button id=\"dn\">Закончить сезон</button><div id=\"db\"><button id=\"dr\">Заново</button><button id=\"dx\">В меню</button></div><div id=\"dt\"></div><div id=\"dq\"></div><div id=\"dz\">Открываю карту степи…</div></div>"+'<div id="ats"></div>');
-r('<button id="kk" class="g" style="margin-left:0">','<button id="kd" class="g" style="margin-left:0">Мир кочевников: карта</button><br><button id="kk" class="g" style="margin-left:0">');
-r("$('ka').onclick=","DM.init();$('ka').onclick=");
-r("requestAnimationFrame(frame);return}const rd=","requestAnimationFrame(frame);return}if(DM.on&&!play){const rd=Math.min(.05,(ms_-last)/1000||.016);last=ms_;if(!TEST)tracks(rd);DM.frame(ms_);requestAnimationFrame(frame);return}const rd=");
-r("a_=stage==9;leaveBig();","a_=stage==9;DM.grab();leaveBig();");r("document.exitPointerLock();showMenu(1)}}","document.exitPointerLock();showMenu(1);DM.back()}}");
-r("if(n==7)big.start(agM,","if(n==7&&DM.bt)big.start(1,DM.bt.n,[3000,3000,3000,3000],DM.bt.en,2,DM.bt.nm);else if(n==7)big.start(agM,");r("function begin(n){","function begin(n){if(n!=7)DM.bt=null;if(n!=9)DM.ty=0;");
-r("$('g1').onclick=()=>{","$('g1').onclick=()=>{DM.bt=null;");r("$('g2').onclick=()=>{","$('g2').onclick=()=>{DM.bt=null;");r("$('ka').onclick=()=>launch(9)","$('ka').onclick=()=>{DM.ty=0;launch(9)}");
-r("document.onpointerlockchange=()=>{","document.onpointerlockchange=()=>{if(DM.on)return;");
-r("kbs:'Кок-бору: начало'","ayu:'Кузнец хану',ayw:'Женщина хану',ayk:'Ребёнок хану',aye:'Аксакал хану',aym:'Джигит хану',ayz:'Кыз куумай: девушка зовёт',ayo:'Кыз куумай: догнал',ayj:'Кыз куумай: теперь ты убегай',ayb:'Күрөш: болельщики',ayc:'Чүкө: болельщики',ayd0:'Разговор 1: аксакал и мужчина',ayd1:'Разговор 2: женщина и женщина',ayd2:'Разговор 3: ребёнок и ребёнок',ayd3:'Разговор 4: женщина и ребёнок',ayd4:'Разговор 5: мужчина и кузнец',ayd5:'Разговор 6: мужчина и мужчина',ayd6:'Разговор 7: аксакал и ребёнок',ayd7:'Разговор 8: женщина и аксакал',ayd8:'Разговор 9: женщина и женщина',ayd9:'Разговор 10: мужчина и мужчина',ayd10:'Разговор 11: аксакал и аксакал',ayd11:'Разговор 12: кузнец и ребёнок',ayd12:'Разговор 13: мужчина и мужчина',ayd13:'Разговор 14: женщина и мужчина',ayd14:'Разговор 15: аксакал и мужчина',ayd15:'Разговор 16: женщина и женщина',ayd16:'Разговор 17: женщина и аксакал',ayd17:'Разговор 18: аксакал и мужчина',ayd18:'Разговор 19: мужчина и женщина',ayd19:'Разговор 20: мужчина и мужчина',ayd20:'Разговор 21: аксакал и ребёнок',dnm:'Орда кочует',dnw:'Война',dnv:'Победа',dnl:'Поражение',dnt:'Послы',dny:'Той',dnk:'Зима',kbs:'Кок-бору: начало'");
-r("const VG=[","Object.assign(SAY,{dnm:[['Ордо көчтү, жолубуз ачык болсун!','Орда откочевала, пусть путь будет открыт!']],dnw:[['Согушка камынгыла!','Готовьтесь к войне!']],dnv:[['Бул жер эми биздики!','Эта земля теперь наша!']],dnl:[['Бүгүн жеңилдик, эртең турабыз!','Сегодня проиграли, завтра поднимемся!']],dnt:[['Элчилер келди, ханым!','Прибыли послы, мой хан!']],dny:[['Той башталсын!','Пусть начнётся той!']],dnk:[['Кыш катаал болот, малды сактагыла!','Зима будет суровой, берегите скот!']]});const VG=[['Мир кочевников',k=>k.startsWith('dn')],");
-r("(w?'Моңгол колу талкаланды. '","(w?DM.bt?'Душман талкаланды. ':'Моңгол колу талкаланды. '");r("', моңголдордуку '+big.nf","(DM.bt?', душмандыкы ':', моңголдордуку ')+big.nf");
-r("'\\nМоңголдор '+nf(total(1))","'\\n'+(DM.bt&&DM.bt.f||'Моңголдор')+' '+nf(total(1))");r("say('Моңголдордун '+nf(b.N)","say((DM.bt?'Душмандын ':'Моңголдордун ')+nf(b.N)");
-r("NO,noSet,ZV,","DM,DL,NO,noSet,ZV,");
+r("kbs:'Кок-бору: начало'","ayu:'Кузнец хану',ayw:'Женщина хану',ayk:'Ребёнок хану',aye:'Аксакал хану',aym:'Джигит хану',ayz:'Кыз куумай: девушка зовёт',ayo:'Кыз куумай: догнал',ayj:'Кыз куумай: теперь ты убегай',ayb:'Күрөш: болельщики',ayc:'Чүкө: болельщики',ayd0:'Разговор 1: аксакал и мужчина',ayd1:'Разговор 2: женщина и женщина',ayd2:'Разговор 3: ребёнок и ребёнок',ayd3:'Разговор 4: женщина и ребёнок',ayd4:'Разговор 5: мужчина и кузнец',ayd5:'Разговор 6: мужчина и мужчина',ayd6:'Разговор 7: аксакал и ребёнок',ayd7:'Разговор 8: женщина и аксакал',ayd8:'Разговор 9: женщина и женщина',ayd9:'Разговор 10: мужчина и мужчина',ayd10:'Разговор 11: аксакал и аксакал',ayd11:'Разговор 12: кузнец и ребёнок',ayd12:'Разговор 13: мужчина и мужчина',ayd13:'Разговор 14: женщина и мужчина',ayd14:'Разговор 15: аксакал и мужчина',ayd15:'Разговор 16: женщина и женщина',ayd16:'Разговор 17: женщина и аксакал',ayd17:'Разговор 18: аксакал и мужчина',ayd18:'Разговор 19: мужчина и женщина',ayd19:'Разговор 20: мужчина и мужчина',ayd20:'Разговор 21: аксакал и ребёнок',kbs:'Кок-бору: начало'");
 // ================= айыл
 r("// ---------- кадр\n",rd_('ayil.js')+"// ---------- кадр\n");
 r("for(const n of npcs){if(Math.hypot(n.x-pl.x,n.z-pl.z)>85)continue;","if(!ay.on)for(const n of npcs){if(Math.hypot(n.x-pl.x,n.z-pl.z)>85)continue;");
@@ -308,7 +294,6 @@ r("function atHud(){if(!at.on||!stage)return;","function atHud(){if(!at.on||!sta
 r("const fin=kb.on||at.on?0:","const fin=kb.on||at.on||ay.on?0:");
 r("function atLeave(){if(!at.on)return;","function atLeave(){if(ay.on)ayLeave();if(!at.on)return;at.kz=0;");
 r("function begin(n){","function begin(n){if(n!=10&&ay.on)ayLeave();");
-r("if(n!=9)DM.ty=0;","if(n<9)DM.ty=0;");
 r("function atStart(){","function atStart(){at.kz=0;");r("pl.y=gy(pl.x,pl.z)}\nfunction atLeave","pl.y=gy(pl.x,pl.z);if(at.kzq){at.kzq=0;kzStart()}}\nfunction atLeave");
 r("at.on?at.N:npcs)","at.on?at.N:ay.on?ay.N:npcs)");
 r("if(at.on){atKey(e.code);return}","if(ay.on&&stage==10){ayKey(e.code);return}if(at.on){atKey(e.code);return}");
@@ -324,15 +309,14 @@ r("q.hc=u.c}if(q.B||q.H)vis.push(q)}","q.hc=u.c}if(u.gz)Object.assign(q,{m:CM[0]
 r("dr(u.kb&&KG_?KG_[u.team]","dr(u.ng?u.ng:u.kb&&KG_?KG_[u.team]");
 r("for(const s of[0,1]){const f=o.ph+(s?PI:0),b=9+s*2,x=s?.095:-.095;","for(const s of[0,1]){const f=o.ph+(s?PI:0),b=9+s*2,x=s?.095:-.095;if(o.lg2){const L=o.lg2[s],h=M(root,T(x,-.02,0),RZ(L[2]*(s?1:-1)),RX(-L[0]));put(b,h);put(b+1,M(h,T(0,-.46,0),RX(L[1])));continue}");
 r("atHud();eagleHud();","atHud();ayHud();eagleHud();");
-r("if(won&&stT>(stage>3?6.5:3.5)){won=false;if(stage<5)begin(stage+1);else{","if(won&&stT>(stage>3?6.5:3.5)){won=false;if(stage<5)begin(stage+1);else if(at.ry&&!DM.ty&&(stage==8||stage==9)){at.ry=0;begin(10);wx={...wxT(9)}}else{");
+r("if(won&&stT>(stage>3?6.5:3.5)){won=false;if(stage<5)begin(stage+1);else{","if(won&&stT>(stage>3?6.5:3.5)){won=false;if(stage<5)begin(stage+1);else if(at.ry&&(stage==8||stage==9)){at.ry=0;begin(10);wx={...wxT(9)}}else{");
 r("const launch=n=>{","const launch=n=>{if(n)at.ry=0;");
-r("$('ka').onclick=()=>{DM.ty=0;launch(9)}","$('ka').onclick=()=>{DM.ty=0;at.kzq=0;launch(9)};$('ky').onclick=()=>{DM.ty=0;at.kzq=1;launch(9)};$('kv').onclick=()=>{DM.ty=0;ay.want=0;launch(10)};$('kr').onclick=()=>{DM.ty=0;ay.want='kur';launch(10)};$('kc').onclick=()=>{DM.ty=0;ay.want='chu';launch(10)}");
+r("$('ka').onclick=()=>launch(9)","$('ka').onclick=()=>{at.kzq=0;launch(9)};$('ky').onclick=()=>{at.kzq=1;launch(9)};$('kv').onclick=()=>{ay.want=0;launch(10)};$('kr').onclick=()=>{ay.want='kur';launch(10)};$('kc').onclick=()=>{ay.want='chu';launch(10)}");
 r('<button id="kk" class="g" style="margin-left:0">','<button id="kv" class="g" style="margin-left:0">Айыл</button><button id="kr" class="g">Күрөш</button><button id="kc" class="g">Чүкө</button><button id="ky" class="g">Кыз куумай</button><br><button id="kk" class="g" style="margin-left:0">');
 r("const VG=[","const VG=[['Айыл: жизнь и разговоры',k=>k.startsWith('ay')],");
-r('<div id="dl"></div>','<div id="dl"></div><div id="dm"><button data-t="kag">Каганат</button><button data-t="dyn">Династия</button><button data-t="ayil">Айыл</button></div>');
 r('<div id="ats"></div>','<div id="ayh"></div><div id="ayk"><span></span><em><u></u></em></div>'+'<div class="ayb"></div>'.repeat(4)+'<div id="ats"></div>');
-r('#ats{display:none;','#dm{position:absolute;left:22px;top:92px;display:flex;flex-direction:column;gap:8px}#dm button{margin:0;padding:10px 20px;font-size:18px;text-align:left;background:#17110ceb;color:#f2e4cc}#dm button:hover,#dm .on{background:#7a5631}#dp small{color:#cdbb99;font-size:14px}#ayh{display:none;position:fixed;top:24px;left:30px;text-shadow:0 1px 5px #000;pointer-events:none;font-size:19px;line-height:1.4}#ayh b{display:block;font-weight:400;font-size:56px;line-height:1.1;color:#fff3d8;font-variant-numeric:tabular-nums}#ayh span{display:block}#ayk{display:none;position:fixed;left:50%;bottom:24px;transform:translateX(-50%);width:460px;text-align:center;font-size:22px;text-shadow:0 1px 6px #000,0 0 2px #000;pointer-events:none}#ayk em{display:block;height:9px;margin:9px auto 0;width:300px;background:#0008}#ayk u{display:block;height:100%;background:#d8a35a}.ayb{display:none;position:fixed;left:0;top:0;max-width:340px;padding:8px 15px 10px;background:#17110cdc;font-size:20px;line-height:1.3;text-align:center;pointer-events:none;transform-origin:0 0;color:#fff3d8}.ayb i{display:block;font-style:normal;font-size:14px;color:#f0b871}.ayb small{display:block;font-size:15px;color:#d8c7a4}#ats{display:none;');
-r("DM,DL,NO,","DM,DL,ay,ayGame,ayC,ayKey,AYD,NO,");
+r('#ats{display:none;','#ayh{display:none;position:fixed;top:24px;left:30px;text-shadow:0 1px 5px #000;pointer-events:none;font-size:19px;line-height:1.4}#ayh b{display:block;font-weight:400;font-size:56px;line-height:1.1;color:#fff3d8;font-variant-numeric:tabular-nums}#ayh span{display:block}#ayk{display:none;position:fixed;left:50%;bottom:24px;transform:translateX(-50%);width:460px;text-align:center;font-size:22px;text-shadow:0 1px 6px #000,0 0 2px #000;pointer-events:none}#ayk em{display:block;height:9px;margin:9px auto 0;width:300px;background:#0008}#ayk u{display:block;height:100%;background:#d8a35a}.ayb{display:none;position:fixed;left:0;top:0;max-width:340px;padding:8px 15px 10px;background:#17110cdc;font-size:20px;line-height:1.3;text-align:center;pointer-events:none;transform-origin:0 0;color:#fff3d8}.ayb i{display:block;font-style:normal;font-size:14px;color:#f0b871}.ayb small{display:block;font-size:15px;color:#d8c7a4}#ats{display:none;');
+r("NO,noSet,ZV,","ay,ayGame,ayC,ayKey,AYD,NO,noSet,ZV,");
 r("if(n==9)atStart();title(...TT[n-1]);","title(...TT[n-1]);if(n==9)atStart();if(n==10)ayStart();");
 r("uniform sampler2D hm;uniform vec3 push;","uniform sampler2D hm;uniform float ayf;uniform vec3 push;");
 r("H*=mix(.12,1.,smoothstep(.5,1.7,d));","H*=mix(.12,1.,smoothstep(.5,1.7,d));if(ayf>.5){float m_=min(min(length(b-vec2(-8.,19.))-3.9,length(b-vec2(9.,20.))-2.5),min(length(b-vec2(-5.,32.6))-1.3,min(length((b-vec2(5.7,32.))*vec2(.75,1.))-1.3,length(b-vec2(16.3,36.7))-1.1)));m_=min(m_,min(length(b-vec2(-13.,39.))-3.,length(b-vec2(11.,42.))-3.));H*=mix(.05,1.,smoothstep(-.3,.9,m_+(no(b*2.)-.5)*.9));}");
@@ -355,88 +339,17 @@ r("falling.length=0;eg.cd=0;","falling.length=0;eg.cd=0;egReset();");
 r("return{ext,head:r=>{","return{ext,wound:(r,k)=>hit(r,k,null,1.6),follow,head:r=>{");
 r('<div id="ats"></div>','<div id="egs"><div><b>Q</b><span>Стая</span><i></i><em></em></div><div><b>E</b><span>Смерч</span><i></i><em></em></div></div><div id="ats"></div>');
 r("#ats{display:none;","#egs{display:none;position:fixed;right:34px;bottom:120px;gap:12px;pointer-events:none}#egs div{position:relative;width:92px;height:92px;background:#17110cd8;text-align:center;overflow:hidden;color:#f2e4cc}#egs .on{background:#8e2013}#egs b{display:block;font-weight:400;font-size:30px;margin-top:12px;color:#f0b871}#egs span{display:block;font-size:17px}#egs i{position:absolute;right:6px;top:4px;font-style:normal;font-size:14px}#egs em{position:absolute;left:0;bottom:0;width:100%;background:#000a}#ats{display:none;");
-r("DM,DL,ay,","DM,DL,flock,whirl,ay,");
-// ---- открытый мир от первого лица (этап 11)
-{const MJ=fs.readFileSync(__dirname+'/mir.js','utf8');r("const bgSay=k=>",MJ+"\nconst bgSay=k=>");}
-r("function bigWorld(){","function bigWorld(cfg){");
-r("const CAMPS=[['Кушчу',980,960]","const CAMPS=cfg?cfg.C:[['Кушчу',980,960]");r("const LINKS=[[0,1]","const LINKS=cfg?cfg.L:[[0,1]");r("const RIV=[[[4010","const RIV=cfg?cfg.R:[[[4010");r("const LAKE=[[5000","const LAKE=cfg?cfg.K:[[5000");
-r("rg=ss(520,900,z+wx)*","rg=cfg?cfg.rg(X,Z):ss(520,900,z+wx)*");
-r(" const S=SUN,st=2.4;for("," if(cfg)cfg.flat(HM,WAT,GX,GZ,CS,NET);const S=SUN,st=2.4;for(");
-r("for(let i=0;i<big;i++){const a=i/big*2*PI+hsh(i,c.i)*.3","if(cfg)for(const y of c.yp)yurt(...y);else for(let i=0;i<big;i++){const a=i/big*2*PI+hsh(i,c.i)*.3");
-r("yurt(c.x+8,c.z-6,c.i==15?2.4:1.7);","if(!cfg)yurt(c.x+8,c.z-6,c.i==15?2.4:1.7);");
-r("c.m=mkV(V);c.herd=","if(cfg)cfg.far(c,{yurt,quad,lo,V:()=>V,gy});c.m=mkV(V);c.herd=");
-r("const tex=(u,w,h,i,f,t,d,mm,wr=gl.CLAMP_TO_EDGE)=>{const x=gl.createTexture();","const TXB=[],tex=(u,w,h,i,f,t,d,mm,wr=gl.CLAMP_TO_EDGE)=>{const x=gl.createTexture();TXB.push([u,x]);");
-r("return{ext,wound:","return{bind(){for(const[u,x]of TXB){gl.activeTexture(gl.TEXTURE8+u);gl.bindTexture(gl.TEXTURE_2D,x)}gl.activeTexture(gl.TEXTURE0)},peace(){mode=0;regs=[];sel.clear();hosts=[];parts=[];vols=[];lost=[0,0];ev=[0,0];gT=0;aiT=1;fol=null;kills=0;plans=[];place=null;ldr=[];staff=[];spd=1},reg,mini,costAt,ext,wound:");
-r("if(key==place)return;place=key;","if(cfg){mirSet(c);return}if(key==place)return;place=key;");
-r("if(!mode)for(const c of CAMPS){const q=[0,0];","if(!mode&&!cfg)for(const c of CAMPS){const q=[0,0];");
-s=s.split("c.own==0?'#d23a22':c.own==1?'#3568d8':'#f3e3bd'").join("c.col||(c.own==0?'#d23a22':c.own==1?'#3568d8':'#f3e3bd')");
-r("gl.uniform3fv(u('uC'),c.own==1?COL[1]:c.own==0?COL[0]:[.6,.36,.1])","gl.uniform3fv(u('uC'),c.C||(c.own==1?COL[1]:c.own==0?COL[0]:[.6,.36,.1]))");
-r("const f=c.own==1?1:0,C=c.own==1?COL[1]:c.own==0?COL[0]:[.5,.3,.08];","const f=!cfg&&c.own==1?1:0,C=c.C||(c.own==1?COL[1]:c.own==0?COL[0]:[.5,.3,.08]);if(cfg)cfg.near(c,dr,sh);");
-r("function obs(o,r){","function obs(o,r){if(mir.on){if(o==pl){if(pl.y>gy(pl.x,pl.z)+3)return}else mirObs(o,r)}");
-r("const isN=()=>NO.on||stage==6&&NO.tr,wxT=k=>","const isN=()=>stage==11?mir.nt:NO.on||stage==6&&NO.tr,wxT=k=>k==10?mirWx():");
-r("begin(n){","begin(n){if(n!=11)mirLeave();");
-r("if(n!=7)leaveBig();else{big=bigW;wx={...wxT(6)}}","if(n==11){if(big&&big!=mirW)leaveBig();big=mirW;big.bind()}else if(n!=7)leaveBig();else{big=bigW;big.bind();wx={...wxT(6)}}");
-r("if(n==10)ayStart();","if(n==10)ayStart();if(n==11)mirStart();");
-r("wx=mixW(wx,wxT(stage-1),1-Math.exp(-dt*.45));","wx=mixW(wx,wxT(stage-1),1-Math.exp(-dt*(mir.fd>0?6:.45)));if(mir.on)mirStep(dt,rd);");
-r("if(big){over=0;big.respawn()}","if(mir.on){over=0;mirDie()}else if(big){over=0;big.respawn()}");
-r("{pl.x*=mr/r;pl.z*=mr/r}pl.y=mix(pl.y,gy(pl.x,pl.z),Math.min(1,dt*14));","{pl.x*=mr/r;pl.z*=mr/r}if(mir.on)mirMove(dt);else pl.y=mix(pl.y,gy(pl.x,pl.z),Math.min(1,dt*14));");
-r("run?6.2:3.7,","mir.cr&&mir.on?1.7:run?6.2:3.7,");
-r("kbG=()=>kb.on?","kbG=()=>mir.on?1+.14*mir.gr.hs:kb.on?");
-r("function hurtPl(d){","function hurtPl(d){if(mir.on)d*=1-.17*mir.gr.ar;");
-r("if(u.rg)return;u.hp-=d;const v=vol(","if(u.rg)return;if(mir.on)d=mirDmg(u,d,fx,fz);u.hp-=d;const v=vol(");
-r("if(big&&u.reg&&big.hold(u,dt))return;","if(big&&u.reg&&big.hold(u,dt))return;if(u.calm&&u.st!='dead'){mirCalm(u,dt);return}");
-r("if(f==u||f.team==u.team||f.st=='dead'||f.st=='watch')continue;","if(f==u||f.team==u.team||f.st=='dead'||f.st=='watch'||f.calm)continue;");
-r("for(const q of sheep){const e=","for(const q of sheep){if(q.fo&&mir.on){mirSheep(q,dt);continue}const e=");
-r("ayStep(dt);","ayStep(dt);if(mir.on)mirCar(dt);");
-r("function ayWalk(dt){","function ayWalk(dt){if(mir.on)return mirWalk();");
-r("function ayHud(){if(!ay.on)return;for(const i of['sk','wpn','cn','cap','mm'])$(i).style.display='none';$('hp').parentNode.style.visibility=$('st').parentNode.style.visibility='hidden';","function ayHud(){if(!ay.on)return;if(!mir.on){for(const i of['sk','wpn','cn','cap','mm'])$(i).style.display='none';$('hp').parentNode.style.visibility=$('st').parentNode.style.visibility='hidden'}else if(pl.nv)$('sk').style.display=$('wpn').style.display='none';");
-r("if(ay.md=='walk'){t=","if(mir.on)t=mirPr();else if(ay.md=='walk'){t=");
-r("function ayEnd(p){ay.pl=p;if(DM.ty)","function ayEnd(p){ay.pl=p;if(DM.ty||mir.ret)");
-r("if(c=='KeyF'&&!DM.ty)return ayBack();","if(c=='KeyF'&&!DM.ty){if(mir.ret){ay.pl=9;won=true;stT=9;return}return ayBack()}");
-r("ng:AYM&&AYM.kp","ng:n.hk||AYM&&AYM.kp");
-r("if(ay.on&&ay.cam){e=","if(mir.on){e=[e[0],e[1]-(mir.ce||0),e[2]];const w_=mirCam(e,f);if(w_){e=w_.e;f=w_.f}}if(ay.on&&ay.cam){e=");
-r("&&!eg.on&&!ay.on){gl.clear","&&!eg.on&&!(ay.on&&stage==10)&&!(mir.sv>0)){gl.clear");
-r("if(big)big.ui(rd);if(!froze","if(mir.on)mirUi(rd);else if(big)big.ui(rd);if(!froze");
-r("if(won&&stT>(stage>3?6.5:3.5)){won=false;","if(won&&stT>(stage>3?6.5:3.5)&&mir.ret&&stage>7&&stage<11)mirBack();else if(won&&stT>(stage>3?6.5:3.5)){won=false;");
-r("const launch=n=>{if(n)at.ry=0;","const launch=n=>{if(n){at.ry=0;mir.ret=0}");
-r("else if(big){const q=big.score();","else if(mir.on)mWin=0;else if(big){const q=big.score();");
-r("if(eg.on&&!/^Key[MP]$/.test(e.code))return;if(e.code=='Space')dodge();","if(mir.on&&(mir.dg||!eg.on||e.code=='KeyM')&&mirKey(e.code))return;if(eg.on&&!/^Key[MP]$/.test(e.code))return;if(e.code=='Space')dodge();");
-r("if(big){const d=/^Digit([4-90])$/","if(big&&!mir.on){const d=/^Digit([4-90])$/");
-r("if(big&&big.tacO){","if(big&&!mir.on&&big.tacO){");
-r("if(stage){if(big)leaveBig();","mirLeave();if(stage){if(big)leaveBig();");
-r("else if(m==12){float s=fb(P.xz*3.","else if(m==18){float b_=fb(U*1.3),s_=no(U*vec2(60.,9.));vec2 q=U/vec2(.44,.17);q.x+=.5*mod(floor(q.y),2.);vec2 f=fract(q);float e_=min(min(f.x,1.-f.x)*2.6,min(f.y,1.-f.y)),br=smoothstep(.02,.14,e_),ex=smoothstep(.5,.66,fb(U*.55+3.))*fd;a*=(.68+.5*b_)*mix(1.,.66+.36*br+.2*h1(floor(q)),ex)*(.88+.22*s_);h=(s_*.0016+b_*.012+ex*br*.007)*fd;r=.95;}else if(m==19){vec2 q=U*1.15,f=abs(fract(q)-.5);float st=min(max(f.x,f.y),(f.x+f.y)*.72),l=smoothstep(.035,.0,abs(st-.3)),l2=smoothstep(.03,0.,abs(st-.16));float g_=no(U*14.);a*=.75+.5*g_;a=mix(a,vec3(.62,.6,.5),l*.7);a=mix(a,vec3(.5,.36,.1),l2*.6);h=(l+l2)*.002*fd;r=.26+.25*g_;ao=.9;}else if(m==12){float s=fb(P.xz*3.");
-r('<button data-t="kag">Каганат</button>','<button data-t="mir">Выйти в мир</button><button data-t="kag">Каганат</button>');r("if(t=='ayil'){","if(t=='mir'){act('mir');return}if(t=='ayil'){");
-r("return{BL,slots,","return{take,rl,add,kill,r1,check,BL,slots,");
-r("return Object.assign(o,{k:{},frame,open,","return Object.assign(o,{save,hide,show,k:{},frame,open,");
-r("[['Начать',()=>{toast(","[['Начать',()=>{if(DL.S.nw){delete DL.S.nw;mirNew();mirGo();return}toast(");
-r("function fresh(){DL.start(DL.adj,kb.lv);","function fresh(){DL.start(DL.adj,kb.lv);if(o.fp){DL.S.nw=1;o.fp=0}");
-r("q('kd').onclick=open;","q('kd').onclick=()=>{o.fp=1;mirEnter()};");
-r("Мир кочевников: карта</button>","Мир кочевников</button>");
-r("else if(a=='ayil'){","else if(a=='mir'||a=='mirp'){save();mirGo(a=='mirp'?p:null);return}else if(a=='ayil'){");
-r("'</tr><tr><td>Ополчение<td>'+nf(S.gar[p])+'</tr></table>';","'</tr><tr><td>Ополчение<td>'+nf(S.gar[p])+'</tr></table>'+btn('mirp','Выйти сюда самому',!(f=='kg'||mir.vis[p]),f=='kg'||mir.vis[p]?'':'сначала доберись сюда верхом и поднимись на башню');");
-r('<div id="egs">','<div id="mrq"><b></b><span></span></div><div id="mrd"></div><div id="egs">');
-r("#egs{display:none;","#mrq{display:none;position:fixed;left:28px;top:70px;max-width:330px;padding:12px 18px;background:#17110cb8;color:#f2e4cc;pointer-events:none}#mrq b{display:block;font-weight:400;font-size:21px;color:#ffd06a}#mrq span{font-size:16px;line-height:1.35}#mrd{display:none;position:fixed;left:50%;bottom:90px;transform:translateX(-50%);width:640px;background:#17110cee;color:#f2e4cc;padding:20px 28px 18px;pointer-events:none}#mrd h4{margin:0;font-weight:400;font-size:20px;color:#f0b871}#mrd p{margin:6px 0 14px;font-size:23px}#mrd small{display:block;font-size:16px;opacity:.75;margin-top:3px}#mrd div{font-size:18px;padding:5px 0}#mrd div b{display:inline-block;width:26px;height:26px;line-height:26px;text-align:center;background:#8e2013;margin-right:12px;font-weight:400}#mrd .off{opacity:.42}#egs{display:none;");
-r("DM,DL,flock,","DM,DL,mir,mirKey,mirGo,mirPlan,mirEnter,mirStep,mirTalk,mirPick,get mirW(){return mirW},flock,");
-r("void main(){int m=int(Mt+.5);vec3 a=Cc,","void main(){int m=int(Mt+.5);if(m==14)m=9;vec3 a=Cc,");
+r("ay,ayGame,ayC,","flock,whirl,ay,ayGame,ayC,");
 // пока летишь, приёмы героя не показываем; смерч гуще
 r("$('sk').style.display=on?'flex':'none';","$('sk').style.display=on&&!eg.on?'flex':'none';");
 r("c:[.4,.33,.24],a:A*.26*(1-h*.6)","c:i%3?[.3,.23,.15]:[.42,.35,.26],a:A*.42*(1-h*.62)");
-// закат: фотонебо темнеет и теплеет у горизонта; горы между поселениями положе
-r("uniform vec3 sh_[9];","uniform vec3 sh_[9];uniform float dsk;vec3 dsC(float y){return mix(vec3(1.),mix(vec3(1.02,.56,.33),vec3(.2,.23,.42),smoothstep(-.02,.5,y)),dsk);}");
-r("return mix(a*a,b*b,skq.y)*4.;}","return mix(a*a,b*b,skq.y)*4.*dsC(d.y);}");
-r("(n.x*n.x-n.y*n.y),vec3(.02));}","(n.x*n.x-n.y*n.y),vec3(.02))*mix(vec3(1.),vec3(.55,.45,.47),dsk);}");
-r("gl.uniform2f(u('ngt'),time%1e3,nt_);","gl.uniform2f(u('ngt'),time%1e3,nt_);gl.uniform1f(u('dsk'),mirDs());");
-r("ss(0,215,dn+(","ss(0,cfg?300:215,dn+(");r("m*(95+r*520)*","m*(cfg?80+r*330:95+r*520)*");
 // музыка качается, только когда начинает звучать, а не сразу при открытии
 r("for(const k in TRK){TRK[k].loop=true;","for(const k in TRK){TRK[k].preload='none';TRK[k].loop=true;");
 // записи пользователя лежат в data/golosa.js: звучат у всех, свои записи браузера главнее
 r("if(!TEST)VDB(o=>{const q=o.openCursor();q.onsuccess=()=>{const c=q.result;if(c){if(c.value.length)","const VX={};if(!TEST)VDB(o=>{const q=o.openCursor();q.onsuccess=()=>{const c=q.result;if(c){VX[c.key]=1;if(c.value.length)");
 r("c.continue()}}}).catch(()=>{})}","c.continue()}}}).catch(()=>{}).then(()=>GX_.load).then(()=>{const s=document.createElement('script');s.src='data/golosa.js';s.onload=()=>{for(const k in window.VOK)if(!VX[k]&&!VO[k])VO[k]=window.VOK[k].map(x=>({b:unb(x)}));delete window.VOK};document.head.append(s)})}");
-r("DM,DL,mir,mirKey,","DM,DL,VO,mir,mirKey,");
 // мышь не захватилась (Chrome держит паузу после Esc): игра идёт дальше, захват по щелчку
-r("const p=cv.requestPointerLock();if(p&&p.catch)p.catch(()=>{})};$('go')","const p=cv.requestPointerLock();if(p&&p.catch)p.catch(noLock)},noLock=()=>{if(!stage||DM.on||document.pointerLockElement||big&&big.mapO)return;showMenu(0);if(ac)mst.gain.value=.8;hint('Щёлкни мышью, чтобы управлять взглядом',6)};document.onpointerlockerror=noLock;$('go')");
+r("const p=cv.requestPointerLock();if(p&&p.catch)p.catch(()=>{})};$('go')","const p=cv.requestPointerLock();if(p&&p.catch)p.catch(noLock)},noLock=()=>{if(!stage||document.pointerLockElement||big&&big.mapO)return;showMenu(0);if(ac)mst.gain.value=.8;hint('Щёлкни мышью, чтобы управлять взглядом',6)};document.onpointerlockerror=noLock;$('go')");
 r("onmousedown=e=>{if(!play||big&&big.mapO)return;","onmousedown=e=>{if(!play||big&&big.mapO)return;if(!TEST&&!document.pointerLockElement&&!(big&&big.tacO)&&!e.target.closest('button,input,select')){const p=cv.requestPointerLock();if(p&&p.catch)p.catch(()=>{});return}");
-r("DM,DL,VO,mir,","DM,DL,VO,get play(){return play},mir,");
-// «Мир кочевников» убран из игры по просьбе автора: кнопки в меню нет, карта и мир не открываются и не скачиваются
-r('<button id="kd" class="g" style="margin-left:0">Мир кочевников</button><br>','<button id="kd" style="display:none"></button>');
+r("flock,whirl,ay,","get play(){return play},flock,whirl,ay,");
 fs.writeFileSync(__dirname+'/../'+(process.argv[2]||'index.html'),s);console.log('собрано',s.length);
