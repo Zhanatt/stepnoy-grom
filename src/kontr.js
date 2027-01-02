@@ -6,7 +6,7 @@ const ctD=u=>Math.hypot(u.x-pl.x,u.z-pl.z),ctR=u=>u.horse?4.6:u.v==2?3.6:3.3,CTW
 function ctFind(w=CTW){let b=null,m=9;for(const u of us){if(!u.team||u.st=='dead')continue;const t=ctT(u);if(t!=null&&t<w&&t<m&&ctD(u)<ctR(u)){m=t;b=u}}return b}
 const ctOk=()=>stage&&!over&&!eg.on&&!kb.on&&!at.on&&!ay.on&&pl.wp!=1;
 // отбил в последний миг: звон, время замирает, враг открыт
-function ctParry(u){clang(1.5);tone(2600,1500,.35,.1);tone(90,45,.35,.5);const x=(u.x+pl.x)/2,z=(u.z+pl.z)/2,y=pl.y+(pl.mt?2.2:1.45);sparks(x,y,z,16);if(u.horse&&pl.wp==2)unhorse(u);u.st='stag';u.t=0;u.sd=u.v==2?1.5:2;u.gt=0;slow=.16;slowT=.3;shake=.7;flash=Math.max(flash,.25);pl.kick=1;pl.rp=u;pl.rt=time+1.5;pl.st=Math.min(100,pl.st+22);pl.cd=pl.cd.map(v=>v-2);pl.rec=0;CT.iv=time+.55;CT.n++;ctGl(u,'k')}
+function ctParry(u){clang(1.5);tone(110,50,.12,.5);const x=(u.x+pl.x)/2,z=(u.z+pl.z)/2,y=pl.y+(pl.mt?2.2:1.45);sparks(x,y,z,16);if(u.horse&&pl.wp==2)unhorse(u);u.st='stag';u.t=0;u.sd=u.v==2?1.5:2;u.gt=0;slow=.16;slowT=.3;shake=.7;flash=Math.max(flash,.25);pl.kick=1;pl.rp=u;pl.rt=time+1.5;pl.st=Math.min(100,pl.st+22);pl.cd=pl.cd.map(v=>v-2);pl.rec=0;CT.iv=time+.55;CT.n++;ctGl(u,'k')}
 // ответный удар: один, но насмерть
 const CTM=[{mv:'lunge',k:0,d:.4,go:4},{mv:'spin',k:1,d:.6},{mv:'rise',k:2,d:.44,go:2},{mv:'low',k:1,d:.46},{mv:'leap',k:0,d:.58,go:3}];
 function ctBlow(u){const m=CTM[CT.m=((CT.m??-1)+1+(Math.random()*3|0))%CTM.length];pl.sw=null;pl.buf=0;pl.rec=0;pl.rp=null;pl.rt=0;CT.iv=time+.75;swing(pl.wp==2||pl.mt?{k:pl.wp==2?0:1,d:.38,free:1,rp:u}:{...m,free:1,rp:u});HR.tg=u;CT.ty=HR.tpc()?0:.3;CT.tu=u;u.sd=Math.max(u.sd||0,1.4)}

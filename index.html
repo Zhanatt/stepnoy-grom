@@ -457,13 +457,13 @@ const boWet=(a,t0,t1,n,v,lo=280,hi=1500)=>{for(let k=0;k<n;k++){const s=(t0+(t1-
 const boThump=(a,t0,f0,f1,d,v)=>{let p=0;const s=t0*BSR|0;for(let i=0;s+i<a.length;i++){const t=i/BSR;if(t>d*5)break;p+=2*PI*(f1+(f0-f1)*Math.exp(-t/(d*.5)))/BSR;a[s+i]+=Math.sin(p)*Math.exp(-t/d)*v*Math.min(1,i/40)}};
 // голос без слов: толчки связок с дрожью и хрипом, четыре резонанса рта
 const boVoice=(a,o)=>{const F=[0,1,2,3].map(boRes),hp=boLp(),n=a.length;let ph=1,am=1,jt=1,l=0,nz=0;for(let i=0;i<n;i++){const t=i/BSR,q=i/n,f=o.f(t,q)*jt;ph+=f/BSR;if(ph>=1){ph-=1;am=1-Math.random()*o.r;jt=1+R(-.035,.035)*(1+o.r)}const g=ph<.55?Math.sin(PI*ph/.55)**2:0,d=(g-l)*BSR/(f*9);l=g;nz=Math.random()*2-1;const x=d*am+nz*o.br*(.35+g),m=o.m?o.m(q):1,V=[[820*m,130,1],[1260*(.75+.25*m),150,.8],[2750,230,.55],[3700,320,.35]];let y=0;for(let k=0;k<4;k++)y+=F[k](x,V[k][0]*o.k,V[k][1])*V[k][2];y=Math.tanh(y*o.dr);a[i]+=(y-hp(y,140))*o.e(t,q)}return a};
-const boMetal=(a,t0,v,lo=900)=>{const M_=[];for(let k=0;k<11;k++){const f=lo*(1+k*R(.55,.9)+k*k*.05);if(f<14000)M_.push([f,f*R(1.002,1.006),R(.12,.75)/(1+k*.16),R(.3,1)/(1+k*.25)])}const s=t0*BSR|0,h=boRes();for(let i=0;s+i<a.length;i++){const t=i/BSR;let y=(Math.random()*2-1)*Math.exp(-t/.006)*1.6+h(Math.random()*2-1,5200,1800)*Math.exp(-t/.05)*1.4;for(const m of M_)y+=(Math.sin(2*PI*m[0]*t)+Math.sin(2*PI*m[1]*t)*.7)*m[3]*Math.exp(-t/m[2])*.35;a[s+i]+=y*v}};
+const boMetal=(a,t0,v,lo=900)=>{const M_=[];for(let k=0;k<11;k++){const f=lo*(1+k*R(.55,.9)+k*k*.05);if(f<14000)M_.push([f,f*R(1.002,1.006),R(.022,.06)/(1+k*.1),R(.3,1)/(1+k*.25)])}const s=t0*BSR|0,h=boRes();for(let i=0;s+i<a.length;i++){const t=i/BSR;let y=(Math.random()*2-1)*Math.exp(-t/.006)*1.6+h(Math.random()*2-1,5200,1800)*Math.exp(-t/.05)*1.4;for(const m of M_)y+=(Math.sin(2*PI*m[0]*t)+Math.sin(2*PI*m[1]*t)*.7)*m[3]*Math.exp(-t/m[2])*.35;a[s+i]+=y*v}};
 const boMk={
  // разрез: свист стали, рвётся ткань, мокрый удар по телу
  cut:()=>boN(.5,a=>{const r=boRes(),q=boRes(),w=boLp();for(let i=0;i<a.length;i++){const t=i/BSR,n=Math.random()*2-1;a[i]=r(n,4200-t*14000>900?4200-t*14000:900,1500)*Math.exp(-Math.pow((t-.022)/.02,2))*2.2+q(n,620,500)*(t>.025?Math.exp(-(t-.025)/.045):0)*3+w(n,420)*(t>.02?Math.exp(-(t-.02)/.06):0)*2.4}boThump(a,.02,150,62,.05,.9);boWet(a,.03,.24,22,.34)}),
  // кровь: брызги и капли
- blood:()=>boN(.95,a=>{const q=boRes();for(let i=0;i<a.length;i++){const t=i/BSR;a[i]=q(Math.random()*2-1,1500+900*Math.sin(t*37),1100)*Math.exp(-t/.13)*(.5+.5*Math.sin(t*120+Math.sin(t*31)*3))*1.1}boWet(a,0,.35,30,.35,420,2300);boWet(a,.3,.9,9,.3,700,2600)}),
- met:()=>boN(1.1,a=>{boMetal(a,0,.8,R(760,1250));if(Math.random()<.5)boMetal(a,R(.03,.07),.45,R(1300,1900))}),
+ blood:()=>boN(.42,a=>{const q=boRes();for(let i=0;i<a.length;i++){const t=i/BSR;a[i]=q(Math.random()*2-1,1500+900*Math.sin(t*37),1100)*Math.exp(-t/.13)*(.5+.5*Math.sin(t*120+Math.sin(t*31)*3))*1.1}boWet(a,0,.35,30,.35,420,2300);}),
+ met:()=>boN(.3,a=>{boMetal(a,0,.8,R(760,1250));boThump(a,0,260,120,.018,.8)}),
  // крик падающего: человек орёт «А-а-а!» во всё горло — ровно, без дрожи и всхлипов
  fall:()=>{const f0=R(300,385),d=R(2.9,3.6),k=R(.94,1.07),O=2,sr=BSR*O;return boN(d,a=>{const F=[0,1,2,3,4].map(()=>{let p=0,q=0;return(x,f,w)=>{const r=Math.exp(-PI*w/sr),y=x-2*-r*Math.cos(2*PI*f/sr)*p-r*r*q;q=p;p=y;return y*(1-2*r*Math.cos(2*PI*f/sr)+r*r)}});let ph=0,am=1,jt=1,l=0,dr=0,dt_=0,n=0,hp=0,alt=1;
   for(let i=0;i<a.length;i++){const t=i/BSR,on=Math.min(1,t/.11),z=Math.max(0,t-d+.5)/.5;if(i%640==0)dt_=R(-.022,.022);dr+=(dt_-dr)*.0006;const f=f0*(.74+.26*on*(2-on)+.05*Math.min(1,t/.9)-.05*t/d-.14*z*z)*(1+dr)*jt;let o=0;
@@ -474,9 +474,9 @@ const boMk={
     o+=F[4](F[3](F[2](F[1](F[0](x,930*k*w,130),1420*k*(.85+.15*on),170),2650*k,115),3350*k,125),4300*k,300)}
    hp+=(o-hp)*.03;a[i]=(o-hp)*Math.min(1,t/.035)*(1-z*z)}boNorm(a,1);for(let i=0;i<a.length;i++)a[i]=Math.tanh(a[i]*1.7)})},
  // тело о землю: глухой удар, хруст, мокрый шлепок
- land:()=>boN(.9,a=>{const w=boLp(),q=boRes();for(let i=0;i<a.length;i++){const t=i/BSR,n=Math.random()*2-1;a[i]=w(n,260)*Math.exp(-t/.07)*5+q(n,900,900)*Math.exp(-t/.03)*2.2}boThump(a,0,95,34,.13,1.5);for(let k=0;k<7;k++){const s=R(.004,.1)*BSR|0,f=R(1300,3200),g=R(.3,.8);for(let i=0;i<260&&s+i<a.length;i++)a[s+i]+=Math.sin(2*PI*f*i/BSR)*Math.exp(-i/45)*g*(Math.random()*.6+.7)}boWet(a,.03,.3,16,.3);boThump(a,.2,70,40,.05,.35)}),
+ land:()=>boN(.5,a=>{const w=boLp(),q=boRes();for(let i=0;i<a.length;i++){const t=i/BSR,n=Math.random()*2-1;a[i]=w(n,260)*Math.exp(-t/.07)*5+q(n,900,900)*Math.exp(-t/.03)*2.2}boThump(a,0,95,34,.13,1.5);for(let k=0;k<7;k++){const s=R(.004,.1)*BSR|0,f=R(1300,3200),g=R(.3,.8);for(let i=0;i<260&&s+i<a.length;i++)a[s+i]+=Math.sin(2*PI*f*i/BSR)*Math.exp(-i/45)*g*(Math.random()*.6+.7)}boWet(a,.03,.3,16,.3)}),
  // гул сечи вдали: замкнутая петля
- war:async()=>{const Y=()=>new Promise(r=>setTimeout(r,16)),L=9*BSR,a=new Float32Array(L),add=(b,s,v,c)=>{const lp=boLp();for(let i=0;i<b.length;i++)a[(s+i)%L]+=lp(b[i],c)*v};for(let k=0;k<46;k++){const b=new Float32Array(.8*BSR);boMetal(b,0,.5,R(700,1500));add(b,R(L)|0,R(.08,.32),R(1400,3400));await Y()}for(let k=0;k<30;k++){const b=new Float32Array(.3*BSR);boThump(b,0,R(80,130),45,.05,1);add(b,R(L)|0,R(.1,.35),600)}return a}};
+ war:async()=>{const Y=()=>new Promise(r=>setTimeout(r,16)),L=9*BSR,a=new Float32Array(L),add=(b,s,v,c)=>{const lp=boLp();for(let i=0;i<b.length;i++)a[(s+i)%L]+=lp(b[i],c)*v};for(let k=0;k<30;k++){const b=new Float32Array(.3*BSR);boThump(b,0,R(80,130),45,.05,1);add(b,R(L)|0,R(.1,.35),600)}return a}};
 const boVar={cut:6,blood:4,met:7,fall:8,land:3,war:1};
 // готовим понемногу, чтобы кадр не дёргался
 async function boInit(){if(BO.st||!ac)return;BO.st=1;for(const k of['cut','met','land','fall','blood','war']){const A=[];for(let i=0;i<boVar[k];i++){const a=boNorm(await boMk[k](),.9),b=ac.createBuffer(1,a.length,BSR);b.copyToChannel(a,0);A.push(b);BO.b[k]=A;await new Promise(r=>setTimeout(r,12))}}
@@ -486,7 +486,7 @@ const boL=()=>eg.on?{x:eg.x,z:eg.z,y:egAlt(),yaw:eg.yaw}:{x:pl.x,z:pl.z,y:0,yaw:
 const boGap={cut:.05,blood:.16,met:.045,grunt:.13,die:.15,land:.06};
 function bo(k,x,z,v=1,r=1,w=0){const A=BO.b[k];if(!A||!ac||!play)return null;const t=ac.currentTime+w,h=boL(),dx=x-h.x,dz=z-h.z,l=Math.hypot(dx,dz,h.y),n=1/(1+Math.pow(l/6.5,1.45))*cl((75-l)/20);if(v*n<.02||t<(BO.l[k]||0))return null;BO.l[k]=t+(boGap[k]||0);BO.n=(BO.n||0)+1;const s=ac.createBufferSource(),g=ac.createGain(),f=ac.createBiquadFilter(),p=ac.createStereoPanner();s.buffer=A[Math.random()*A.length|0];s.playbackRate.value=r*R(.93,1.08);f.type='lowpass';f.frequency.value=900+13000*n;g.gain.value=v*n*(voN?.6:1);p.pan.value=cl((dx*Math.cos(h.yaw)+dz*Math.sin(h.yaw))/Math.max(l,2.5),-1,1)*.8;s.connect(f).connect(g).connect(p).connect(mst);s.start(t);return s}
 // крик, привязанный к человеку: летит вместе с ним
-function boCry(u,k){const A=BO.b[k];if(!A||!ac||!play||u.hb!=eg&&us.reduce((n,o)=>n+(o.cry?1:0),0)>3)return;boHush(u);const b=A[Math.random()*A.length|0],t=ac.currentTime,s=ac.createBufferSource(),g=ac.createGain();u.vk=u.vk||R(.86,1.14);s.buffer=b;s.playbackRate.value=u.vk*R(.97,1.03);g.gain.value=1;s.connect(g).connect(duAt(u,k=='fall'?.75:.5,t,b.duration/u.vk,.35));s.start(t);u.cry={s,g}}
+function boCry(u,k){const A=BO.b[k];if(!A||!ac||!play||u.hb!=eg&&us.reduce((n,o)=>n+(o.cry?1:0),0)>3)return;boHush(u);const b=A[Math.random()*A.length|0],t=ac.currentTime,s=ac.createBufferSource(),g=ac.createGain();u.vk=u.vk||R(.86,1.14);s.buffer=b;s.playbackRate.value=u.vk*R(.97,1.03);g.gain.value=1;s.connect(g).connect(duAt(u,k=='fall'?.75:.5,t,b.duration/u.vk,0));s.start(t);u.cry={s,g}}
 function boHush(u){const c=u.cry;if(!c)return;u.cry=null;const t=ac.currentTime;c.g.gain.cancelScheduledValues(t);c.g.gain.setTargetAtTime(0,t,.012);c.s.stop(t+.1)}
 // удар по живому
 function boHit(u,d){const v=cl(.45+d*.012,.5,1);bo('cut',u.x,u.z,.95*v,u.horse?.9:1);if(d>18||u.hp<=0)bo('blood',u.x,u.z,.6*v,1,.05);}
@@ -537,7 +537,7 @@ const ctD=u=>Math.hypot(u.x-pl.x,u.z-pl.z),ctR=u=>u.horse?4.6:u.v==2?3.6:3.3,CTW
 function ctFind(w=CTW){let b=null,m=9;for(const u of us){if(!u.team||u.st=='dead')continue;const t=ctT(u);if(t!=null&&t<w&&t<m&&ctD(u)<ctR(u)){m=t;b=u}}return b}
 const ctOk=()=>stage&&!over&&!eg.on&&!kb.on&&!at.on&&!ay.on&&pl.wp!=1;
 // отбил в последний миг: звон, время замирает, враг открыт
-function ctParry(u){clang(1.5);tone(2600,1500,.35,.1);tone(90,45,.35,.5);const x=(u.x+pl.x)/2,z=(u.z+pl.z)/2,y=pl.y+(pl.mt?2.2:1.45);sparks(x,y,z,16);if(u.horse&&pl.wp==2)unhorse(u);u.st='stag';u.t=0;u.sd=u.v==2?1.5:2;u.gt=0;slow=.16;slowT=.3;shake=.7;flash=Math.max(flash,.25);pl.kick=1;pl.rp=u;pl.rt=time+1.5;pl.st=Math.min(100,pl.st+22);pl.cd=pl.cd.map(v=>v-2);pl.rec=0;CT.iv=time+.55;CT.n++;ctGl(u,'k')}
+function ctParry(u){clang(1.5);tone(110,50,.12,.5);const x=(u.x+pl.x)/2,z=(u.z+pl.z)/2,y=pl.y+(pl.mt?2.2:1.45);sparks(x,y,z,16);if(u.horse&&pl.wp==2)unhorse(u);u.st='stag';u.t=0;u.sd=u.v==2?1.5:2;u.gt=0;slow=.16;slowT=.3;shake=.7;flash=Math.max(flash,.25);pl.kick=1;pl.rp=u;pl.rt=time+1.5;pl.st=Math.min(100,pl.st+22);pl.cd=pl.cd.map(v=>v-2);pl.rec=0;CT.iv=time+.55;CT.n++;ctGl(u,'k')}
 // ответный удар: один, но насмерть
 const CTM=[{mv:'lunge',k:0,d:.4,go:4},{mv:'spin',k:1,d:.6},{mv:'rise',k:2,d:.44,go:2},{mv:'low',k:1,d:.46},{mv:'leap',k:0,d:.58,go:3}];
 function ctBlow(u){const m=CTM[CT.m=((CT.m??-1)+1+(Math.random()*3|0))%CTM.length];pl.sw=null;pl.buf=0;pl.rec=0;pl.rp=null;pl.rt=0;CT.iv=time+.75;swing(pl.wp==2||pl.mt?{k:pl.wp==2?0:1,d:.38,free:1,rp:u}:{...m,free:1,rp:u});HR.tg=u;CT.ty=HR.tpc()?0:.3;CT.tu=u;u.sd=Math.max(u.sd||0,1.4)}
@@ -560,7 +560,7 @@ function ctDraw(){if(!CT.d){CT.d=[0,1,2,3].map(()=>{const d=document.createEleme
 // ---------- голоса чёрных духов: стоны, хрип, шёпот без слов, вой и гул; всё собрано из шума и тонов
 const DU={l:new Set(),w:0,t:0,bt:0};
 function duOut(){if(DU.c==ac)return DU;DU.c=ac;const sr=ac.sampleRate,L=sr*3.6|0,b=ac.createBuffer(2,L,sr);for(let k=0;k<2;k++){const d=b.getChannelData(k);let y=0;for(let i=0;i<L;i++){const q=i/L,a=.55-.47*q;y+=((Math.random()*2-1)-y)*a;d[i]=y*Math.pow(1-q,2.6)*Math.min(1,i/(sr*.03))}}
- const r=ac.createConvolver(),g=ac.createGain();r.buffer=b;g.gain.value=1.1;r.connect(g).connect(mst);DU.r=r;
+ const r=ac.createConvolver(),g=ac.createGain();r.buffer=b;g.gain.value=1.1;DU.r=r;/* эха нет: отзвук никуда не подключён */
  const m=new Float32Array(257);for(let i=0;i<257;i++){const x=i/128-1;m[i]=Math.tanh(x*5)*.8}DU.cv=m;return DU}
 // голос привязан к духу и движется вместе с ним: вблизи звучит в полную силу, дальше тише, глуше и больше эха, за 55 м не слышно
 const duLd=l=>{const k=1/(1+Math.pow(l/7,1.7));return k*cl((55-l)/15)};

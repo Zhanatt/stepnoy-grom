@@ -1,7 +1,7 @@
 // ---------- голоса чёрных духов: стоны, хрип, шёпот без слов, вой и гул; всё собрано из шума и тонов
 const DU={l:new Set(),w:0,t:0,bt:0};
 function duOut(){if(DU.c==ac)return DU;DU.c=ac;const sr=ac.sampleRate,L=sr*3.6|0,b=ac.createBuffer(2,L,sr);for(let k=0;k<2;k++){const d=b.getChannelData(k);let y=0;for(let i=0;i<L;i++){const q=i/L,a=.55-.47*q;y+=((Math.random()*2-1)-y)*a;d[i]=y*Math.pow(1-q,2.6)*Math.min(1,i/(sr*.03))}}
- const r=ac.createConvolver(),g=ac.createGain();r.buffer=b;g.gain.value=1.1;r.connect(g).connect(mst);DU.r=r;
+ const r=ac.createConvolver(),g=ac.createGain();r.buffer=b;g.gain.value=1.1;DU.r=r;/* эха нет: отзвук никуда не подключён */
  const m=new Float32Array(257);for(let i=0;i<257;i++){const x=i/128-1;m[i]=Math.tanh(x*5)*.8}DU.cv=m;return DU}
 // голос привязан к духу и движется вместе с ним: вблизи звучит в полную силу, дальше тише, глуше и больше эха, за 55 м не слышно
 const duLd=l=>{const k=1/(1+Math.pow(l/7,1.7));return k*cl((55-l)/15)};
