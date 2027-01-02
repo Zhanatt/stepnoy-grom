@@ -405,17 +405,18 @@ r("concat(whirlFx()),","concat(whirlFx(),chFx()),");
 r("if(q.hr){HR.draw(dr,p,q,sh);continue}","if(q.hr==2){HR.dcopy(dr,p,q,sh);continue}if(q.hr){HR.draw(dr,p,q,sh);continue}");
 r("uniform float flash,vmf,hum;uniform highp sampler2DArray md;","uniform float flash,vmf,hum;uniform vec4 gho;uniform highp sampler2DArray md;");
 r("void main(){int m=int(Mt+.5);vec3 a=Cc,n=normalize(N),v=normalize(eye-P);",`void main(){int m=int(Mt+.5);vec3 a=Cc,n=normalize(N),v=normalize(eye-P);
-if(gho.x>1.&&gho.y>.001){float w1=fb(vec2(P.x+P.z,P.y*1.3)*3.+gho.z),ds_=w1*.75+(P.y-gho.w)*.14,ct=gho.y*1.3-.05;if(ds_<ct)discard;if(ds_<ct+.045){o=vec4(.6,1.,1.7,1.);return;}}`);
+if(gho.x>1.){if(m==22)discard;float yy=P.y-gho.w,nv=abs(dot(n,v)),w1=fb(vec2(P.x+P.z,P.y*1.1-t*.55)*2.7+gho.z),w2=fb(vec2(P.x-P.z,P.y*2.-t*1.1)*5.+gho.z*2.),ct=gho.y*1.35-.05;if(gho.y>.001&&w1*.75+yy*.14<ct)discard;if(w1+yy*1.7<.5)discard;
+float L=dot(a,vec3(.33)),rm=pow(1.-nv,3.);vec3 c=vec3(.0035,.0038,.005)+vec3(.03,.034,.045)*rm*(.5+w2)+vec3(.02,.022,.03)*pow(max(dot(n,normalize(v+sD)),0.),24.);if(m==23||m==29)c=vec3(1.5,1.75,2.1)*(.75+.25*sin(t*2.3+gho.z*9.));o=vec4(mix(c,fog(c,P),.35),1.);return;}`);
 r("$('sk').childNodes.forEach((d,i)=>{if(i==3){","$('sk').childNodes.forEach((d,i)=>{if(i==4){chHud(d);return}if(i==3){");
 r("<div><b>Ё</b><span>Беркут</span><i></i></div>","<div><b>Ё</b><span>Беркут</span><i></i></div><div><b>Y</b><span>Чилтен</span><i></i></div>");
 r("if(e.code=='Backquote'||e.code=='KeyY'){launchEagle();return}","if(e.code=='KeyY'){chCall();return}if(e.code=='Backquote'){launchEagle();return}");
 r("if(e.code=='Backquote'||e.code=='KeyY')launchEagle();","");
 r("if(eg.on)d*=.3;","if(eg.on)d*=.3;if(CH.on)d*=.3;");
-r("<tr><td>Пробел<td>прыжок: пешим и на коне, во всех играх</tr>","<tr><td>Пробел<td>прыжок: пешим и на коне, во всех играх</tr><tr><td>Y (Н)<td>Кырк чилтен: сорок копий баатыра бьются рядом 40 секунд, урона не получают</tr>");
+r("<tr><td>Пробел<td>прыжок: пешим и на коне, во всех играх</tr>","<tr><td>Пробел<td>прыжок: пешим и на коне, во всех играх</tr><tr><td>Y (Н)<td>Кырк чилтен: сорок чёрных духов с твоим обликом бьются рядом 40 секунд, урона не получают</tr>");
 // ---- беркут-спутник
 r("function eagleDraw(put,vis){",rd_('berkut.js')+"\nfunction eagleDraw(put,vis){");
 r("function eagleStep(dt){","function eagleStep(dt){bkStep(dt);");
-r("HR.vis(vis);","HR.vis(vis);chVis(vis);bkDraw(put,vis);");
+r("HR.vis(vis);","HR.vis(vis);chVis(vis,e,f);bkDraw(put,vis);");
 r("put(0,m);put(1,mul(m,M(RZ(-f),RY(-s))));put(2,mul(m,M(RZ(f),RY(s))));vis.push({u:{},d:4,B:B.slice(),m:EG,","if(HR.on&&!(eg.tw>0))bkEagle(m);else{put(0,m);put(1,mul(m,M(RZ(-f),RY(-s))));put(2,mul(m,M(RZ(f),RY(s))))}vis.push({u:{},d:4,B:B.slice(),m:HR.on&&!(eg.tw>0)?BKM:EG,");
 // ---- U — режим беркута (Ё тоже работает), стая — Q в полёте; «разделить отряд» переехало на запятую
 r("if(e.code=='KeyY'){chCall();return}","if(e.code=='KeyY'){chCall();return}if(e.code=='KeyU'){launchEagle();return}");
@@ -426,5 +427,10 @@ r("<div><b>Ё</b><span>Беркут</span>","<div><b>U</b><span>Беркут</sp
 r("<tr><td>U, I<td>разделить","<tr><td>, (Б) и I<td>разделить");
 r("if(u.rg)return;u.hp-=d;","if(u.rg)return;if(byP&&u.team)chPow(Math.min(d,u.hp),d>=u.hp);u.hp-=d;");
 r("<tr><td>Y (Н)<td>","<tr><td colspan=\"2\">Твои удары и убийства ускоряют перезарядку всех сил</tr><tr><td>Y (Н)<td>");
+r('<div id="egs">','<div id="chd" style="position:fixed;inset:0;pointer-events:none;opacity:0;display:none;background:radial-gradient(ellipse at 50% 55%,#05060a33 20%,#020308cc 100%)"></div><div id="egs">');
+// ---- кто за кадром: считаем по настоящему направлению взгляда, с наклоном вниз и вверх
+r("function render(){size();","const offV=(x,z,d,e,f)=>{const dy=gy(x,z)+1.2-e[1],al=(x-e[0])*f[0]+dy*f[1]+(z-e[2])*f[2],D=Math.hypot(d,dy);return al<-4||D>9&&al<D*.3};\nfunction render(){size();");
+r("al=dx*f[0]+dz*f[2],bk=al<-4||(d>12&&al<d*.45);","bk=offV(u.x,u.z,d,e,f);");
+r("al=dx*f[0]+dz*f[2];return{d,b:al<-3||d>12&&al<d*.45}","b=offV(x,z,d,e,f);return{d,b}");
 r("if(HASH=='#t')window.G_={","if(HASH=='#t')window.G_={HR,B,BK:BKT,CH,chCall:()=>chCall(),us_:()=>us,swg:()=>swing(),");
 fs.writeFileSync(__dirname+'/../'+(process.argv[2]||'index.html'),s);console.log('собрано',s.length);
