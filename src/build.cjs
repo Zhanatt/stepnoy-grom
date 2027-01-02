@@ -60,7 +60,7 @@ r("for(const u of bgU){const a=time*.055","if(big)return;for(const u of bgU){con
 r("const slo=(x,z,a,b)=>{const l=Math.hypot(a,b);return l<.01?1:cl(1-1.3*(gy(x+a/l,z+b/l)-gy(x,z)),.5,1.25)}","const slo=(x,z,a,b)=>{const l=Math.hypot(a,b);return l<.01?1:big?cl(1-.95*(gy(x+a/l*2,z+b/l*2)-gy(x,z))/2,.06,1.1):cl(1-1.3*(gy(x+a/l,z+b/l)-gy(x,z)),.5,1.25)}");
 r("function kill(u){","function kill(u){if(big)big.dead(u,byP);");r("function hit(u,d,fx,fz,o={}){","let byP=false;function hit(u,d,fx,fz,o={}){byP=fx==pl.x&&fz==pl.z;");
 r("function stepU(u,dt){","function stepU(u,dt){if(big&&u.reg&&big.hold(u,dt))return;");
-r("lifeStep(dt);if(!over&&!won)talk(dt);","lifeStep(dt);if(!over&&!won)talk(dt);if(big&&!won)big.step(dt);");
+r("lifeStep(dt);if(!over&&!won)talk(dt);","lifeStep(dt);if(!over&&!won)talk(dt);if(big)big.step(dt);");
 r("const fin=stage==4?vil.p>=1:!alive(1).length;if(!over&&!won&&fin){won=true;stT=0;","const fin=big?big.done():stage==4?vil.p>=1:!alive(1).length;if(big&&fin&&!won){won=true;stT=0;const w=fin>0;title(w?'Жеңиш!':'Жеңилдик',(w?'Моңгол колу талкаланды. ':'Колуң талкаланды. ')+'Биздин жоготуу '+big.nf(big.lost[0])+', моңголдордуку '+big.nf(big.lost[1]),6500);if(w)say(SAY.win,'Жигит',1,1)}else if(!over&&!won&&fin){won=true;stT=0;");
 r("const c=stage==6;$('mt')","const c=stage>5;leaveBig();$('mt')");
 r("if(mSt!=stage||stT<.1)","if(big){const q=big.score();if(over||q>.07)mWin=1;else if(q<.01)mWin=0}else if(mSt!=stage||stT<.1)");
@@ -449,5 +449,13 @@ r(" ps_(pC,null,[full,q1,q3,aoT],",` const sf=HR.sf||0;if(sf>.01&&pl.hs){const o
   const hv=!HR.tpc();if(hv){gl.bindFramebuffer(gl.READ_FRAMEBUFFER,ms.f);gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER,hvT.f);gl.blitFramebuffer(0,0,W,H,0,0,W,H,gl.DEPTH_BUFFER_BIT,gl.NEAREST)}ps_(pM,moT,[full,dT,hvT],p=>{gl.uniform1f(p.u('hv'),hv?1:0);gl.uniform4f(p.u('pj'),asp/fo,1/fo,0,0);gl.uniform2f(p.u('nf'),big?.12:.05,big?9500:2600);gl.uniform3fv(p.u('mv'),V(sn*q,0,cs*q));gl.uniform3fv(p.u('hc'),V(o.x+sn*.15-e[0],gy(o.x,o.z)+1.4+(o.jp||0)-e[1],o.z+cs*.15-e[2]));gl.uniform3fv(p.u('hh'),V(sn,0,cs));gl.uniform3fv(p.u('hu'),V(0,1,0));gl.uniform4fv(p.u('ot[0]'),O);gl.uniform1f(p.u('k'),sf);gl.uniform1f(p.u('t'),time%1e3)})}
  ps_(pC,null,[sf>.01&&pl.hs?moT:full,q1,q3,aoT],`);
 r("HR.tpc()&&!at.on?HR.fov(72):","HR.tpc()&&!at.on?HR.fov(72)+(HR.sf||0)*13:");
+// ---- каждый боец сам ищет врага: духи тоже цель, ждущие не стоят, а наскакивают и отходят
+r("const foes=u.team?[...(over?[]:[pl]),...us]:us;for(const f of foes){if(f==u||","const foes=u.team?[...(over?[]:[pl]),...chFoe(),...us]:us;for(const f of foes){if(f==u||");
+r("function strike(u){const t=u.tg;if(!t)return;","function strike(u){const t=u.tg;if(!t)return;if(t.gst){whoosh(vol(u.x,u.z));if(Math.hypot(t.x-u.x,t.z-u.z)<3)for(let i=0;i<5;i++)chSm(t.x+R(-.3,.3),gy(t.x,t.z)+R(.9,1.8),t.z+R(-.3,.3),{vx:Math.sin(u.h)*R(.5,2),vz:Math.cos(u.h)*R(.5,2),s:R(.2,.35),l:R(.5,1)});return}");
+r("tok<(stage==1?1:2)","tok<(stage==1?1:big?3:2)");
+r("(ch?2.1:1.75):t==pl?3.5:2.1;","(ch?2.1:1.75):t==pl?3.1+1.1*Math.sin(time*.9+u.x0_):2.1;");
+r("u.gt-=dt;u.g+=","u.x0_=u.x0_??R(6.28);u.gt-=dt;u.g+=");
+// отбитый айыл: оставшиеся монголы тоже не стоят, а падают в последнем бою
+r("const fin=kb.on||at.on||ay.on?0:big?","if(won&&!big&&stage==4)for(const u of us)if(u.team&&u.st!='dead'){u.st=u.st=='watch'?'go':u.st;u.fin=(u.fin??R(.2,4))-dt;if(u.fin<0)kill(u)}const fin=kb.on||at.on||ay.on?0:big?");
 r("if(HASH=='#t')window.G_={","if(HASH=='#t')window.G_={HR,B,BK:BKT,CH,chCall:()=>chCall(),us_:()=>us,swg:()=>swing(),au:(c,m,n)=>{ac=c;mst=m;audio.n=n},DUF:{duMoan,duWhis,duGrowl,duWail,duCall,duBye,duBed},");
 fs.writeFileSync(__dirname+'/../'+(process.argv[2]||'index.html'),s);console.log('собрано',s.length);

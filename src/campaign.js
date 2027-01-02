@@ -11,23 +11,24 @@ const fr_=v=>v-Math.floor(v),S_=(a,b,v)=>{v=cl((v-a)/(b-a));return v*v*(3-2*v)};
 function slot(s,L,n,sd){const a=HH(sd,s+.3)-.5,b=HH(sd,s+.7)-.5,g=fr_(s*.61803399)-.5;if(L[3]==1){const r=Math.floor(Math.sqrt(s));return[g*(2*r+1)*L[1]+a*L[1]*.4,(Math.sqrt(n)*.5-r)*L[2]+b*L[2]*.4]}const r=Math.floor((s+.5)/L[0]),rn=Math.ceil(n/L[0]),k=L[3]==3?1.1:L[3]==2?.12:.38;return[g*L[0]*L[1]+a*L[1]*k,((rn-1)*.5-r)*L[2]+b*L[2]*k]}
 // видеокартадагы эсептин так көчүрмөсү: [x, z, vx, vz, багыт]
 function slotW(r,s){if(!r.hi)trail(r,0);const n=Math.ceil(r.n),sd=r.id%97,h1=HH(sd,s),h2=fr_(h1*37.7),h3=fr_(h1*91.3),A=r.la,sa=slot(s,A,n,sd);let sb=sa,k=1;if(r.lt<1){sb=slot(s,r.lb,n,sd);k=cl(r.lt*1.4-h2*.4)}const ks=k*k*(3-2*k),x=mix(sb[0],sa[0],ks),y=mix(sb[1],sa[1],ks),da=dm(A,n),db=r.lt<1?dm(r.lb,n):da,hx=mix(db[0],da[0],r.lt),hy=mix(db[1],da[1],r.lt);
- let q=A[3]==1?Math.floor(Math.sqrt(s)):Math.floor(s/A[0]);if(A[2]<0)q=Math.ceil(n/A[0])-1-q;const fa=S_(3.6,.4,q)*r.aa,ws=cl(hx/45),ex=x/(hx+.1),t=time;
+ let q=A[3]==1?Math.floor(Math.sqrt(s)):Math.floor(s/A[0]);if(A[2]<0)q=Math.ceil(n/A[0])-1-q;const fa=mix(.45,1,S_(10,.5,q))*r.aa,fq=S_(10,.5,q),ws=cl(hx/45),ex=x/(hx+.1),t=time;
  const Jx=(HH(sd,s+.1)-.5)*Math.abs(A[1])*1.5+ws*4*Math.sin(y*.07+sd*1.7)+Math.sin(t*(.25+.2*h2)+h1*40)*.8,Jy=(HH(sd,s+.5)-.5)*Math.abs(A[2])*2.6+ws*(4*Math.sin(x*.05+sd)+2*Math.sin(x*.13+sd*2.3)-6*ex*ex)-h3**9*15+Math.sin(t*(.16+.22*h3)+h2*40)*2.2;
- const u=x+r.ls*Jx+fa*Math.sin(t*.7+h1*40)*1.1,v=y+r.ls*Jy+fa*Math.sin(t*.9+h2*40)*1.7,ta=.12+h1*(r.type?1.8:1.5)+ws*.35*(1+Math.sin(x*Math.sign(A[1])*.08+sd*3)),f=frm(r,ta),g=frm(r,ta+.35),c=Math.cos(f[2]),i=Math.sin(f[2]),c1=Math.cos(g[2]),i1=Math.sin(g[2]),X=f[0]+c*u+i*v,Z=f[1]-i*u+c*v,m=r.lt<1?8.4*k*(1-k)/r.ltd:0,lx=Jx*r.dl+(sa[0]-sb[0])*m,ly=Jy*r.dl+(sa[1]-sb[1])*m;
- return[X,Z,(X-g[0]-c1*u-i1*v)/.35+c*lx+i*ly,(Z-g[1]+i1*u-c1*v)/.35-i*lx+c*ly,f[2]]}
+ const u=x+r.ls*Jx+fa*Math.sin(t*.55+h1*40)*(1.4+2*h3),v=y+r.ls*Jy+fa*(Math.sin(t*.47+h2*40)*(1.6+2.4*h2)+fq*h3*5),ta=.12+h1*(r.type?1.8:1.5)+ws*.35*(1+Math.sin(x*Math.sign(A[1])*.08+sd*3)),f=frm(r,ta),g=frm(r,ta+.35),c=Math.cos(f[2]),i=Math.sin(f[2]),c1=Math.cos(g[2]),i1=Math.sin(g[2]),X=f[0]+c*u+i*v,Z=f[1]-i*u+c*v,m=r.lt<1?8.4*k*(1-k)/r.ltd:0,lx=Jx*r.dl+(sa[0]-sb[0])*m+fa*Math.cos(t*.55+h1*40)*.55*(1.4+2*h3),ly=Jy*r.dl+(sa[1]-sb[1])*m+fa*Math.cos(t*.47+h2*40)*.47*(1.6+2.4*h2);
+ const o=[X,Z,(X-g[0]-c1*u-i1*v)/.35+c*lx+i*ly,(Z-g[1]+i1*u-c1*v)/.35-i*lx+c*ly,f[2]],w=r.sw||0;
+ if(w>.001){const a=X-pl.x,b=Z-pl.z,l=Math.hypot(a,b)+.001,e=Math.max(l-4.5-h2*5,0)*.5*S_(62,26,l),nl=l-e*w,z=1-nl/l;o[0]=pl.x+a/l*nl;o[1]=pl.z+b/l*nl;o[2]+=-a/l*e*r.swr+hvx*z;o[3]+=-b/l*e*r.swr+hvz*z}return o}
 let nT=0,plT=0,sT=0,place=null,cnear=null,fol=null,folA=null,folT=0,kills=0;
 function spawn(r,s,x,z){const sd=r.id%97,h1=HH(sd,s),h2=h1*37.7%1,h3=h1*91.3%1,cav=!r.type,k=h2<.42?[.2,.095,.045]:h2<.6?[.055,.04,.034]:h2<.74?[.33,.19,.085]:h2<.86?[.36,.33,.3]:[.12,.06,.035];if(r.re&&r.re.delete(s)){x-=Math.sin(r.h)*7;z-=Math.cos(r.h)*7}
  const u=unit(cav?(h1<=.55?3:0):[0,0,1,3][r.type],r.side,x,z,{h:slotW(r,s)[4],hp:r.side?(cav?40:48):85,reg:r,sl:s,ty:r.type,sp:r.v,ph:r.ph+h1*6.283,sit:cav?1:0,k1:.75+.5*h2,c:k.map(v=>v*(.8+.4*h3)),s:.95+.1*h3,off:R(-1.5,1.5)});if(cav)u.horse=1;(r.hid=r.hid||new Map()).set(s,u)}
 function release(u){if(u.reg&&u.reg.hid)u.reg.hid.delete(u.sl);u.gone=1}
 const fd_=(x,z)=>{const e=eg.on&&eg.y-gy(eg.x,eg.z)<45;return Math.hypot(x-(e?eg.x:pl.x),z-(e?eg.z:pl.z))};
-function nearUp(){const cnt=[0,0];let dead=0;for(const r of regs)if(r.hid)for(const[s,u]of r.hid)if(u.t0&&time>u.t0){r.hid.delete(s);(r.re=r.re||new Set()).add(s)}
- for(let i=us.length-1;i>=0;i--){const u=us[i],d=fd_(u.x,u.z);if(u.st=='dead'){if(u.pin||falling.includes(u))continue;if(++dead>34||u.t>45||d>70){u.gone=1;if(u.rg&&u.rg.off)corpse({side:u.team,type:u.ty??1},u.x,u.z,1)}continue}
-  const r=u.reg;if(r){if(r.n<1||u.sl>=Math.ceil(r.n)){if(d>13||r.flee)release(u);else{r.hid&&r.hid.delete(u.sl);u.reg=null}}else if(d>28)release(u)}else if(d>40)u.gone=1;if(!u.gone)cnt[u.team]++}
- const C=[];for(const r of regs){if(r.n<1)continue;const[hw,hd]=ext(r);if(fd_(r.x,r.z)>hw+hd+30+r.v*3)continue;const n=Math.ceil(r.n);for(let s=0;s<n;s++){if(r.hid&&r.hid.has(s))continue;const p=slotW(r,s),d=fd_(p[0],p[1]);if(d<17)C.push([d,r,s,p])}}
- C.sort((a,b)=>a[0]-b[0]);const cap=[34,38];for(const[,r,s,p]of C){if(cnt[r.side]>=cap[r.side])continue;cnt[r.side]++;spawn(r,s,p[0],p[1])}us=us.filter(u=>!u.gone)}
+function nearUp(){const cnt=[0,0];let dead=0;for(const r of regs)if(r.hid)for(const[s,u]of r.hid)if(u.t0&&time>u.t0){if(time<u.t0+45&&r.hid.size<r.n*.5){const p=slotW(r,s),d=fd_(p[0],p[1]);if(d>15&&d<75)continue}r.hid.delete(s);(r.re=r.re||new Set()).add(s)}
+ const old_=us.filter(u=>u.st=='dead'&&!u.pin).sort((a,b)=>a.t-b.t).slice(44);for(let i=us.length-1;i>=0;i--){const u=us[i],d=fd_(u.x,u.z);if(u.st=='dead'){if(u.pin||falling.includes(u))continue;if(old_.includes(u)||u.t>45||d>70){u.gone=1;if(u.rg&&(u.rg.off||u.t>.7))corpse({side:u.team,type:u.ty??1},u.x,u.z,1)}continue}
+  const r=u.reg;if(r){if(r.n<1||u.sl>=Math.ceil(r.n)){if(d>13||r.flee)release(u);else{r.hid&&r.hid.delete(u.sl);u.reg=null}}else if(d>34)release(u)}else if(d>40)u.gone=1;if(!u.gone)cnt[u.team]++}
+ const C=[];for(const r of regs){if(r.n<1)continue;const[hw,hd]=ext(r);if(fd_(r.x,r.z)>hw+hd+30+r.v*3)continue;const n=Math.ceil(r.n);for(let s=0;s<n;s++){if(r.hid&&r.hid.has(s))continue;const p=slotW(r,s),d=fd_(p[0],p[1]);if(d<21)C.push([d,r,s,p])}}
+ C.sort((a,b)=>a[0]-b[0]);const cap=[36,48];for(const[,r,s,p]of C){if(cnt[r.side]>=cap[r.side])continue;cnt[r.side]++;spawn(r,s,p[0],p[1])}us=us.filter(u=>!u.gone)}
 function deadU(u,byP){const r=u.reg;if(byP)kills++;if(!r)return;u.reg=null;r.n=Math.max(0,r.n-1);if(r.n<8)r.n=0;lost[r.side]++;ev[r.side]++;r.mor-=125/r.N*(r.side?2.5:1);r.hid.set(u.sl,{t0:time+R(5,10)})}
 // орундагы жоокер сабы менен жүрөт, душман жакындаса өзү кармашат
-function hold(u,dt){const r=u.reg;if(u.st!='go'||u.rg)return false;u.ft=(u.ft||0)-dt;if(u.ft<0){u.ft=R(.2,.35);let b=1e9;if(!r.flee)for(const f of u.team?[...(over?[]:[pl]),...us]:us){if(f.team==u.team||f.st=='dead'||f.st=='watch')continue;const d=Math.hypot(f.x-u.x,f.z-u.z);if(d<b)b=d}u.fd=b}if(!r.flee&&u.fd<(u.horse?19:11))return false;
+function hold(u,dt){const r=u.reg;if(u.st!='go'||u.rg)return false;u.ft=(u.ft||0)-dt;if(u.ft<0){u.ft=R(.2,.35);let b=1e9;if(!r.flee)for(const f of u.team?[...(over?[]:[pl]),...chFoe(),...us]:us){if(f.team==u.team||f.st=='dead'||f.st=='watch')continue;const d=Math.hypot(f.x-u.x,f.z-u.z);if(d<b)b=d}u.fd=b}if(!r.flee&&u.fd<(r.def||r.stay?u.horse?19:11:u.horse?34:26))return false;
  u.t+=dt;u.sit=mix(u.sit??0,u.horse?1:0,Math.min(1,dt*5));u.g*=.9;const p=slotW(r,u.sl),dx=p[0]-u.x,dz=p[1]-u.z,D=Math.hypot(dx,dz);let vx=p[2],vz=p[3];if(D>.5){const q=Math.min(D*1.1,u.horse?6:3);vx+=dx/D*q;vz+=dz/D*q}const m=u.horse?21:10,l=Math.hypot(vx,vz);if(l>m){vx*=m/l;vz*=m/l}const k=Math.min(1,dt*3);u.vx=mix(u.vx||0,vx,k);u.vz=mix(u.vz||0,vz,k);const sp=Math.hypot(u.vx,u.vz);u.x+=u.vx*dt;u.z+=u.vz*dt;u.h+=cl(wrap((sp>1.2?Math.atan2(u.vx,u.vz):p[4]+(u.off||0)*.15)-u.h),-3*dt,3*dt);u.sp=mix(u.sp,sp,Math.min(1,dt*6));u.ph+=u.horse?dt*(u.sp>.4?4+u.sp*.55:0):sp*dt*2.1+dt*.5;
  {const a=u.x-pl.x,b=u.z-pl.z,q=Math.hypot(a,b),m=pl.mt||u.horse?1.7:1;if(q<m&&q>.01){u.x+=a/q*(m-q)*.4;u.z+=b/q*(m-q)*.4}}return true}
 function rain(v){if(over||Math.abs(pl.x-v.to[0])>v.to[2]/2+3||Math.abs(pl.z-v.to[1])>v.to[3]/2+3)return;for(let i=0;i<6;i++)hiss(R(1800,3200),3,.12,.16,i*.06);if(Math.random()<.4){if(pl.blk>.4){hint('Калкан жебеден сактады');tone(300,120,.1,.3)}else hurtPl(R(6,12))}}
@@ -54,11 +55,13 @@ function respawn(){let b=null,d=1e9;for(const c of CAMPS)if(c.own==0){const q=pd
 let spd=1,okP=null;
 function crowd(dt){for(const r of regs){const d=pd(r.x,r.z);if(d>1500)continue;const k=r.fight?.35:r.aw*(r.type?.25:1);if(k<.05||parts.length>PMX-20)continue;const e=ext(r);if(VPm&&!vis(r.x,gy(r.x,r.z),r.z,e[0]+e[1]))continue;let c=k*dt*cl(r.n/14,2,40)*cl(400/(d+60),.4,1.4);for(c=Math.floor(c+R());c-->0;){const u=R(-e[0],e[0]),v=R(-e[1],e[1]),s=Math.sin(r.h),o=Math.cos(r.h),x=r.x+o*u+s*v,z=r.z-s*u+o*v;if(wat(x,z)>.3||pd(x,z)<9)continue;parts.push({x,y:gy(x,z)+.4,z,vx:-s*r.v*.12+R(-.6,.6),vy:R(.3,1.1),vz:-o*r.v*.12+R(-.6,.6),l:3.4,m:3.4,s:(r.type?1.8:3.6)*cl(d/220,.8,2.6)*R(.7,1.4),a:r.type?.1:.2,c:[.42,.34,.23],q:0})}}
  for(const p of parts){p.l-=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.z+=p.vz*dt}parts=parts.filter(p=>p.l>0)}
-function step_(dt){let d=dt*spd;for(;d>1e-5;){const s=Math.min(d,.1);time+=s;gT+=s;moveAll(s);for(const v of vols)v.t+=s;sT-=s;if(sT<=0){sT=.2;think(.2)}d-=s}
+function step_(dt){if(dt>0){const k=1-Math.exp(-dt*6);hvx=mix(hvx,cl((pl.x-hox)/dt,-18,18),k);hvz=mix(hvz,cl((pl.z-hoz)/dt,-18,18),k);hox=pl.x;hoz=pl.z}if(won)finish(dt);let d=dt*spd;for(;d>1e-5;){const s=Math.min(d,.1);time+=s;gT+=s;moveAll(s);for(const v of vols)v.t+=s;sT-=s;if(sT<=0){sT=.2;think(.2)}d-=s}
  if(wat(pl.x,pl.z)>.5&&costAt(pl.x,pl.z)>=300&&okP){pl.x=okP[0];pl.z=okP[1];pl.hs.sp*=.3}else okP=[pl.x,pl.z];if(wat(pl.x,pl.z)>.4){pl.hs.sp=Math.min(pl.hs.sp,7);if(Math.abs(pl.sp)>1&&Math.random()<dt*9)hiss(1400,1,.16,.2)}
  plT-=dt;if(plT<0){plT=.5;places()}nT-=dt;if(nT<0){nT=.16;nearUp()}leaders(dt);crowd(dt);plT2-=dt*spd;if(plT2<0){plT2=.5;for(const p of plans)planStep(p,.5);plans=plans.filter(p=>!p.end&&p.L.some(r=>r.n>=1))}
  if(fol){folT-=dt;if(folT<0){folT=1.1;const L=[...fol].filter(r=>r.n>=1&&!r.flee&&!r.fight&&!r.tg);if(L.length&&(!folA||Math.hypot(pl.x-folA[0],pl.z-folA[1])>22||Math.abs(wrap(pl.yaw-folA[2]))>.7&&pl.sp<3)){folA=[pl.x,pl.z,pl.yaw];const h=PI-pl.yaw,A=arrange(L,3000,2000,0);let f=0;for(const a of A)f=Math.max(f,a.z-2000+dm(lay(a.r),a.r.n)[1]);send(L,cl(pl.x-Math.sin(h)*(f+14),20,W-20),cl(pl.z-Math.cos(h)*(f+14),20,H-20),h,1);for(const r of L)r.run=1}}}}
 const score=()=>{const p=total(0)/N0[0],e=total(1)/N0[1];return e-p+(ev[0]/N0[0]-ev[1]/N0[1])*2.5};
+// бой выигран: остатки разбитой стороны падают, никто не стоит столбом
+function finish(dt){const s=total(1)<total(0)?1:0;if(stage!=7)return;for(const r of regs)if(r.side==s&&r.n>=1)hit(r,Math.max(r.N*.25,20)*dt,null,0);for(const u of us)if(u.team==s&&u.st!='dead'){u.fin=u.fin??R(.1,3);u.fin-=dt;if(u.fin<0){byP=false;kill(u)}}}
 const done=()=>{const p=total(0),e=total(1);return e<N0[1]*.02?1:p<N0[0]*.01?-1:0};
 // ================= буйруктар
 const G4=['Атчандар','Кылыччандар','Жаачылар','Найзакерлер'];
@@ -75,7 +78,7 @@ function cmd(k){if(k=='G'){tacOpen();return}if(k=='L'){resOut();return}if(k=='I'
  if(k=='K'){toRes(L);return}if(k=='U'){halve(L);return}
  if(k=='B'){const p=aimP();goTo(L,p[0],p[1],PI-pl.yaw,0);tell(selN+': ошол жерге бар')}
  if(k=='H'){fol=fol||new Set();for(const r of L)fol.add(r);folA=null;folT=0;horn(2);tell(selN+': артымдан!')}
- if(k=='N'){unf(L);halt(L);for(const r of L)r.def=0;tell(selN+': токто')}
+ if(k=='N'){unf(L);halt(L);for(const r of L){r.def=0;r.stay=1}tell(selN+': токто')}
  if(k=='J'){unf(L);halt(L);for(const r of L)r.def=1;tell(selN+': коргон!')}
  const f='ZXCV'.indexOf(k);if(f>=0){for(const r of L)if(!r.flee){r.form=f;relay(r,r.mar&&r.mv)}tell(selN+': '+FRM[f].toLowerCase())}if(k=='R'){const v=L.some(r=>r.run);for(const r of L)r.run=v?0:1;tell(v?'Акырын':'Тез')}}
 const say_=()=>{shout()};

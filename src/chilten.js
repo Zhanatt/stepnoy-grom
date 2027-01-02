@@ -1,5 +1,7 @@
 // ================= Кырк чилтен (Y): сорок копий баатыра, такие же сильные; враги их не видят и ранить не могут
 const CHN=40,CHT=40,CHC=60;const CH={sm:[],g:[],t:0,cd:0,ca:0,ct:9,k:0,on:0};
+// враги видят духов и бьются с ними, но клинок проходит сквозь дым
+const chFoe=()=>CH.on&&CH.t>1.2&&CH.t<CHT?CH.g:[];
 const chOk=()=>stage>0&&stage<8&&!kb.on&&!at.on&&!ay.on;
 // новый этап чилтенов не отнимает: они встают рядом с героем на новом месте
 function chReset(){CH.ca=0;CH.ct=9;if(CH.on&&stage<8&&CH.t<CHT){CH.re=1;return}CH.g=[];CH.t=CH.k=CH.on=0}
@@ -10,7 +12,7 @@ function chSlot(b){const mt=pl.mt&&pl.hs,a=b.i*2.39996+(CH.a0||0),r=(mt?6.5:4)+M
 const chSm=(x,y,z,o={})=>{const S_=CH.sm;if(S_.length<(o.red?1150:700)){const l=o.l||R(1.5,2.9);S_.push({x,y,z,vx:R(-.25,.25),vy:R(.05,.3),vz:R(-.25,.25),s:R(.22,.4),gs:R(.25,.5),c:[.012,.012,.016],a:R(.34,.55),k:0,r:R(6),...o,l,m:l})}};
 function chCall(){if(over||!chOk())return;if(CH.on){hint('Чилтены уже с тобой: '+Math.ceil(Math.max(0,CHT-CH.t))+' с');return}if(CH.cd>0){hint('Кырк чилтен вернутся через '+Math.ceil(CH.cd)+' с');return}
  CH.on=1;CH.t=0;CH.ct=0;CH.cd=CHC+CHT;CH.k=0;CH.g=[];CH.fr=0;pl.sw=null;pl.aim=false;pl.draw=0;CH.x=pl.x;CH.z=pl.z;CH.a0=R(6.28);CH.sm=[];
- for(let i=0;i<CHN;i++){const b={i,vk:.72+((i*.618)%1)*.66,x:0,z:0,h:0,sp:0,ph:R(6.28),rear:0,br:0,bk:0,jp:0,c:pl.hs?pl.hs.c:[.3,.16,.08],mt:!!pl.mt,dv:1,at0:.45+(i>>1)*.045,tg:null,tt:0,w:R(.1,.8),aw:0,sw:null,n:i,vx:0,vz:0,fp:0,c_:{to:i*7.31,p:{wp:0,pit:0,blk:0,dodge:0,draw:0,aim:false,cool:0,buf:0,noSp:0,jw:0,jl:0,jf:0,jon:0,jp:0,kick:0},s:{by:0,ph:R(6),A:0,cv:null,dw:0,sD:null,hit:0}}};const q=chSlot(b);b.x=q[0];b.z=q[1];b.h=q[2];CH.g.push(b)}
+ for(let i=0;i<CHN;i++){const b={gst:1,st:'go',team:0,i,vk:.72+((i*.618)%1)*.66,x:0,z:0,h:0,sp:0,ph:R(6.28),rear:0,br:0,bk:0,jp:0,c:pl.hs?pl.hs.c:[.3,.16,.08],mt:!!pl.mt,dv:1,at0:.45+(i>>1)*.045,tg:null,tt:0,w:R(.1,.8),aw:0,sw:null,n:i,vx:0,vz:0,fp:0,c_:{to:i*7.31,p:{wp:0,pit:0,blk:0,dodge:0,draw:0,aim:false,cool:0,buf:0,noSp:0,jw:0,jl:0,jf:0,jon:0,jp:0,kick:0},s:{by:0,ph:R(6),A:0,cv:null,dw:0,sD:null,hit:0}}};const q=chSlot(b);b.x=q[0];b.z=q[1];b.h=q[2];CH.g.push(b)}
 shake=Math.max(shake,.7);say(SAY.chl,'Баатыр',.8,1);for(const[f,w]of[[49,0],[58,.3],[73,.7],[98,1.1]])tone(f,f*.97,3.8,.17,w,'sawtooth');duCall();drum(1,.05,.7);drum(1,.55,.7);title('Кырк чилтен','Сорок чёрных духов встают рядом',2600)}
 // цель: живой враг ближе к баатыру либо место в далёком отряде похода
 function chAim(b){let q=null,d=75;for(const u of us){if(!egFoe(u)||u.chq>time&&u.chb!=b.i)continue;const l=Math.hypot(u.x-pl.x,u.z-pl.z)*.6+Math.hypot(u.x-b.x,u.z-b.z)*.6+R(5);if(l<d){d=l;q=u}}if(q){q.chq=time+.5;q.chb=b.i;return{u:q}}
