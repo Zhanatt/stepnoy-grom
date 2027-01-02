@@ -437,4 +437,6 @@ r("DM,DL,mir,mirKey,","DM,DL,VO,mir,mirKey,");
 r("const p=cv.requestPointerLock();if(p&&p.catch)p.catch(()=>{})};$('go')","const p=cv.requestPointerLock();if(p&&p.catch)p.catch(noLock)},noLock=()=>{if(!stage||DM.on||document.pointerLockElement||big&&big.mapO)return;showMenu(0);if(ac)mst.gain.value=.8;hint('Щёлкни мышью, чтобы управлять взглядом',6)};document.onpointerlockerror=noLock;$('go')");
 r("onmousedown=e=>{if(!play||big&&big.mapO)return;","onmousedown=e=>{if(!play||big&&big.mapO)return;if(!TEST&&!document.pointerLockElement&&!(big&&big.tacO)&&!e.target.closest('button,input,select')){const p=cv.requestPointerLock();if(p&&p.catch)p.catch(()=>{});return}");
 r("DM,DL,VO,mir,","DM,DL,VO,get play(){return play},mir,");
+// «Мир кочевников» убран из игры по просьбе автора: кнопки в меню нет, карта и мир не открываются и не скачиваются
+r('<button id="kd" class="g" style="margin-left:0">Мир кочевников</button><br>','<button id="kd" style="display:none"></button>');
 fs.writeFileSync(__dirname+'/../'+(process.argv[2]||'index.html'),s);console.log('собрано',s.length);
